@@ -17,12 +17,12 @@
 </head>
 <body>
 <div id="wrap">
-  <canvas id="game" width="1024" height="512"></canvas>
+  <canvas id="game" width="1024" height="600"></canvas>
   <div id="help">
     <b>Hellball Plataforma</b> — última capivara de pé vence · <kbd>A</kbd><kbd>D</kbd> mover ·
     <kbd>W</kbd>/<kbd>Espaço</kbd> pular · <kbd>S</kbd> descer de plataforma ·
     <kbd>SHIFT</kbd> barrigada (dash + arremessa) · <b>Botão esq.</b> bola de fogo (segure p/ carregar, até 2s) ·
-    <b>Botão dir.</b> ou <kbd>C</kbd> = selo (4s) · <kbd>R</kbd> reiniciar
+    <b>Botão dir.</b> ou <kbd>C</kbd> = selo (4s) · <b>bordas</b> = warp (Pac-Man) · <kbd>R</kbd> reiniciar
   </div>
 </div>
 <script>
@@ -44,13 +44,21 @@ let players = [], projectiles = [], seals = [], sparks = [];
 let hitstop = 0, shake = 0, winner = 0, round_done = false, frame = 0;
 
 const ground_top = LAVA_Y - 28;
-// Arena duplicada lado a lado (2× na largura); bordas retrocedem para deixar
-// espaço para os jogadores caírem na lava pelas laterais.
+// Arena duplicada lado a lado (2× na largura). O chão principal virou uma
+// passarela tracejada (vãos de lava) e as bordas esquerda/direita são túneis
+// de warp (estilo Pac-Man): sair por um lado teleporta para o outro.
 const platforms = [
-  { x: 28, y: ground_top,      w: 200, h: 28 }, // base recuada (28..228)
-  { x: 40, y: ground_top - 12, w: 30,  h: 6 },  // plataforma alta esq
-  { x: 186,y: ground_top - 12, w: 30,  h: 6 },  // plataforma alta dir
-  { x: 113,y: ground_top - 22, w: 30,  h: 6 },  // plataforma central
+  // chão principal tracejado (a maior plataforma, agora com vãos de lava)
+  { x: 0,   y: ground_top,      w: 52, h: 28 },
+  { x: 68,  y: ground_top,      w: 52, h: 28 },
+  { x: 136, y: ground_top,      w: 52, h: 28 },
+  { x: 204, y: ground_top,      w: 52, h: 28 },
+  // degraus intermediários (-18)
+  { x: 14,  y: ground_top - 18, w: 30,  h: 6 },
+  { x: 212, y: ground_top - 18, w: 30,  h: 6 },
+  // topo (-33): laterais (a central tracejada foi removida)
+  { x: 52,  y: ground_top - 33, w: 26,  h: 6 },  // lateral esq
+  { x: 178, y: ground_top - 33, w: 26,  h: 6 },  // lateral dir
 ];
 
 // paleta PICO-8
@@ -70,7 +78,7 @@ function new_player(id) {
     facing: id % 2 === 0 ? -1 : 1, on_ground: false,
     belly_cooldown: 0, belly_anim: 0, fire_charge: 0, fire_charging: false, fire_cooldown: 0,
     seal_active: null, seal_cooldown: 0, air_jumps: 1,
-    lava_hits: 0, knock_flash: 0, alive: true, dead_t: 0,
+    lava_hits: 0, knock_flash: 0, alive: true, dead_t: 0, lives: 3,
     bot: id !== 1, dir: 1, think: rndi(10, 40), color: PAL.players[(id - 1) % 4],
   };
 }
@@ -84,6 +92,45 @@ function spark(x, y, color, n) {
     sparks.push({ x, y, vx: rndi(-10, 10) / 10, vy: rndi(-16, 2) / 10, color, life: rndi(8, 18) });
 }
 function impact(st) { hitstop = Math.max(hitstop, st); shake = Math.max(shake, st * 3); }
+
+// ── warp Pac-Man ───────────────────────────────────────────────────────────
+function warp_fx(p) {
+  impact(0.12); sfx('warp');
+  spark(p.x + p.w / 2, p.y + p.h / 2, PAL.seal, 8);
+}
+
+// ── som 8-bit (Web Audio, estilo PICO-8: onda quadrada com sweep) ─────────
+let audioCtx = null;
+function ensureAudio() {
+  if (!audioCtx) { try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+}
+function sfx(kind) {
+  ensureAudio();
+  if (!audioCtx) return;
+  const t = audioCtx.currentTime;
+  const o = audioCtx.createOscillator();
+  const g = audioCtx.createGain();
+  o.type = 'square'; // onda quadrada = timbre 8-bit
+  let f0 = 440, f1 = 220, dur = 0.08, vol = 0.12;
+  switch (kind) {
+    case 'belly':   f0 = 300; f1 = 140; dur = 0.10; vol = 0.14; break;
+    case 'fire':    f0 = 520; f1 = 210; dur = 0.14; vol = 0.14; break;
+    case 'bigfire': f0 = 760; f1 = 160; dur = 0.22; vol = 0.18; break;
+    case 'seal':    f0 = 780; f1 = 1650; dur = 0.16; vol = 0.13; break;
+    case 'swap':    f0 = 480; f1 = 1250; dur = 0.22; vol = 0.15; break;
+    case 'warp':    f0 = 880; f1 = 110; dur = 0.12; vol = 0.14; break;
+    case 'explode': f0 = 160; f1 = 40; dur = 0.30; vol = 0.20; break;
+    case 'hit':     f0 = 320; f1 = 110; dur = 0.10; vol = 0.12; break;
+    case 'jump':    f0 = 240; f1 = 520; dur = 0.08; vol = 0.10; break;
+  }
+  o.frequency.setValueAtTime(f0, t);
+  o.frequency.exponentialRampToValueAtTime(Math.max(30, f1), t + dur);
+  g.gain.setValueAtTime(vol, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  o.connect(g); g.connect(audioCtx.destination);
+  o.start(t); o.stop(t + dur);
+}
 
 // ── física ────────────────────────────────────────────────────────────────
 function is_on_platform(p, px, py) {
@@ -110,7 +157,10 @@ function physics(p, move) {
     if (move === 0) p.vx *= 0.78;
   }
   if (move !== 0) p.facing = move > 0 ? 1 : -1;
-  p.x += p.vx; p.x = clamp(p.x, 2, W - 2 - p.w);
+  p.x += p.vx;
+  // warp Pac-Man: sair por uma borda teletransporta para a outra (mesma altura)
+  if (p.x + p.w < 0) { p.x = W - p.w; warp_fx(p); }
+  else if (p.x > W) { p.x = 0; warp_fx(p); }
   p.y += p.vy;
   p.on_ground = false;
   const gy = is_on_platform(p, p.x + p.w / 2, p.y + p.h);
@@ -126,18 +176,24 @@ function do_belly(p) {
   // mini dash para frente (mobilidade reduzida pela metade) + leve pop
   p.vx = p.facing * 1.7;
   p.vy = Math.min(p.vy, -0.4);
-  impact(0.12); spark(p.x + p.w / 2, p.y + 6, PAL.seal, 5);
+  impact(0.12); sfx('belly'); spark(p.x + p.w / 2, p.y + 6, PAL.seal, 5);
 }
 function fire_projectile(p) {
   p.fire_charging = false;
   p.fire_cooldown = 30; // 1s @30fps
   const charge = p.fire_charge; // 0..1 (até 2s de carga)
-  const pow = 0.5 + charge * 2.2;        // velocidade
-  const force = 3.0 + charge * 4.0;      // knockback (maior com carga)
-  const dmg = 1 + Math.round(charge * 2); // leveza/dano extra com carga
+  // "bola aumentada": carregar até os últimos 0.3s (charge >= 0.85) => vermelha,
+  // maior, mais rápida e com knockback muito maior.
+  const big = charge >= 0.85;
+  const pow = (big ? 3.2 : 0.6) + charge * (big ? 2.2 : 2.2); // velocidade
+  const force = (big ? 9.0 : 4.5) + charge * 6.0;             // knockback (mais forte)
+  const dmg = (big ? 2 : 1) + Math.round(charge * 2);          // leveza/dano extra
+  const r = big ? 5 : 3;                                       // raio visual
   projectiles.push({ x: p.x + p.w / 2 + p.facing * 6, y: p.y + 3, vx: p.facing * pow, vy: 0,
-    owner: p.id, alive: true, life: 130, force, dmg });
-  impact(0.1); spark(p.x + p.w / 2 + p.facing * 6, p.y + 3, PAL.fire, 4);
+    owner: p.id, alive: true, life: 130, force, dmg, big, r });
+  impact(0.1 + (big ? 0.1 : 0));
+  sfx(big ? 'bigfire' : 'fire');
+  spark(p.x + p.w / 2 + p.facing * 6, p.y + 3, big ? PAL.lava2 : PAL.fire, big ? 8 : 4);
   p.fire_charge = 0;
 }
 function do_fire(p) {
@@ -150,36 +206,38 @@ function do_fire(p) {
 }
 function do_seal(p) {
   if (p.seal_cooldown > 0 || !p.alive) return;
-  p.seal_cooldown = 120; // 4s @30fps
-  // 2ª ativação: teleporta para o selo (a troca com rival acontece na colisão)
+  // 2ª ativação: teleporta para o selo (a troca com rival acontece na colisão).
+  // O cooldown só entra AQUI (após teleportar), não no disparo.
   if (p.seal_active && p.seal_active.alive) {
     const s = p.seal_active;
     p.x = s.x - p.w / 2; p.y = s.y - p.h; p.vy = 0;
-    impact(0.16); spark(p.x + p.w / 2, p.y + p.h / 2, PAL.seal, 10);
+    p.seal_cooldown = 120; // 4s @30fps (só após teleportar)
+    impact(0.16); sfx('swap'); spark(p.x + p.w / 2, p.y + p.h / 2, PAL.seal, 10);
     s.alive = false; p.seal_active = null; return;
   }
-  const s = { x: p.x + p.w / 2 + p.facing * 6, y: p.y + 3, vx: p.facing * 1.0, vy: 0,
+  // Dispara novo selo (mais rápido). Sem cooldown aqui — só após teleportar/colidir.
+  const s = { x: p.x + p.w / 2 + p.facing * 6, y: p.y + 3, vx: p.facing * 2.2, vy: 0,
     owner: p.id, alive: true, planted: false };
-  seals.push(s); p.seal_active = s; spark(s.x, s.y, PAL.seal, 5);
+  seals.push(s); p.seal_active = s; sfx('seal'); spark(s.x, s.y, PAL.seal, 5);
 }
 function swap_players(a, b) {
   const ax = a.x, ay = a.y;
   a.x = b.x; a.y = b.y; b.x = ax; b.y = ay;
   a.vy = 0; b.vy = 0; a.vx = 0; b.vx = 0; a.seal_active = null; b.seal_active = null;
-  impact(0.2); spark(a.x + a.w / 2, a.y + a.h / 2, PAL.seal, 10); spark(b.x + b.w / 2, b.y + b.h / 2, PAL.seal, 10);
+  impact(0.2); sfx('swap'); spark(a.x + a.w / 2, a.y + a.h / 2, PAL.seal, 10); spark(b.x + b.w / 2, b.y + b.h / 2, PAL.seal, 10);
 }
 function knockback(target, px, py, force) {
   const light = 1 + target.lava_hits * 0.22;
   const dx = target.x + target.w / 2 - px, dy = target.y + target.h / 2 - py;
   const len = Math.sqrt(dx * dx + dy * dy) + 0.001;
   target.vx += dx / len * force * light;
-  target.vy += dy / len * force * light * 0.5;
+  target.vy += dy / len * force * light * 0.7; // mais arremesso vertical
   target.lava_hits += 1; target.knock_flash = 8;
-  impact(force * 0.08); spark(target.x + target.w / 2, target.y + target.h / 2, PAL.white, 8);
+  impact(force * 0.08); sfx('hit'); spark(target.x + target.w / 2, target.y + target.h / 2, PAL.white, 8);
 }
 function explosion(x, y) {
-  impact(0.25); spark(x, y, PAL.lava2, 18);
-  for (const p of players) if (p.alive && Math.abs(p.x + p.w / 2 - x) < 26) knockback(p, x, y, 6.0);
+  impact(0.3); sfx('explode'); spark(x, y, PAL.lava2, 20);
+  for (const p of players) if (p.alive && Math.abs(p.x + p.w / 2 - x) < 28) knockback(p, x, y, 8.5);
 }
 
 // ── colisões ──────────────────────────────────────────────────────────────
@@ -200,7 +258,8 @@ function resolve_collisions() {
       for (const p of players) {
         // ignora o próprio dono (evita a bola agredir quem a disparou)
         if (p.alive && p.id !== pr.owner && Math.abs(pr.x - (p.x + p.w / 2)) < 7 && Math.abs(pr.y - (p.y + p.h / 2)) < 9) {
-          knockback(p, pr.x, pr.y, pr.vx >= 0 ? pr.force : -pr.force);
+          // knockback sempre para longe da bola (direção dx já é do projétil p/ o alvo)
+          knockback(p, pr.x, pr.y, pr.force);
           // dano/leveza extra conforme a carga da bola
           p.lava_hits += (pr.dmg || 1) - 1;
           pr.alive = false; break;
@@ -219,7 +278,11 @@ function resolve_collisions() {
       for (const p of players) {
         if (p.id !== s.owner && p.alive && Math.abs(s.x - (p.x + p.w / 2)) < 6 && Math.abs(s.y - (p.y + p.h / 2)) < 8) {
           for (const owner of players) {
-            if (owner.id === s.owner && owner.alive) { swap_players(owner, p); break; }
+            if (owner.id === s.owner && owner.alive) {
+              swap_players(owner, p);
+              owner.seal_cooldown = 120; // cooldown após a troca (colidiu)
+              break;
+            }
           }
           s.alive = false;
           for (const owner of players) if (owner.id === s.owner) owner.seal_active = null;
@@ -236,15 +299,15 @@ function apply_belly_hits() {
       // arremessa jogadores atingidos para longe (direção do dash)
       for (const o of players) {
         if (o !== p && o.alive && Math.abs(o.x + o.w / 2 - hx) < 10 && Math.abs(o.y + o.h / 2 - hy) < 12) {
-          o.vx = p.facing * 7.0; o.vy = -4.5;
+          o.vx = p.facing * 9.0; o.vy = -5.5;
           o.lava_hits += 1; o.knock_flash = 8;
-          impact(0.25); spark(o.x + o.w / 2, o.y, PAL.white, 10);
+          impact(0.28); spark(o.x + o.w / 2, o.y, PAL.white, 12);
         }
       }
       // reflete projéteis, arremessando-os de volta com mais força
       for (const pr of projectiles) {
         if (pr.alive && Math.abs(pr.x - hx) < 9 && Math.abs(pr.y - hy) < 9) {
-          pr.vx = -pr.vx * 1.5; pr.vy = 0; pr.owner = p.id;
+          pr.vx = -pr.vx * 1.8; pr.vy = 0; pr.owner = p.id;
           impact(0.25); spark(pr.x, pr.y, PAL.seal, 10);
         }
       }
@@ -252,11 +315,17 @@ function apply_belly_hits() {
   }
 }
 function check_winner() {
-  let alive = 0;
-  for (const p of players) if (p.alive) alive++;
-  if (alive <= 1 && !round_done) {
+  // Vitória só quando EXATAMENTE 1 jogador tem vida; os demais devem estar
+  // com 0 vidas (eliminados de vez) — não conta quem está momentaneamente
+  // fora da arena (caiu na lava mas ainda respawna).
+  let with_lives = 0;
+  let last_id = 0;
+  for (const p of players) {
+    if (p.lives > 0) { with_lives += 1; last_id = p.id; }
+  }
+  if (with_lives <= 1 && !round_done) {
     round_done = true;
-    for (const p of players) if (p.alive) winner = p.id;
+    winner = with_lives === 1 ? last_id : 0; // 0 = empate (todos sem vida)
   }
 }
 
@@ -284,9 +353,9 @@ gameCanvas.addEventListener('mouseup', e => { if (e.button === 0) mouse0_down = 
 gameCanvas.addEventListener('mouseleave', () => { mouse0_down = false; });
 
 function do_jump(p) {
-  // W ou Espaço: pulo (e pulo duplo) — pulo contido (metade do anterior)
-  if (p.on_ground) { p.vy = -2.6; p.on_ground = false; p.air_jumps = 1; }
-  else if (p.air_jumps > 0) { p.vy = -2.3; p.air_jumps -= 1; }
+  // W ou Espaço: pulo (e pulo duplo) — pulo +50% (altura ~14 unidades)
+  if (p.on_ground) { p.vy = -3.9; p.on_ground = false; p.air_jumps = 1; sfx('jump'); }
+  else if (p.air_jumps > 0) { p.vy = -3.45; p.air_jumps -= 1; sfx('jump'); }
 }
 function do_drop(p) {
   // S: desce através de plataforma 1-way (se não estiver no chão principal)
@@ -326,8 +395,14 @@ function update() {
     } else if (p.dead_t > 0) {
       p.dead_t -= 1;
       if (p.dead_t <= 0) {
-        p.alive = true; p.x = 40 + (p.id - 1) * 56; p.y = 40; p.vy = 0; p.vx = 0;
-        p.lava_hits = 0; p.fire_charge = 0; p.fire_charging = false; p.seal_active = null;
+        // respawna: gasta 1 vida; se zerou, fica eliminado (não respawna mais)
+        p.lives -= 1;
+        if (p.lives <= 0) {
+          p.alive = false; p.dead_t = -1; // eliminado de vez
+        } else {
+          p.alive = true; p.x = 40 + (p.id - 1) * 56; p.y = 40; p.vy = 0; p.vx = 0;
+          p.lava_hits = 0; p.fire_charge = 0; p.fire_charging = false; p.seal_active = null;
+        }
       }
     }
   }
@@ -360,6 +435,10 @@ function draw() {
     rect(x, LAVA_Y, 4, H - LAVA_Y, PAL.lava);
     if (Math.floor(frame / 6 + x / 4) % 2 === 0) rect(x, LAVA_Y, 4, 2, PAL.lava2);
   }
+  // túneis de warp (Pac-Man) nas bordas esquerda/direita
+  const warpCol = (Math.floor(frame / 4) % 2 === 0) ? PAL.seal : '#0f6a8f';
+  rect(-1, 0, 3, LAVA_Y, warpCol);
+  rect(W - 2, 0, 3, LAVA_Y, warpCol);
   // plataformas
   for (const pl of platforms) {
     rect(pl.x, pl.y, pl.w, Math.min(pl.h, 6), PAL.plat2);
@@ -367,8 +446,14 @@ function draw() {
   }
   // selos
   for (const s of seals) if (s.alive) { ctx.fillStyle = PAL.seal; ctx.beginPath(); ctx.arc(s.x * SCALE, s.y * SCALE, 2 * SCALE, 0, 7); ctx.fill(); }
-  // bolas
-  for (const pr of projectiles) if (pr.alive) { ctx.fillStyle = PAL.fire; ctx.beginPath(); ctx.arc(pr.x * SCALE, pr.y * SCALE, 2 * SCALE, 0, 7); ctx.fill(); }
+  // bolas (a "aumentada" é maior e vermelha)
+  for (const pr of projectiles) {
+    if (pr.alive) {
+      const col = pr.big ? PAL.lava2 : PAL.fire;
+      ctx.fillStyle = col; ctx.beginPath(); ctx.arc(pr.x * SCALE, pr.y * SCALE, (pr.r || 3) * SCALE, 0, 7); ctx.fill();
+      ctx.fillStyle = pr.big ? PAL.lava2 : PAL.lava; ctx.beginPath(); ctx.arc(pr.x * SCALE, pr.y * SCALE, Math.max(1, (pr.r || 3) - 2) * SCALE, 0, 7); ctx.fill();
+    }
+  }
   // partículas
   for (const s of sparks) { ctx.fillStyle = s.color; ctx.fillRect(s.x * SCALE, s.y * SCALE, SCALE, SCALE); }
   // players
@@ -401,13 +486,50 @@ function draw_player(p) {
   ctx.fillText(String(p.id), x * SCALE - 2 * SCALE, y * SCALE - 4 * SCALE);
 }
 function draw_hud() {
+  const HUD_TOP = 512; // abaixo da arena (mundo 128*4)
   ctx.fillStyle = PAL.txt; ctx.font = `${Math.floor(SCALE * 1.3)}px monospace`;
   ctx.fillText('HELLBALL PLATAFORMA', 8, 16);
   ctx.fillStyle = PAL.dim;
   ctx.fillText('A/D mover  W/Esp pular  S descer  SHIFT barrida  botão-esq bola(2s)  botão-dir/C selo(4s)  R reset', 8, 16 + SCALE * 3);
+
+  // ── painel de jogadores (vidas + leveza) ────────────────────────────────
+  const pw = 256;               // largura por painel (4 jogadores em 1024px)
+  for (const p of players) {
+    const px = (p.id - 1) * pw;
+    // fundo do painel
+    ctx.fillStyle = '#14141c';
+    ctx.fillRect(px, HUD_TOP, pw - 2, 88);
+    // cor do jogador (ícone)
+    ctx.fillStyle = p.alive ? p.color : '#333';
+    ctx.fillRect(px + 10, HUD_TOP + 12, 18, 18);
+    // id
+    ctx.fillStyle = PAL.txt; ctx.font = `${Math.floor(SCALE * 0.9)}px monospace`;
+    ctx.fillText('J' + p.id + (p.id === 1 ? ' (você)' : ''), px + 34, HUD_TOP + 16);
+    // vidas (corações) — cheios/vazios
+    let hearts = '';
+    for (let i = 0; i < 3; i++) hearts += (i < p.lives) ? '♥' : '♡';
+    ctx.font = `${Math.floor(SCALE * 1.2)}px monospace`;
+    ctx.fillStyle = p.alive ? '#ff5577' : '#555';
+    ctx.fillText(hearts, px + 10, HUD_TOP + 44);
+    // leveza (barra: quanto mais leve, mais cheia/amarela)
+    ctx.font = `${Math.floor(SCALE * 0.8)}px monospace`;
+    ctx.fillStyle = PAL.dim;
+    ctx.fillText('leveza', px + 10, HUD_TOP + 62);
+    const barW = pw - 120;
+    ctx.fillStyle = '#333';
+    ctx.fillRect(px + 58, HUD_TOP + 55, barW, 10);
+    const lightPct = clamp(p.lava_hits / 8, 0, 1);
+    ctx.fillStyle = lightPct > 0.6 ? PAL.lava2 : PAL.fire;
+    ctx.fillRect(px + 58, HUD_TOP + 55, barW * lightPct, 10);
+    if (!p.alive) {
+      ctx.fillStyle = PAL.lava2; ctx.font = `${Math.floor(SCALE * 1.1)}px monospace`;
+      ctx.fillText('ELIMINADO', px + 10, HUD_TOP + 84);
+    }
+  }
+
   if (round_done) {
     ctx.fillStyle = PAL.lava2; ctx.font = `${Math.floor(SCALE * 2.4)}px monospace`;
-    ctx.fillText('VENCEDOR: ' + winner, 30 * SCALE, 60 * SCALE);
+    ctx.fillText(winner > 0 ? 'VENCEDOR: ' + winner : 'EMPATE', 30 * SCALE, 60 * SCALE);
     ctx.fillStyle = PAL.txt; ctx.font = `${Math.floor(SCALE * 1.2)}px monospace`;
     ctx.fillText('pressione R p/ reiniciar', 30 * SCALE, 70 * SCALE);
   }

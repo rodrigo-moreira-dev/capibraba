@@ -13,6 +13,8 @@ const ARENA_SCENES := {
 	"lava_flat":      "res://scenes/levels/lava_flat.tscn",
 	"lava_islands":   "res://scenes/levels/lava_islands.tscn",
 	"lava_shrinking": "res://scenes/levels/lava_shrinking.tscn",
+	"pico8_arena":    "res://scenes/levels/pico8_arena.tscn",
+	"pico8_arena_2":  "res://scenes/levels/pico8_arena_2.tscn",
 }
 
 const MODE_NAMES := {
@@ -20,8 +22,11 @@ const MODE_NAMES := {
 	"hellball":      "Hellball",
 	"hellball_platform": "Hellball Plataforma",
 	"hellball_topdown":  "Hellball Topdown",
+	"pico8":         "PICO-8 (Prova de Conceito)",
 	"magnet": "Ímãs",
 	"swords": "Espadas",
+	"moba": "五 · Cinco Elementos",
+	"moba_pico8": "五 · Protótipo PICO-8",
 	"capivara_bomb": "Capivara Bomb",
 	"king_of_hill":  "King of the Hill",
 	"race":          "Corrida de Obstáculos",
@@ -32,6 +37,8 @@ const ARENA_NAMES := {
 	"lava_flat":      "Plataforma Central",
 	"lava_islands":   "Ilhas de Lava",
 	"lava_shrinking": "Plataforma Maldita",
+	"pico8_arena":    "Passarela Tracejada",
+	"pico8_arena_2":  "Torres e Ilhas",
 }
 
 @onready var back_btn:    Button        = $CC/PC/MC/VBox/BackBtn
@@ -54,14 +61,14 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 	var mode_str: String = MODE_NAMES.get(GameSettings.selected_mode, "—")
-	if GameSettings.selected_mode == "last_standing":
+	if GameSettings.selected_mode == "last_standing" or GameSettings.selected_mode == "pico8":
 		mode_str += " · " + ARENA_NAMES.get(GameSettings.selected_arena, "")
 	mode_label.text = "Modo: " + mode_str
 
 	back_btn.pressed.connect(func() -> void:
 		NetworkManager.disconnect_game()
 		var back_scene := "res://scenes/ui/arena_select.tscn" \
-			if GameSettings.selected_mode == "last_standing" \
+			if (GameSettings.selected_mode == "last_standing" or GameSettings.selected_mode == "pico8") \
 			else "res://scenes/ui/mode_select.tscn"
 		get_tree().change_scene_to_file(back_scene)
 	)
@@ -237,6 +244,15 @@ func _start_game(preset_id: String) -> void:
 			scene = "res://scenes/levels/magnet_arena.tscn"
 		"swords":
 			scene = "res://scenes/levels/sword_arena.tscn"
+		"moba":
+			scene = "res://scenes/levels/moba_arena.tscn"
+		"moba_pico8":
+			scene = "res://scenes/levels/moba_pico8_arena.tscn"
+		"pico8":
+			scene = ARENA_SCENES.get(
+				GameSettings.selected_arena,
+				"res://scenes/levels/pico8_arena.tscn"
+			)
 		_:
 			scene = ARENA_SCENES.get(
 				GameSettings.selected_arena,

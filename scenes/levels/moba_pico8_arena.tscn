@@ -1,0 +1,6053 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/arena/arena_camera_2d.gd" id="cam"]
+[ext_resource type="Script" path="res://scripts/game/moba_match_manager.gd" id="mgr"]
+[ext_resource type="Script" path="res://scripts/moba/element_river.gd" id="river"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="pm"]
+[ext_resource type="PackedScene" path="res://scenes/player/moba_pico8_player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/units/golem.tscn" id="golem"]
+[ext_resource type="Texture2D" path="res://assets/art/tiles/tile_ground.png" id="t_ground"]
+[ext_resource type="Texture2D" path="res://assets/art/tiles/tile_brush.png" id="t_brush"]
+[ext_resource type="Texture2D" path="res://assets/art/tiles/tile_riverbed.png" id="t_riverbed"]
+[ext_resource type="Texture2D" path="res://assets/art/tiles/tile_base_a.png" id="t_base_a"]
+[ext_resource type="Texture2D" path="res://assets/art/tiles/tile_base_b.png" id="t_base_b"]
+[ext_resource type="Texture2D" path="res://assets/art/tiles/tile_wall.png" id="t_wall"]
+
+[sub_resource type="RectangleShape2D" id="Shape_wall"]
+size = Vector2(26, 26)
+
+[node name="MobaPico8Arena" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(2.6, 2.6)
+script = ExtResource("cam")
+
+[node name="Background" type="Polygon2D" parent="."]
+color = Color(0.05, 0.06, 0.08, 1)
+polygon = PackedVector2Array(-320, -210, 320, -210, 320, 210, -320, 210)
+
+[node name="ElementRiver" type="Node2D" parent="."]
+script = ExtResource("river")
+art_mode = true
+band_y = 20.0
+band_half_height = 36.0
+bank_left_x = -250.0
+bank_right_x = 250.0
+
+[node name="Lane" type="Node2D" parent="."]
+
+[node name="T0_0" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-280, -70)
+texture = ExtResource("t_ground")
+
+[node name="T1_0" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-264, -70)
+texture = ExtResource("t_ground")
+
+[node name="T2_0" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-248, -70)
+texture = ExtResource("t_ground")
+
+[node name="T3_0" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-232, -70)
+texture = ExtResource("t_ground")
+
+[node name="T4_0" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-216, -70)
+texture = ExtResource("t_ground")
+
+[node name="T5_0" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-200, -70)
+texture = ExtResource("t_ground")
+
+[node name="T6_0" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-184, -70)
+texture = ExtResource("t_ground")
+
+[node name="T7_0" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-168, -70)
+texture = ExtResource("t_ground")
+
+[node name="T8_0" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-152, -70)
+texture = ExtResource("t_ground")
+
+[node name="T9_0" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-136, -70)
+texture = ExtResource("t_ground")
+
+[node name="T10_0" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-120, -70)
+texture = ExtResource("t_ground")
+
+[node name="T11_0" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-104, -70)
+texture = ExtResource("t_ground")
+
+[node name="T12_0" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-88, -70)
+texture = ExtResource("t_ground")
+
+[node name="T13_0" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-72, -70)
+texture = ExtResource("t_ground")
+
+[node name="T14_0" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-56, -70)
+texture = ExtResource("t_ground")
+
+[node name="T15_0" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-40, -70)
+texture = ExtResource("t_ground")
+
+[node name="T16_0" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-24, -70)
+texture = ExtResource("t_ground")
+
+[node name="T17_0" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-8, -70)
+texture = ExtResource("t_ground")
+
+[node name="T18_0" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(8, -70)
+texture = ExtResource("t_ground")
+
+[node name="T19_0" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(24, -70)
+texture = ExtResource("t_ground")
+
+[node name="T20_0" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(40, -70)
+texture = ExtResource("t_ground")
+
+[node name="T21_0" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(56, -70)
+texture = ExtResource("t_ground")
+
+[node name="T22_0" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(72, -70)
+texture = ExtResource("t_ground")
+
+[node name="T23_0" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(88, -70)
+texture = ExtResource("t_ground")
+
+[node name="T24_0" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(104, -70)
+texture = ExtResource("t_ground")
+
+[node name="T25_0" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(120, -70)
+texture = ExtResource("t_ground")
+
+[node name="T26_0" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(136, -70)
+texture = ExtResource("t_ground")
+
+[node name="T27_0" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(152, -70)
+texture = ExtResource("t_ground")
+
+[node name="T28_0" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(168, -70)
+texture = ExtResource("t_ground")
+
+[node name="T29_0" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(184, -70)
+texture = ExtResource("t_ground")
+
+[node name="T30_0" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(200, -70)
+texture = ExtResource("t_ground")
+
+[node name="T31_0" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(216, -70)
+texture = ExtResource("t_ground")
+
+[node name="T32_0" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(232, -70)
+texture = ExtResource("t_ground")
+
+[node name="T33_0" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(248, -70)
+texture = ExtResource("t_ground")
+
+[node name="T34_0" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(264, -70)
+texture = ExtResource("t_ground")
+
+[node name="T0_1" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-280, -54)
+texture = ExtResource("t_ground")
+
+[node name="T1_1" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-264, -54)
+texture = ExtResource("t_ground")
+
+[node name="T2_1" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-248, -54)
+texture = ExtResource("t_ground")
+
+[node name="T3_1" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-232, -54)
+texture = ExtResource("t_ground")
+
+[node name="T4_1" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-216, -54)
+texture = ExtResource("t_ground")
+
+[node name="T5_1" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-200, -54)
+texture = ExtResource("t_ground")
+
+[node name="T6_1" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-184, -54)
+texture = ExtResource("t_ground")
+
+[node name="T7_1" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-168, -54)
+texture = ExtResource("t_ground")
+
+[node name="T8_1" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-152, -54)
+texture = ExtResource("t_ground")
+
+[node name="T9_1" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-136, -54)
+texture = ExtResource("t_ground")
+
+[node name="T10_1" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-120, -54)
+texture = ExtResource("t_ground")
+
+[node name="T11_1" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-104, -54)
+texture = ExtResource("t_ground")
+
+[node name="T12_1" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-88, -54)
+texture = ExtResource("t_ground")
+
+[node name="T13_1" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-72, -54)
+texture = ExtResource("t_ground")
+
+[node name="T14_1" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-56, -54)
+texture = ExtResource("t_ground")
+
+[node name="T15_1" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-40, -54)
+texture = ExtResource("t_ground")
+
+[node name="T16_1" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-24, -54)
+texture = ExtResource("t_ground")
+
+[node name="T17_1" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-8, -54)
+texture = ExtResource("t_ground")
+
+[node name="T18_1" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(8, -54)
+texture = ExtResource("t_ground")
+
+[node name="T19_1" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(24, -54)
+texture = ExtResource("t_ground")
+
+[node name="T20_1" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(40, -54)
+texture = ExtResource("t_ground")
+
+[node name="T21_1" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(56, -54)
+texture = ExtResource("t_ground")
+
+[node name="T22_1" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(72, -54)
+texture = ExtResource("t_ground")
+
+[node name="T23_1" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(88, -54)
+texture = ExtResource("t_ground")
+
+[node name="T24_1" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(104, -54)
+texture = ExtResource("t_ground")
+
+[node name="T25_1" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(120, -54)
+texture = ExtResource("t_ground")
+
+[node name="T26_1" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(136, -54)
+texture = ExtResource("t_ground")
+
+[node name="T27_1" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(152, -54)
+texture = ExtResource("t_ground")
+
+[node name="T28_1" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(168, -54)
+texture = ExtResource("t_ground")
+
+[node name="T29_1" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(184, -54)
+texture = ExtResource("t_ground")
+
+[node name="T30_1" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(200, -54)
+texture = ExtResource("t_ground")
+
+[node name="T31_1" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(216, -54)
+texture = ExtResource("t_ground")
+
+[node name="T32_1" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(232, -54)
+texture = ExtResource("t_ground")
+
+[node name="T33_1" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(248, -54)
+texture = ExtResource("t_ground")
+
+[node name="T34_1" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(264, -54)
+texture = ExtResource("t_ground")
+
+[node name="T0_2" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-280, -38)
+texture = ExtResource("t_ground")
+
+[node name="T1_2" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-264, -38)
+texture = ExtResource("t_ground")
+
+[node name="T2_2" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-248, -38)
+texture = ExtResource("t_ground")
+
+[node name="T3_2" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-232, -38)
+texture = ExtResource("t_ground")
+
+[node name="T4_2" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-216, -38)
+texture = ExtResource("t_ground")
+
+[node name="T5_2" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-200, -38)
+texture = ExtResource("t_ground")
+
+[node name="T6_2" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-184, -38)
+texture = ExtResource("t_ground")
+
+[node name="T7_2" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-168, -38)
+texture = ExtResource("t_ground")
+
+[node name="T8_2" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-152, -38)
+texture = ExtResource("t_ground")
+
+[node name="T9_2" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-136, -38)
+texture = ExtResource("t_ground")
+
+[node name="T10_2" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-120, -38)
+texture = ExtResource("t_ground")
+
+[node name="T11_2" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-104, -38)
+texture = ExtResource("t_ground")
+
+[node name="T12_2" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-88, -38)
+texture = ExtResource("t_ground")
+
+[node name="T13_2" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-72, -38)
+texture = ExtResource("t_ground")
+
+[node name="T14_2" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-56, -38)
+texture = ExtResource("t_ground")
+
+[node name="T15_2" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-40, -38)
+texture = ExtResource("t_ground")
+
+[node name="T16_2" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-24, -38)
+texture = ExtResource("t_ground")
+
+[node name="T17_2" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-8, -38)
+texture = ExtResource("t_ground")
+
+[node name="T18_2" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(8, -38)
+texture = ExtResource("t_ground")
+
+[node name="T19_2" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(24, -38)
+texture = ExtResource("t_ground")
+
+[node name="T20_2" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(40, -38)
+texture = ExtResource("t_ground")
+
+[node name="T21_2" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(56, -38)
+texture = ExtResource("t_ground")
+
+[node name="T22_2" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(72, -38)
+texture = ExtResource("t_ground")
+
+[node name="T23_2" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(88, -38)
+texture = ExtResource("t_ground")
+
+[node name="T24_2" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(104, -38)
+texture = ExtResource("t_ground")
+
+[node name="T25_2" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(120, -38)
+texture = ExtResource("t_ground")
+
+[node name="T26_2" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(136, -38)
+texture = ExtResource("t_ground")
+
+[node name="T27_2" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(152, -38)
+texture = ExtResource("t_ground")
+
+[node name="T28_2" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(168, -38)
+texture = ExtResource("t_ground")
+
+[node name="T29_2" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(184, -38)
+texture = ExtResource("t_ground")
+
+[node name="T30_2" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(200, -38)
+texture = ExtResource("t_ground")
+
+[node name="T31_2" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(216, -38)
+texture = ExtResource("t_ground")
+
+[node name="T32_2" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(232, -38)
+texture = ExtResource("t_ground")
+
+[node name="T33_2" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(248, -38)
+texture = ExtResource("t_ground")
+
+[node name="T34_2" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(264, -38)
+texture = ExtResource("t_ground")
+
+[node name="T0_3" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-280, -22)
+texture = ExtResource("t_ground")
+
+[node name="T1_3" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-264, -22)
+texture = ExtResource("t_ground")
+
+[node name="T2_3" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-248, -22)
+texture = ExtResource("t_ground")
+
+[node name="T3_3" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-232, -22)
+texture = ExtResource("t_ground")
+
+[node name="T4_3" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-216, -22)
+texture = ExtResource("t_ground")
+
+[node name="T5_3" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-200, -22)
+texture = ExtResource("t_ground")
+
+[node name="T6_3" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-184, -22)
+texture = ExtResource("t_ground")
+
+[node name="T7_3" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-168, -22)
+texture = ExtResource("t_ground")
+
+[node name="T8_3" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-152, -22)
+texture = ExtResource("t_ground")
+
+[node name="T9_3" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-136, -22)
+texture = ExtResource("t_ground")
+
+[node name="T10_3" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-120, -22)
+texture = ExtResource("t_ground")
+
+[node name="T11_3" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-104, -22)
+texture = ExtResource("t_ground")
+
+[node name="T12_3" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-88, -22)
+texture = ExtResource("t_ground")
+
+[node name="T13_3" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-72, -22)
+texture = ExtResource("t_ground")
+
+[node name="T14_3" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-56, -22)
+texture = ExtResource("t_ground")
+
+[node name="T15_3" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-40, -22)
+texture = ExtResource("t_ground")
+
+[node name="T16_3" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-24, -22)
+texture = ExtResource("t_ground")
+
+[node name="T17_3" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-8, -22)
+texture = ExtResource("t_ground")
+
+[node name="T18_3" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(8, -22)
+texture = ExtResource("t_ground")
+
+[node name="T19_3" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(24, -22)
+texture = ExtResource("t_ground")
+
+[node name="T20_3" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(40, -22)
+texture = ExtResource("t_ground")
+
+[node name="T21_3" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(56, -22)
+texture = ExtResource("t_ground")
+
+[node name="T22_3" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(72, -22)
+texture = ExtResource("t_ground")
+
+[node name="T23_3" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(88, -22)
+texture = ExtResource("t_ground")
+
+[node name="T24_3" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(104, -22)
+texture = ExtResource("t_ground")
+
+[node name="T25_3" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(120, -22)
+texture = ExtResource("t_ground")
+
+[node name="T26_3" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(136, -22)
+texture = ExtResource("t_ground")
+
+[node name="T27_3" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(152, -22)
+texture = ExtResource("t_ground")
+
+[node name="T28_3" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(168, -22)
+texture = ExtResource("t_ground")
+
+[node name="T29_3" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(184, -22)
+texture = ExtResource("t_ground")
+
+[node name="T30_3" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(200, -22)
+texture = ExtResource("t_ground")
+
+[node name="T31_3" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(216, -22)
+texture = ExtResource("t_ground")
+
+[node name="T32_3" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(232, -22)
+texture = ExtResource("t_ground")
+
+[node name="T33_3" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(248, -22)
+texture = ExtResource("t_ground")
+
+[node name="T34_3" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(264, -22)
+texture = ExtResource("t_ground")
+
+[node name="T0_4" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-280, -6)
+texture = ExtResource("t_ground")
+
+[node name="T1_4" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-264, -6)
+texture = ExtResource("t_ground")
+
+[node name="T2_4" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-248, -6)
+texture = ExtResource("t_ground")
+
+[node name="T3_4" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-232, -6)
+texture = ExtResource("t_ground")
+
+[node name="T4_4" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-216, -6)
+texture = ExtResource("t_ground")
+
+[node name="T5_4" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-200, -6)
+texture = ExtResource("t_ground")
+
+[node name="T6_4" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-184, -6)
+texture = ExtResource("t_ground")
+
+[node name="T7_4" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-168, -6)
+texture = ExtResource("t_ground")
+
+[node name="T8_4" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-152, -6)
+texture = ExtResource("t_ground")
+
+[node name="T9_4" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-136, -6)
+texture = ExtResource("t_ground")
+
+[node name="T10_4" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-120, -6)
+texture = ExtResource("t_ground")
+
+[node name="T11_4" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-104, -6)
+texture = ExtResource("t_ground")
+
+[node name="T12_4" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-88, -6)
+texture = ExtResource("t_ground")
+
+[node name="T13_4" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-72, -6)
+texture = ExtResource("t_ground")
+
+[node name="T14_4" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-56, -6)
+texture = ExtResource("t_ground")
+
+[node name="T15_4" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-40, -6)
+texture = ExtResource("t_ground")
+
+[node name="T16_4" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-24, -6)
+texture = ExtResource("t_ground")
+
+[node name="T17_4" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-8, -6)
+texture = ExtResource("t_ground")
+
+[node name="T18_4" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(8, -6)
+texture = ExtResource("t_ground")
+
+[node name="T19_4" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(24, -6)
+texture = ExtResource("t_ground")
+
+[node name="T20_4" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(40, -6)
+texture = ExtResource("t_ground")
+
+[node name="T21_4" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(56, -6)
+texture = ExtResource("t_ground")
+
+[node name="T22_4" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(72, -6)
+texture = ExtResource("t_ground")
+
+[node name="T23_4" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(88, -6)
+texture = ExtResource("t_ground")
+
+[node name="T24_4" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(104, -6)
+texture = ExtResource("t_ground")
+
+[node name="T25_4" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(120, -6)
+texture = ExtResource("t_ground")
+
+[node name="T26_4" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(136, -6)
+texture = ExtResource("t_ground")
+
+[node name="T27_4" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(152, -6)
+texture = ExtResource("t_ground")
+
+[node name="T28_4" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(168, -6)
+texture = ExtResource("t_ground")
+
+[node name="T29_4" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(184, -6)
+texture = ExtResource("t_ground")
+
+[node name="T30_4" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(200, -6)
+texture = ExtResource("t_ground")
+
+[node name="T31_4" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(216, -6)
+texture = ExtResource("t_ground")
+
+[node name="T32_4" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(232, -6)
+texture = ExtResource("t_ground")
+
+[node name="T33_4" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(248, -6)
+texture = ExtResource("t_ground")
+
+[node name="T34_4" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(264, -6)
+texture = ExtResource("t_ground")
+
+[node name="T0_5" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-280, 10)
+texture = ExtResource("t_ground")
+
+[node name="T1_5" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-264, 10)
+texture = ExtResource("t_ground")
+
+[node name="T2_5" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-248, 10)
+texture = ExtResource("t_ground")
+
+[node name="T3_5" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-232, 10)
+texture = ExtResource("t_ground")
+
+[node name="T4_5" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-216, 10)
+texture = ExtResource("t_ground")
+
+[node name="T5_5" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-200, 10)
+texture = ExtResource("t_ground")
+
+[node name="T6_5" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-184, 10)
+texture = ExtResource("t_ground")
+
+[node name="T7_5" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-168, 10)
+texture = ExtResource("t_ground")
+
+[node name="T8_5" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-152, 10)
+texture = ExtResource("t_ground")
+
+[node name="T9_5" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-136, 10)
+texture = ExtResource("t_ground")
+
+[node name="T10_5" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-120, 10)
+texture = ExtResource("t_ground")
+
+[node name="T11_5" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-104, 10)
+texture = ExtResource("t_ground")
+
+[node name="T12_5" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-88, 10)
+texture = ExtResource("t_ground")
+
+[node name="T13_5" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-72, 10)
+texture = ExtResource("t_ground")
+
+[node name="T14_5" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-56, 10)
+texture = ExtResource("t_ground")
+
+[node name="T15_5" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-40, 10)
+texture = ExtResource("t_ground")
+
+[node name="T16_5" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-24, 10)
+texture = ExtResource("t_ground")
+
+[node name="T17_5" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-8, 10)
+texture = ExtResource("t_ground")
+
+[node name="T18_5" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(8, 10)
+texture = ExtResource("t_ground")
+
+[node name="T19_5" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(24, 10)
+texture = ExtResource("t_ground")
+
+[node name="T20_5" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(40, 10)
+texture = ExtResource("t_ground")
+
+[node name="T21_5" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(56, 10)
+texture = ExtResource("t_ground")
+
+[node name="T22_5" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(72, 10)
+texture = ExtResource("t_ground")
+
+[node name="T23_5" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(88, 10)
+texture = ExtResource("t_ground")
+
+[node name="T24_5" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(104, 10)
+texture = ExtResource("t_ground")
+
+[node name="T25_5" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(120, 10)
+texture = ExtResource("t_ground")
+
+[node name="T26_5" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(136, 10)
+texture = ExtResource("t_ground")
+
+[node name="T27_5" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(152, 10)
+texture = ExtResource("t_ground")
+
+[node name="T28_5" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(168, 10)
+texture = ExtResource("t_ground")
+
+[node name="T29_5" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(184, 10)
+texture = ExtResource("t_ground")
+
+[node name="T30_5" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(200, 10)
+texture = ExtResource("t_ground")
+
+[node name="T31_5" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(216, 10)
+texture = ExtResource("t_ground")
+
+[node name="T32_5" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(232, 10)
+texture = ExtResource("t_ground")
+
+[node name="T33_5" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(248, 10)
+texture = ExtResource("t_ground")
+
+[node name="T34_5" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(264, 10)
+texture = ExtResource("t_ground")
+
+[node name="T0_6" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-280, 26)
+texture = ExtResource("t_ground")
+
+[node name="T1_6" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-264, 26)
+texture = ExtResource("t_ground")
+
+[node name="T2_6" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-248, 26)
+texture = ExtResource("t_ground")
+
+[node name="T3_6" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-232, 26)
+texture = ExtResource("t_ground")
+
+[node name="T4_6" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-216, 26)
+texture = ExtResource("t_ground")
+
+[node name="T5_6" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-200, 26)
+texture = ExtResource("t_ground")
+
+[node name="T6_6" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-184, 26)
+texture = ExtResource("t_ground")
+
+[node name="T7_6" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-168, 26)
+texture = ExtResource("t_ground")
+
+[node name="T8_6" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-152, 26)
+texture = ExtResource("t_ground")
+
+[node name="T9_6" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-136, 26)
+texture = ExtResource("t_ground")
+
+[node name="T10_6" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-120, 26)
+texture = ExtResource("t_ground")
+
+[node name="T11_6" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-104, 26)
+texture = ExtResource("t_ground")
+
+[node name="T12_6" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-88, 26)
+texture = ExtResource("t_ground")
+
+[node name="T13_6" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-72, 26)
+texture = ExtResource("t_ground")
+
+[node name="T14_6" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-56, 26)
+texture = ExtResource("t_ground")
+
+[node name="T15_6" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-40, 26)
+texture = ExtResource("t_ground")
+
+[node name="T16_6" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-24, 26)
+texture = ExtResource("t_ground")
+
+[node name="T17_6" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-8, 26)
+texture = ExtResource("t_ground")
+
+[node name="T18_6" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(8, 26)
+texture = ExtResource("t_ground")
+
+[node name="T19_6" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(24, 26)
+texture = ExtResource("t_ground")
+
+[node name="T20_6" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(40, 26)
+texture = ExtResource("t_ground")
+
+[node name="T21_6" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(56, 26)
+texture = ExtResource("t_ground")
+
+[node name="T22_6" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(72, 26)
+texture = ExtResource("t_ground")
+
+[node name="T23_6" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(88, 26)
+texture = ExtResource("t_ground")
+
+[node name="T24_6" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(104, 26)
+texture = ExtResource("t_ground")
+
+[node name="T25_6" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(120, 26)
+texture = ExtResource("t_ground")
+
+[node name="T26_6" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(136, 26)
+texture = ExtResource("t_ground")
+
+[node name="T27_6" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(152, 26)
+texture = ExtResource("t_ground")
+
+[node name="T28_6" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(168, 26)
+texture = ExtResource("t_ground")
+
+[node name="T29_6" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(184, 26)
+texture = ExtResource("t_ground")
+
+[node name="T30_6" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(200, 26)
+texture = ExtResource("t_ground")
+
+[node name="T31_6" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(216, 26)
+texture = ExtResource("t_ground")
+
+[node name="T32_6" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(232, 26)
+texture = ExtResource("t_ground")
+
+[node name="T33_6" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(248, 26)
+texture = ExtResource("t_ground")
+
+[node name="T34_6" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(264, 26)
+texture = ExtResource("t_ground")
+
+[node name="T0_7" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-280, 42)
+texture = ExtResource("t_ground")
+
+[node name="T1_7" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-264, 42)
+texture = ExtResource("t_ground")
+
+[node name="T2_7" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-248, 42)
+texture = ExtResource("t_ground")
+
+[node name="T3_7" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-232, 42)
+texture = ExtResource("t_ground")
+
+[node name="T4_7" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-216, 42)
+texture = ExtResource("t_ground")
+
+[node name="T5_7" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-200, 42)
+texture = ExtResource("t_ground")
+
+[node name="T6_7" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-184, 42)
+texture = ExtResource("t_ground")
+
+[node name="T7_7" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-168, 42)
+texture = ExtResource("t_ground")
+
+[node name="T8_7" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-152, 42)
+texture = ExtResource("t_ground")
+
+[node name="T9_7" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-136, 42)
+texture = ExtResource("t_ground")
+
+[node name="T10_7" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-120, 42)
+texture = ExtResource("t_ground")
+
+[node name="T11_7" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-104, 42)
+texture = ExtResource("t_ground")
+
+[node name="T12_7" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-88, 42)
+texture = ExtResource("t_ground")
+
+[node name="T13_7" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-72, 42)
+texture = ExtResource("t_ground")
+
+[node name="T14_7" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-56, 42)
+texture = ExtResource("t_ground")
+
+[node name="T15_7" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-40, 42)
+texture = ExtResource("t_ground")
+
+[node name="T16_7" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-24, 42)
+texture = ExtResource("t_ground")
+
+[node name="T17_7" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-8, 42)
+texture = ExtResource("t_ground")
+
+[node name="T18_7" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(8, 42)
+texture = ExtResource("t_ground")
+
+[node name="T19_7" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(24, 42)
+texture = ExtResource("t_ground")
+
+[node name="T20_7" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(40, 42)
+texture = ExtResource("t_ground")
+
+[node name="T21_7" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(56, 42)
+texture = ExtResource("t_ground")
+
+[node name="T22_7" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(72, 42)
+texture = ExtResource("t_ground")
+
+[node name="T23_7" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(88, 42)
+texture = ExtResource("t_ground")
+
+[node name="T24_7" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(104, 42)
+texture = ExtResource("t_ground")
+
+[node name="T25_7" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(120, 42)
+texture = ExtResource("t_ground")
+
+[node name="T26_7" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(136, 42)
+texture = ExtResource("t_ground")
+
+[node name="T27_7" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(152, 42)
+texture = ExtResource("t_ground")
+
+[node name="T28_7" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(168, 42)
+texture = ExtResource("t_ground")
+
+[node name="T29_7" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(184, 42)
+texture = ExtResource("t_ground")
+
+[node name="T30_7" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(200, 42)
+texture = ExtResource("t_ground")
+
+[node name="T31_7" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(216, 42)
+texture = ExtResource("t_ground")
+
+[node name="T32_7" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(232, 42)
+texture = ExtResource("t_ground")
+
+[node name="T33_7" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(248, 42)
+texture = ExtResource("t_ground")
+
+[node name="T34_7" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(264, 42)
+texture = ExtResource("t_ground")
+
+[node name="T0_8" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-280, 58)
+texture = ExtResource("t_ground")
+
+[node name="T1_8" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-264, 58)
+texture = ExtResource("t_ground")
+
+[node name="T2_8" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-248, 58)
+texture = ExtResource("t_ground")
+
+[node name="T3_8" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-232, 58)
+texture = ExtResource("t_ground")
+
+[node name="T4_8" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-216, 58)
+texture = ExtResource("t_ground")
+
+[node name="T5_8" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-200, 58)
+texture = ExtResource("t_ground")
+
+[node name="T6_8" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-184, 58)
+texture = ExtResource("t_ground")
+
+[node name="T7_8" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-168, 58)
+texture = ExtResource("t_ground")
+
+[node name="T8_8" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-152, 58)
+texture = ExtResource("t_ground")
+
+[node name="T9_8" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-136, 58)
+texture = ExtResource("t_ground")
+
+[node name="T10_8" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-120, 58)
+texture = ExtResource("t_ground")
+
+[node name="T11_8" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-104, 58)
+texture = ExtResource("t_ground")
+
+[node name="T12_8" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-88, 58)
+texture = ExtResource("t_ground")
+
+[node name="T13_8" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-72, 58)
+texture = ExtResource("t_ground")
+
+[node name="T14_8" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-56, 58)
+texture = ExtResource("t_ground")
+
+[node name="T15_8" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-40, 58)
+texture = ExtResource("t_ground")
+
+[node name="T16_8" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-24, 58)
+texture = ExtResource("t_ground")
+
+[node name="T17_8" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-8, 58)
+texture = ExtResource("t_ground")
+
+[node name="T18_8" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(8, 58)
+texture = ExtResource("t_ground")
+
+[node name="T19_8" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(24, 58)
+texture = ExtResource("t_ground")
+
+[node name="T20_8" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(40, 58)
+texture = ExtResource("t_ground")
+
+[node name="T21_8" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(56, 58)
+texture = ExtResource("t_ground")
+
+[node name="T22_8" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(72, 58)
+texture = ExtResource("t_ground")
+
+[node name="T23_8" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(88, 58)
+texture = ExtResource("t_ground")
+
+[node name="T24_8" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(104, 58)
+texture = ExtResource("t_ground")
+
+[node name="T25_8" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(120, 58)
+texture = ExtResource("t_ground")
+
+[node name="T26_8" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(136, 58)
+texture = ExtResource("t_ground")
+
+[node name="T27_8" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(152, 58)
+texture = ExtResource("t_ground")
+
+[node name="T28_8" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(168, 58)
+texture = ExtResource("t_ground")
+
+[node name="T29_8" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(184, 58)
+texture = ExtResource("t_ground")
+
+[node name="T30_8" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(200, 58)
+texture = ExtResource("t_ground")
+
+[node name="T31_8" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(216, 58)
+texture = ExtResource("t_ground")
+
+[node name="T32_8" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(232, 58)
+texture = ExtResource("t_ground")
+
+[node name="T33_8" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(248, 58)
+texture = ExtResource("t_ground")
+
+[node name="T34_8" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(264, 58)
+texture = ExtResource("t_ground")
+
+[node name="T0_9" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-280, 74)
+texture = ExtResource("t_ground")
+
+[node name="T1_9" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-264, 74)
+texture = ExtResource("t_ground")
+
+[node name="T2_9" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-248, 74)
+texture = ExtResource("t_ground")
+
+[node name="T3_9" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-232, 74)
+texture = ExtResource("t_ground")
+
+[node name="T4_9" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-216, 74)
+texture = ExtResource("t_ground")
+
+[node name="T5_9" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-200, 74)
+texture = ExtResource("t_ground")
+
+[node name="T6_9" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-184, 74)
+texture = ExtResource("t_ground")
+
+[node name="T7_9" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-168, 74)
+texture = ExtResource("t_ground")
+
+[node name="T8_9" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-152, 74)
+texture = ExtResource("t_ground")
+
+[node name="T9_9" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-136, 74)
+texture = ExtResource("t_ground")
+
+[node name="T10_9" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-120, 74)
+texture = ExtResource("t_ground")
+
+[node name="T11_9" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-104, 74)
+texture = ExtResource("t_ground")
+
+[node name="T12_9" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-88, 74)
+texture = ExtResource("t_ground")
+
+[node name="T13_9" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-72, 74)
+texture = ExtResource("t_ground")
+
+[node name="T14_9" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-56, 74)
+texture = ExtResource("t_ground")
+
+[node name="T15_9" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-40, 74)
+texture = ExtResource("t_ground")
+
+[node name="T16_9" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-24, 74)
+texture = ExtResource("t_ground")
+
+[node name="T17_9" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-8, 74)
+texture = ExtResource("t_ground")
+
+[node name="T18_9" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(8, 74)
+texture = ExtResource("t_ground")
+
+[node name="T19_9" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(24, 74)
+texture = ExtResource("t_ground")
+
+[node name="T20_9" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(40, 74)
+texture = ExtResource("t_ground")
+
+[node name="T21_9" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(56, 74)
+texture = ExtResource("t_ground")
+
+[node name="T22_9" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(72, 74)
+texture = ExtResource("t_ground")
+
+[node name="T23_9" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(88, 74)
+texture = ExtResource("t_ground")
+
+[node name="T24_9" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(104, 74)
+texture = ExtResource("t_ground")
+
+[node name="T25_9" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(120, 74)
+texture = ExtResource("t_ground")
+
+[node name="T26_9" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(136, 74)
+texture = ExtResource("t_ground")
+
+[node name="T27_9" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(152, 74)
+texture = ExtResource("t_ground")
+
+[node name="T28_9" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(168, 74)
+texture = ExtResource("t_ground")
+
+[node name="T29_9" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(184, 74)
+texture = ExtResource("t_ground")
+
+[node name="T30_9" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(200, 74)
+texture = ExtResource("t_ground")
+
+[node name="T31_9" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(216, 74)
+texture = ExtResource("t_ground")
+
+[node name="T32_9" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(232, 74)
+texture = ExtResource("t_ground")
+
+[node name="T33_9" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(248, 74)
+texture = ExtResource("t_ground")
+
+[node name="T34_9" type="Sprite2D" parent="Lane"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(264, 74)
+texture = ExtResource("t_ground")
+
+[node name="BushNorth" type="Node2D" parent="."]
+
+[node name="T0_0" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-250, -150)
+texture = ExtResource("t_brush")
+
+[node name="T1_0" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-234, -150)
+texture = ExtResource("t_brush")
+
+[node name="T2_0" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-218, -150)
+texture = ExtResource("t_brush")
+
+[node name="T3_0" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-202, -150)
+texture = ExtResource("t_brush")
+
+[node name="T4_0" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-186, -150)
+texture = ExtResource("t_brush")
+
+[node name="T5_0" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-170, -150)
+texture = ExtResource("t_brush")
+
+[node name="T6_0" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-154, -150)
+texture = ExtResource("t_brush")
+
+[node name="T7_0" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-138, -150)
+texture = ExtResource("t_brush")
+
+[node name="T8_0" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-122, -150)
+texture = ExtResource("t_brush")
+
+[node name="T9_0" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-106, -150)
+texture = ExtResource("t_brush")
+
+[node name="T10_0" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-90, -150)
+texture = ExtResource("t_brush")
+
+[node name="T11_0" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-74, -150)
+texture = ExtResource("t_brush")
+
+[node name="T12_0" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-58, -150)
+texture = ExtResource("t_brush")
+
+[node name="T13_0" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-42, -150)
+texture = ExtResource("t_brush")
+
+[node name="T14_0" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-26, -150)
+texture = ExtResource("t_brush")
+
+[node name="T15_0" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-10, -150)
+texture = ExtResource("t_brush")
+
+[node name="T16_0" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(6, -150)
+texture = ExtResource("t_brush")
+
+[node name="T17_0" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(22, -150)
+texture = ExtResource("t_brush")
+
+[node name="T18_0" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(38, -150)
+texture = ExtResource("t_brush")
+
+[node name="T19_0" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(54, -150)
+texture = ExtResource("t_brush")
+
+[node name="T20_0" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(70, -150)
+texture = ExtResource("t_brush")
+
+[node name="T21_0" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(86, -150)
+texture = ExtResource("t_brush")
+
+[node name="T22_0" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(102, -150)
+texture = ExtResource("t_brush")
+
+[node name="T23_0" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(118, -150)
+texture = ExtResource("t_brush")
+
+[node name="T24_0" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(134, -150)
+texture = ExtResource("t_brush")
+
+[node name="T25_0" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(150, -150)
+texture = ExtResource("t_brush")
+
+[node name="T26_0" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(166, -150)
+texture = ExtResource("t_brush")
+
+[node name="T27_0" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(182, -150)
+texture = ExtResource("t_brush")
+
+[node name="T28_0" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(198, -150)
+texture = ExtResource("t_brush")
+
+[node name="T29_0" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(214, -150)
+texture = ExtResource("t_brush")
+
+[node name="T30_0" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(230, -150)
+texture = ExtResource("t_brush")
+
+[node name="T31_0" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 4, 16)
+position = Vector2(246, -150)
+texture = ExtResource("t_brush")
+
+[node name="T0_1" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-250, -134)
+texture = ExtResource("t_brush")
+
+[node name="T1_1" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-234, -134)
+texture = ExtResource("t_brush")
+
+[node name="T2_1" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-218, -134)
+texture = ExtResource("t_brush")
+
+[node name="T3_1" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-202, -134)
+texture = ExtResource("t_brush")
+
+[node name="T4_1" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-186, -134)
+texture = ExtResource("t_brush")
+
+[node name="T5_1" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-170, -134)
+texture = ExtResource("t_brush")
+
+[node name="T6_1" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-154, -134)
+texture = ExtResource("t_brush")
+
+[node name="T7_1" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-138, -134)
+texture = ExtResource("t_brush")
+
+[node name="T8_1" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-122, -134)
+texture = ExtResource("t_brush")
+
+[node name="T9_1" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-106, -134)
+texture = ExtResource("t_brush")
+
+[node name="T10_1" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-90, -134)
+texture = ExtResource("t_brush")
+
+[node name="T11_1" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-74, -134)
+texture = ExtResource("t_brush")
+
+[node name="T12_1" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-58, -134)
+texture = ExtResource("t_brush")
+
+[node name="T13_1" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-42, -134)
+texture = ExtResource("t_brush")
+
+[node name="T14_1" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-26, -134)
+texture = ExtResource("t_brush")
+
+[node name="T15_1" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-10, -134)
+texture = ExtResource("t_brush")
+
+[node name="T16_1" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(6, -134)
+texture = ExtResource("t_brush")
+
+[node name="T17_1" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(22, -134)
+texture = ExtResource("t_brush")
+
+[node name="T18_1" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(38, -134)
+texture = ExtResource("t_brush")
+
+[node name="T19_1" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(54, -134)
+texture = ExtResource("t_brush")
+
+[node name="T20_1" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(70, -134)
+texture = ExtResource("t_brush")
+
+[node name="T21_1" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(86, -134)
+texture = ExtResource("t_brush")
+
+[node name="T22_1" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(102, -134)
+texture = ExtResource("t_brush")
+
+[node name="T23_1" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(118, -134)
+texture = ExtResource("t_brush")
+
+[node name="T24_1" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(134, -134)
+texture = ExtResource("t_brush")
+
+[node name="T25_1" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(150, -134)
+texture = ExtResource("t_brush")
+
+[node name="T26_1" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(166, -134)
+texture = ExtResource("t_brush")
+
+[node name="T27_1" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(182, -134)
+texture = ExtResource("t_brush")
+
+[node name="T28_1" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(198, -134)
+texture = ExtResource("t_brush")
+
+[node name="T29_1" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(214, -134)
+texture = ExtResource("t_brush")
+
+[node name="T30_1" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(230, -134)
+texture = ExtResource("t_brush")
+
+[node name="T31_1" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 4, 16)
+position = Vector2(246, -134)
+texture = ExtResource("t_brush")
+
+[node name="T0_2" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-250, -118)
+texture = ExtResource("t_brush")
+
+[node name="T1_2" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-234, -118)
+texture = ExtResource("t_brush")
+
+[node name="T2_2" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-218, -118)
+texture = ExtResource("t_brush")
+
+[node name="T3_2" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-202, -118)
+texture = ExtResource("t_brush")
+
+[node name="T4_2" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-186, -118)
+texture = ExtResource("t_brush")
+
+[node name="T5_2" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-170, -118)
+texture = ExtResource("t_brush")
+
+[node name="T6_2" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-154, -118)
+texture = ExtResource("t_brush")
+
+[node name="T7_2" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-138, -118)
+texture = ExtResource("t_brush")
+
+[node name="T8_2" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-122, -118)
+texture = ExtResource("t_brush")
+
+[node name="T9_2" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-106, -118)
+texture = ExtResource("t_brush")
+
+[node name="T10_2" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-90, -118)
+texture = ExtResource("t_brush")
+
+[node name="T11_2" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-74, -118)
+texture = ExtResource("t_brush")
+
+[node name="T12_2" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-58, -118)
+texture = ExtResource("t_brush")
+
+[node name="T13_2" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-42, -118)
+texture = ExtResource("t_brush")
+
+[node name="T14_2" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-26, -118)
+texture = ExtResource("t_brush")
+
+[node name="T15_2" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-10, -118)
+texture = ExtResource("t_brush")
+
+[node name="T16_2" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(6, -118)
+texture = ExtResource("t_brush")
+
+[node name="T17_2" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(22, -118)
+texture = ExtResource("t_brush")
+
+[node name="T18_2" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(38, -118)
+texture = ExtResource("t_brush")
+
+[node name="T19_2" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(54, -118)
+texture = ExtResource("t_brush")
+
+[node name="T20_2" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(70, -118)
+texture = ExtResource("t_brush")
+
+[node name="T21_2" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(86, -118)
+texture = ExtResource("t_brush")
+
+[node name="T22_2" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(102, -118)
+texture = ExtResource("t_brush")
+
+[node name="T23_2" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(118, -118)
+texture = ExtResource("t_brush")
+
+[node name="T24_2" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(134, -118)
+texture = ExtResource("t_brush")
+
+[node name="T25_2" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(150, -118)
+texture = ExtResource("t_brush")
+
+[node name="T26_2" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(166, -118)
+texture = ExtResource("t_brush")
+
+[node name="T27_2" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(182, -118)
+texture = ExtResource("t_brush")
+
+[node name="T28_2" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(198, -118)
+texture = ExtResource("t_brush")
+
+[node name="T29_2" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(214, -118)
+texture = ExtResource("t_brush")
+
+[node name="T30_2" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(230, -118)
+texture = ExtResource("t_brush")
+
+[node name="T31_2" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 4, 16)
+position = Vector2(246, -118)
+texture = ExtResource("t_brush")
+
+[node name="T0_3" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-250, -102)
+texture = ExtResource("t_brush")
+
+[node name="T1_3" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-234, -102)
+texture = ExtResource("t_brush")
+
+[node name="T2_3" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-218, -102)
+texture = ExtResource("t_brush")
+
+[node name="T3_3" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-202, -102)
+texture = ExtResource("t_brush")
+
+[node name="T4_3" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-186, -102)
+texture = ExtResource("t_brush")
+
+[node name="T5_3" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-170, -102)
+texture = ExtResource("t_brush")
+
+[node name="T6_3" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-154, -102)
+texture = ExtResource("t_brush")
+
+[node name="T7_3" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-138, -102)
+texture = ExtResource("t_brush")
+
+[node name="T8_3" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-122, -102)
+texture = ExtResource("t_brush")
+
+[node name="T9_3" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-106, -102)
+texture = ExtResource("t_brush")
+
+[node name="T10_3" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-90, -102)
+texture = ExtResource("t_brush")
+
+[node name="T11_3" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-74, -102)
+texture = ExtResource("t_brush")
+
+[node name="T12_3" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-58, -102)
+texture = ExtResource("t_brush")
+
+[node name="T13_3" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-42, -102)
+texture = ExtResource("t_brush")
+
+[node name="T14_3" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-26, -102)
+texture = ExtResource("t_brush")
+
+[node name="T15_3" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-10, -102)
+texture = ExtResource("t_brush")
+
+[node name="T16_3" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(6, -102)
+texture = ExtResource("t_brush")
+
+[node name="T17_3" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(22, -102)
+texture = ExtResource("t_brush")
+
+[node name="T18_3" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(38, -102)
+texture = ExtResource("t_brush")
+
+[node name="T19_3" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(54, -102)
+texture = ExtResource("t_brush")
+
+[node name="T20_3" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(70, -102)
+texture = ExtResource("t_brush")
+
+[node name="T21_3" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(86, -102)
+texture = ExtResource("t_brush")
+
+[node name="T22_3" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(102, -102)
+texture = ExtResource("t_brush")
+
+[node name="T23_3" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(118, -102)
+texture = ExtResource("t_brush")
+
+[node name="T24_3" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(134, -102)
+texture = ExtResource("t_brush")
+
+[node name="T25_3" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(150, -102)
+texture = ExtResource("t_brush")
+
+[node name="T26_3" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(166, -102)
+texture = ExtResource("t_brush")
+
+[node name="T27_3" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(182, -102)
+texture = ExtResource("t_brush")
+
+[node name="T28_3" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(198, -102)
+texture = ExtResource("t_brush")
+
+[node name="T29_3" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(214, -102)
+texture = ExtResource("t_brush")
+
+[node name="T30_3" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(230, -102)
+texture = ExtResource("t_brush")
+
+[node name="T31_3" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 4, 16)
+position = Vector2(246, -102)
+texture = ExtResource("t_brush")
+
+[node name="T0_4" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(-250, -86)
+texture = ExtResource("t_brush")
+
+[node name="T1_4" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(-234, -86)
+texture = ExtResource("t_brush")
+
+[node name="T2_4" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(-218, -86)
+texture = ExtResource("t_brush")
+
+[node name="T3_4" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(-202, -86)
+texture = ExtResource("t_brush")
+
+[node name="T4_4" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(-186, -86)
+texture = ExtResource("t_brush")
+
+[node name="T5_4" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(-170, -86)
+texture = ExtResource("t_brush")
+
+[node name="T6_4" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(-154, -86)
+texture = ExtResource("t_brush")
+
+[node name="T7_4" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(-138, -86)
+texture = ExtResource("t_brush")
+
+[node name="T8_4" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(-122, -86)
+texture = ExtResource("t_brush")
+
+[node name="T9_4" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(-106, -86)
+texture = ExtResource("t_brush")
+
+[node name="T10_4" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(-90, -86)
+texture = ExtResource("t_brush")
+
+[node name="T11_4" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(-74, -86)
+texture = ExtResource("t_brush")
+
+[node name="T12_4" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(-58, -86)
+texture = ExtResource("t_brush")
+
+[node name="T13_4" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(-42, -86)
+texture = ExtResource("t_brush")
+
+[node name="T14_4" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(-26, -86)
+texture = ExtResource("t_brush")
+
+[node name="T15_4" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(-10, -86)
+texture = ExtResource("t_brush")
+
+[node name="T16_4" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(6, -86)
+texture = ExtResource("t_brush")
+
+[node name="T17_4" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(22, -86)
+texture = ExtResource("t_brush")
+
+[node name="T18_4" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(38, -86)
+texture = ExtResource("t_brush")
+
+[node name="T19_4" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(54, -86)
+texture = ExtResource("t_brush")
+
+[node name="T20_4" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(70, -86)
+texture = ExtResource("t_brush")
+
+[node name="T21_4" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(86, -86)
+texture = ExtResource("t_brush")
+
+[node name="T22_4" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(102, -86)
+texture = ExtResource("t_brush")
+
+[node name="T23_4" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(118, -86)
+texture = ExtResource("t_brush")
+
+[node name="T24_4" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(134, -86)
+texture = ExtResource("t_brush")
+
+[node name="T25_4" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(150, -86)
+texture = ExtResource("t_brush")
+
+[node name="T26_4" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(166, -86)
+texture = ExtResource("t_brush")
+
+[node name="T27_4" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(182, -86)
+texture = ExtResource("t_brush")
+
+[node name="T28_4" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(198, -86)
+texture = ExtResource("t_brush")
+
+[node name="T29_4" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(214, -86)
+texture = ExtResource("t_brush")
+
+[node name="T30_4" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(230, -86)
+texture = ExtResource("t_brush")
+
+[node name="T31_4" type="Sprite2D" parent="BushNorth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 4, 4)
+position = Vector2(246, -86)
+texture = ExtResource("t_brush")
+
+[node name="BushSouth" type="Node2D" parent="."]
+
+[node name="T0_0" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-250, 102)
+texture = ExtResource("t_brush")
+
+[node name="T1_0" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-234, 102)
+texture = ExtResource("t_brush")
+
+[node name="T2_0" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-218, 102)
+texture = ExtResource("t_brush")
+
+[node name="T3_0" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-202, 102)
+texture = ExtResource("t_brush")
+
+[node name="T4_0" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-186, 102)
+texture = ExtResource("t_brush")
+
+[node name="T5_0" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-170, 102)
+texture = ExtResource("t_brush")
+
+[node name="T6_0" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-154, 102)
+texture = ExtResource("t_brush")
+
+[node name="T7_0" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-138, 102)
+texture = ExtResource("t_brush")
+
+[node name="T8_0" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-122, 102)
+texture = ExtResource("t_brush")
+
+[node name="T9_0" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-106, 102)
+texture = ExtResource("t_brush")
+
+[node name="T10_0" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-90, 102)
+texture = ExtResource("t_brush")
+
+[node name="T11_0" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-74, 102)
+texture = ExtResource("t_brush")
+
+[node name="T12_0" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-58, 102)
+texture = ExtResource("t_brush")
+
+[node name="T13_0" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-42, 102)
+texture = ExtResource("t_brush")
+
+[node name="T14_0" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-26, 102)
+texture = ExtResource("t_brush")
+
+[node name="T15_0" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-10, 102)
+texture = ExtResource("t_brush")
+
+[node name="T16_0" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(6, 102)
+texture = ExtResource("t_brush")
+
+[node name="T17_0" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(22, 102)
+texture = ExtResource("t_brush")
+
+[node name="T18_0" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(38, 102)
+texture = ExtResource("t_brush")
+
+[node name="T19_0" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(54, 102)
+texture = ExtResource("t_brush")
+
+[node name="T20_0" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(70, 102)
+texture = ExtResource("t_brush")
+
+[node name="T21_0" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(86, 102)
+texture = ExtResource("t_brush")
+
+[node name="T22_0" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(102, 102)
+texture = ExtResource("t_brush")
+
+[node name="T23_0" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(118, 102)
+texture = ExtResource("t_brush")
+
+[node name="T24_0" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(134, 102)
+texture = ExtResource("t_brush")
+
+[node name="T25_0" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(150, 102)
+texture = ExtResource("t_brush")
+
+[node name="T26_0" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(166, 102)
+texture = ExtResource("t_brush")
+
+[node name="T27_0" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(182, 102)
+texture = ExtResource("t_brush")
+
+[node name="T28_0" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(198, 102)
+texture = ExtResource("t_brush")
+
+[node name="T29_0" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(214, 102)
+texture = ExtResource("t_brush")
+
+[node name="T30_0" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(230, 102)
+texture = ExtResource("t_brush")
+
+[node name="T31_0" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 4, 16)
+position = Vector2(246, 102)
+texture = ExtResource("t_brush")
+
+[node name="T0_1" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-250, 118)
+texture = ExtResource("t_brush")
+
+[node name="T1_1" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-234, 118)
+texture = ExtResource("t_brush")
+
+[node name="T2_1" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-218, 118)
+texture = ExtResource("t_brush")
+
+[node name="T3_1" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-202, 118)
+texture = ExtResource("t_brush")
+
+[node name="T4_1" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-186, 118)
+texture = ExtResource("t_brush")
+
+[node name="T5_1" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-170, 118)
+texture = ExtResource("t_brush")
+
+[node name="T6_1" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-154, 118)
+texture = ExtResource("t_brush")
+
+[node name="T7_1" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-138, 118)
+texture = ExtResource("t_brush")
+
+[node name="T8_1" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-122, 118)
+texture = ExtResource("t_brush")
+
+[node name="T9_1" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-106, 118)
+texture = ExtResource("t_brush")
+
+[node name="T10_1" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-90, 118)
+texture = ExtResource("t_brush")
+
+[node name="T11_1" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-74, 118)
+texture = ExtResource("t_brush")
+
+[node name="T12_1" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-58, 118)
+texture = ExtResource("t_brush")
+
+[node name="T13_1" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-42, 118)
+texture = ExtResource("t_brush")
+
+[node name="T14_1" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-26, 118)
+texture = ExtResource("t_brush")
+
+[node name="T15_1" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-10, 118)
+texture = ExtResource("t_brush")
+
+[node name="T16_1" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(6, 118)
+texture = ExtResource("t_brush")
+
+[node name="T17_1" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(22, 118)
+texture = ExtResource("t_brush")
+
+[node name="T18_1" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(38, 118)
+texture = ExtResource("t_brush")
+
+[node name="T19_1" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(54, 118)
+texture = ExtResource("t_brush")
+
+[node name="T20_1" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(70, 118)
+texture = ExtResource("t_brush")
+
+[node name="T21_1" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(86, 118)
+texture = ExtResource("t_brush")
+
+[node name="T22_1" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(102, 118)
+texture = ExtResource("t_brush")
+
+[node name="T23_1" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(118, 118)
+texture = ExtResource("t_brush")
+
+[node name="T24_1" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(134, 118)
+texture = ExtResource("t_brush")
+
+[node name="T25_1" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(150, 118)
+texture = ExtResource("t_brush")
+
+[node name="T26_1" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(166, 118)
+texture = ExtResource("t_brush")
+
+[node name="T27_1" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(182, 118)
+texture = ExtResource("t_brush")
+
+[node name="T28_1" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(198, 118)
+texture = ExtResource("t_brush")
+
+[node name="T29_1" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(214, 118)
+texture = ExtResource("t_brush")
+
+[node name="T30_1" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(230, 118)
+texture = ExtResource("t_brush")
+
+[node name="T31_1" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 4, 16)
+position = Vector2(246, 118)
+texture = ExtResource("t_brush")
+
+[node name="T0_2" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-250, 134)
+texture = ExtResource("t_brush")
+
+[node name="T1_2" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-234, 134)
+texture = ExtResource("t_brush")
+
+[node name="T2_2" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-218, 134)
+texture = ExtResource("t_brush")
+
+[node name="T3_2" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-202, 134)
+texture = ExtResource("t_brush")
+
+[node name="T4_2" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-186, 134)
+texture = ExtResource("t_brush")
+
+[node name="T5_2" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-170, 134)
+texture = ExtResource("t_brush")
+
+[node name="T6_2" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-154, 134)
+texture = ExtResource("t_brush")
+
+[node name="T7_2" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-138, 134)
+texture = ExtResource("t_brush")
+
+[node name="T8_2" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-122, 134)
+texture = ExtResource("t_brush")
+
+[node name="T9_2" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-106, 134)
+texture = ExtResource("t_brush")
+
+[node name="T10_2" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-90, 134)
+texture = ExtResource("t_brush")
+
+[node name="T11_2" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-74, 134)
+texture = ExtResource("t_brush")
+
+[node name="T12_2" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-58, 134)
+texture = ExtResource("t_brush")
+
+[node name="T13_2" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-42, 134)
+texture = ExtResource("t_brush")
+
+[node name="T14_2" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-26, 134)
+texture = ExtResource("t_brush")
+
+[node name="T15_2" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-10, 134)
+texture = ExtResource("t_brush")
+
+[node name="T16_2" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(6, 134)
+texture = ExtResource("t_brush")
+
+[node name="T17_2" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(22, 134)
+texture = ExtResource("t_brush")
+
+[node name="T18_2" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(38, 134)
+texture = ExtResource("t_brush")
+
+[node name="T19_2" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(54, 134)
+texture = ExtResource("t_brush")
+
+[node name="T20_2" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(70, 134)
+texture = ExtResource("t_brush")
+
+[node name="T21_2" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(86, 134)
+texture = ExtResource("t_brush")
+
+[node name="T22_2" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(102, 134)
+texture = ExtResource("t_brush")
+
+[node name="T23_2" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(118, 134)
+texture = ExtResource("t_brush")
+
+[node name="T24_2" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(134, 134)
+texture = ExtResource("t_brush")
+
+[node name="T25_2" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(150, 134)
+texture = ExtResource("t_brush")
+
+[node name="T26_2" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(166, 134)
+texture = ExtResource("t_brush")
+
+[node name="T27_2" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(182, 134)
+texture = ExtResource("t_brush")
+
+[node name="T28_2" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(198, 134)
+texture = ExtResource("t_brush")
+
+[node name="T29_2" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(214, 134)
+texture = ExtResource("t_brush")
+
+[node name="T30_2" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(230, 134)
+texture = ExtResource("t_brush")
+
+[node name="T31_2" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 4, 16)
+position = Vector2(246, 134)
+texture = ExtResource("t_brush")
+
+[node name="T0_3" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-250, 150)
+texture = ExtResource("t_brush")
+
+[node name="T1_3" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-234, 150)
+texture = ExtResource("t_brush")
+
+[node name="T2_3" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-218, 150)
+texture = ExtResource("t_brush")
+
+[node name="T3_3" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-202, 150)
+texture = ExtResource("t_brush")
+
+[node name="T4_3" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-186, 150)
+texture = ExtResource("t_brush")
+
+[node name="T5_3" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-170, 150)
+texture = ExtResource("t_brush")
+
+[node name="T6_3" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-154, 150)
+texture = ExtResource("t_brush")
+
+[node name="T7_3" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-138, 150)
+texture = ExtResource("t_brush")
+
+[node name="T8_3" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-122, 150)
+texture = ExtResource("t_brush")
+
+[node name="T9_3" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-106, 150)
+texture = ExtResource("t_brush")
+
+[node name="T10_3" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-90, 150)
+texture = ExtResource("t_brush")
+
+[node name="T11_3" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-74, 150)
+texture = ExtResource("t_brush")
+
+[node name="T12_3" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-58, 150)
+texture = ExtResource("t_brush")
+
+[node name="T13_3" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-42, 150)
+texture = ExtResource("t_brush")
+
+[node name="T14_3" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-26, 150)
+texture = ExtResource("t_brush")
+
+[node name="T15_3" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-10, 150)
+texture = ExtResource("t_brush")
+
+[node name="T16_3" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(6, 150)
+texture = ExtResource("t_brush")
+
+[node name="T17_3" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(22, 150)
+texture = ExtResource("t_brush")
+
+[node name="T18_3" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(38, 150)
+texture = ExtResource("t_brush")
+
+[node name="T19_3" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(54, 150)
+texture = ExtResource("t_brush")
+
+[node name="T20_3" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(70, 150)
+texture = ExtResource("t_brush")
+
+[node name="T21_3" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(86, 150)
+texture = ExtResource("t_brush")
+
+[node name="T22_3" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(102, 150)
+texture = ExtResource("t_brush")
+
+[node name="T23_3" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(118, 150)
+texture = ExtResource("t_brush")
+
+[node name="T24_3" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(134, 150)
+texture = ExtResource("t_brush")
+
+[node name="T25_3" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(150, 150)
+texture = ExtResource("t_brush")
+
+[node name="T26_3" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(166, 150)
+texture = ExtResource("t_brush")
+
+[node name="T27_3" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(182, 150)
+texture = ExtResource("t_brush")
+
+[node name="T28_3" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(198, 150)
+texture = ExtResource("t_brush")
+
+[node name="T29_3" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(214, 150)
+texture = ExtResource("t_brush")
+
+[node name="T30_3" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(230, 150)
+texture = ExtResource("t_brush")
+
+[node name="T31_3" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 4, 16)
+position = Vector2(246, 150)
+texture = ExtResource("t_brush")
+
+[node name="T0_4" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(-250, 166)
+texture = ExtResource("t_brush")
+
+[node name="T1_4" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(-234, 166)
+texture = ExtResource("t_brush")
+
+[node name="T2_4" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(-218, 166)
+texture = ExtResource("t_brush")
+
+[node name="T3_4" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(-202, 166)
+texture = ExtResource("t_brush")
+
+[node name="T4_4" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(-186, 166)
+texture = ExtResource("t_brush")
+
+[node name="T5_4" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(-170, 166)
+texture = ExtResource("t_brush")
+
+[node name="T6_4" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(-154, 166)
+texture = ExtResource("t_brush")
+
+[node name="T7_4" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(-138, 166)
+texture = ExtResource("t_brush")
+
+[node name="T8_4" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(-122, 166)
+texture = ExtResource("t_brush")
+
+[node name="T9_4" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(-106, 166)
+texture = ExtResource("t_brush")
+
+[node name="T10_4" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(-90, 166)
+texture = ExtResource("t_brush")
+
+[node name="T11_4" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(-74, 166)
+texture = ExtResource("t_brush")
+
+[node name="T12_4" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(-58, 166)
+texture = ExtResource("t_brush")
+
+[node name="T13_4" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(-42, 166)
+texture = ExtResource("t_brush")
+
+[node name="T14_4" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(-26, 166)
+texture = ExtResource("t_brush")
+
+[node name="T15_4" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(-10, 166)
+texture = ExtResource("t_brush")
+
+[node name="T16_4" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(6, 166)
+texture = ExtResource("t_brush")
+
+[node name="T17_4" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(22, 166)
+texture = ExtResource("t_brush")
+
+[node name="T18_4" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(38, 166)
+texture = ExtResource("t_brush")
+
+[node name="T19_4" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(54, 166)
+texture = ExtResource("t_brush")
+
+[node name="T20_4" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(70, 166)
+texture = ExtResource("t_brush")
+
+[node name="T21_4" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(86, 166)
+texture = ExtResource("t_brush")
+
+[node name="T22_4" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(102, 166)
+texture = ExtResource("t_brush")
+
+[node name="T23_4" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(118, 166)
+texture = ExtResource("t_brush")
+
+[node name="T24_4" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(134, 166)
+texture = ExtResource("t_brush")
+
+[node name="T25_4" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(150, 166)
+texture = ExtResource("t_brush")
+
+[node name="T26_4" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(166, 166)
+texture = ExtResource("t_brush")
+
+[node name="T27_4" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(182, 166)
+texture = ExtResource("t_brush")
+
+[node name="T28_4" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(198, 166)
+texture = ExtResource("t_brush")
+
+[node name="T29_4" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(214, 166)
+texture = ExtResource("t_brush")
+
+[node name="T30_4" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 4)
+position = Vector2(230, 166)
+texture = ExtResource("t_brush")
+
+[node name="T31_4" type="Sprite2D" parent="BushSouth"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 4, 4)
+position = Vector2(246, 166)
+texture = ExtResource("t_brush")
+
+[node name="BaseA" type="Node2D" parent="."]
+
+[node name="T0_0" type="Sprite2D" parent="BaseA"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-296, -36)
+texture = ExtResource("t_base_a")
+
+[node name="T1_0" type="Sprite2D" parent="BaseA"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-280, -36)
+texture = ExtResource("t_base_a")
+
+[node name="T2_0" type="Sprite2D" parent="BaseA"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-264, -36)
+texture = ExtResource("t_base_a")
+
+[node name="T3_0" type="Sprite2D" parent="BaseA"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-248, -36)
+texture = ExtResource("t_base_a")
+
+[node name="T4_0" type="Sprite2D" parent="BaseA"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 4, 16)
+position = Vector2(-232, -36)
+texture = ExtResource("t_base_a")
+
+[node name="T0_1" type="Sprite2D" parent="BaseA"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-296, -20)
+texture = ExtResource("t_base_a")
+
+[node name="T1_1" type="Sprite2D" parent="BaseA"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-280, -20)
+texture = ExtResource("t_base_a")
+
+[node name="T2_1" type="Sprite2D" parent="BaseA"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-264, -20)
+texture = ExtResource("t_base_a")
+
+[node name="T3_1" type="Sprite2D" parent="BaseA"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-248, -20)
+texture = ExtResource("t_base_a")
+
+[node name="T4_1" type="Sprite2D" parent="BaseA"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 4, 16)
+position = Vector2(-232, -20)
+texture = ExtResource("t_base_a")
+
+[node name="T0_2" type="Sprite2D" parent="BaseA"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-296, -4)
+texture = ExtResource("t_base_a")
+
+[node name="T1_2" type="Sprite2D" parent="BaseA"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-280, -4)
+texture = ExtResource("t_base_a")
+
+[node name="T2_2" type="Sprite2D" parent="BaseA"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-264, -4)
+texture = ExtResource("t_base_a")
+
+[node name="T3_2" type="Sprite2D" parent="BaseA"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-248, -4)
+texture = ExtResource("t_base_a")
+
+[node name="T4_2" type="Sprite2D" parent="BaseA"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 4, 16)
+position = Vector2(-232, -4)
+texture = ExtResource("t_base_a")
+
+[node name="T0_3" type="Sprite2D" parent="BaseA"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-296, 12)
+texture = ExtResource("t_base_a")
+
+[node name="T1_3" type="Sprite2D" parent="BaseA"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-280, 12)
+texture = ExtResource("t_base_a")
+
+[node name="T2_3" type="Sprite2D" parent="BaseA"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-264, 12)
+texture = ExtResource("t_base_a")
+
+[node name="T3_3" type="Sprite2D" parent="BaseA"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-248, 12)
+texture = ExtResource("t_base_a")
+
+[node name="T4_3" type="Sprite2D" parent="BaseA"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 4, 16)
+position = Vector2(-232, 12)
+texture = ExtResource("t_base_a")
+
+[node name="T0_4" type="Sprite2D" parent="BaseA"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-296, 28)
+texture = ExtResource("t_base_a")
+
+[node name="T1_4" type="Sprite2D" parent="BaseA"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-280, 28)
+texture = ExtResource("t_base_a")
+
+[node name="T2_4" type="Sprite2D" parent="BaseA"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-264, 28)
+texture = ExtResource("t_base_a")
+
+[node name="T3_4" type="Sprite2D" parent="BaseA"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(-248, 28)
+texture = ExtResource("t_base_a")
+
+[node name="T4_4" type="Sprite2D" parent="BaseA"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 4, 16)
+position = Vector2(-232, 28)
+texture = ExtResource("t_base_a")
+
+[node name="T0_5" type="Sprite2D" parent="BaseA"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 12)
+position = Vector2(-296, 44)
+texture = ExtResource("t_base_a")
+
+[node name="T1_5" type="Sprite2D" parent="BaseA"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 12)
+position = Vector2(-280, 44)
+texture = ExtResource("t_base_a")
+
+[node name="T2_5" type="Sprite2D" parent="BaseA"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 12)
+position = Vector2(-264, 44)
+texture = ExtResource("t_base_a")
+
+[node name="T3_5" type="Sprite2D" parent="BaseA"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 12)
+position = Vector2(-248, 44)
+texture = ExtResource("t_base_a")
+
+[node name="T4_5" type="Sprite2D" parent="BaseA"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 4, 12)
+position = Vector2(-232, 44)
+texture = ExtResource("t_base_a")
+
+[node name="BaseB" type="Node2D" parent="."]
+
+[node name="T0_0" type="Sprite2D" parent="BaseB"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(228, -36)
+texture = ExtResource("t_base_b")
+
+[node name="T1_0" type="Sprite2D" parent="BaseB"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(244, -36)
+texture = ExtResource("t_base_b")
+
+[node name="T2_0" type="Sprite2D" parent="BaseB"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(260, -36)
+texture = ExtResource("t_base_b")
+
+[node name="T3_0" type="Sprite2D" parent="BaseB"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(276, -36)
+texture = ExtResource("t_base_b")
+
+[node name="T4_0" type="Sprite2D" parent="BaseB"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 4, 16)
+position = Vector2(292, -36)
+texture = ExtResource("t_base_b")
+
+[node name="T0_1" type="Sprite2D" parent="BaseB"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(228, -20)
+texture = ExtResource("t_base_b")
+
+[node name="T1_1" type="Sprite2D" parent="BaseB"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(244, -20)
+texture = ExtResource("t_base_b")
+
+[node name="T2_1" type="Sprite2D" parent="BaseB"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(260, -20)
+texture = ExtResource("t_base_b")
+
+[node name="T3_1" type="Sprite2D" parent="BaseB"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(276, -20)
+texture = ExtResource("t_base_b")
+
+[node name="T4_1" type="Sprite2D" parent="BaseB"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 4, 16)
+position = Vector2(292, -20)
+texture = ExtResource("t_base_b")
+
+[node name="T0_2" type="Sprite2D" parent="BaseB"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(228, -4)
+texture = ExtResource("t_base_b")
+
+[node name="T1_2" type="Sprite2D" parent="BaseB"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(244, -4)
+texture = ExtResource("t_base_b")
+
+[node name="T2_2" type="Sprite2D" parent="BaseB"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(260, -4)
+texture = ExtResource("t_base_b")
+
+[node name="T3_2" type="Sprite2D" parent="BaseB"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(276, -4)
+texture = ExtResource("t_base_b")
+
+[node name="T4_2" type="Sprite2D" parent="BaseB"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 4, 16)
+position = Vector2(292, -4)
+texture = ExtResource("t_base_b")
+
+[node name="T0_3" type="Sprite2D" parent="BaseB"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(228, 12)
+texture = ExtResource("t_base_b")
+
+[node name="T1_3" type="Sprite2D" parent="BaseB"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(244, 12)
+texture = ExtResource("t_base_b")
+
+[node name="T2_3" type="Sprite2D" parent="BaseB"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(260, 12)
+texture = ExtResource("t_base_b")
+
+[node name="T3_3" type="Sprite2D" parent="BaseB"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(276, 12)
+texture = ExtResource("t_base_b")
+
+[node name="T4_3" type="Sprite2D" parent="BaseB"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 4, 16)
+position = Vector2(292, 12)
+texture = ExtResource("t_base_b")
+
+[node name="T0_4" type="Sprite2D" parent="BaseB"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(228, 28)
+texture = ExtResource("t_base_b")
+
+[node name="T1_4" type="Sprite2D" parent="BaseB"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(244, 28)
+texture = ExtResource("t_base_b")
+
+[node name="T2_4" type="Sprite2D" parent="BaseB"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(260, 28)
+texture = ExtResource("t_base_b")
+
+[node name="T3_4" type="Sprite2D" parent="BaseB"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+position = Vector2(276, 28)
+texture = ExtResource("t_base_b")
+
+[node name="T4_4" type="Sprite2D" parent="BaseB"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 4, 16)
+position = Vector2(292, 28)
+texture = ExtResource("t_base_b")
+
+[node name="T0_5" type="Sprite2D" parent="BaseB"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 12)
+position = Vector2(228, 44)
+texture = ExtResource("t_base_b")
+
+[node name="T1_5" type="Sprite2D" parent="BaseB"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 12)
+position = Vector2(244, 44)
+texture = ExtResource("t_base_b")
+
+[node name="T2_5" type="Sprite2D" parent="BaseB"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 12)
+position = Vector2(260, 44)
+texture = ExtResource("t_base_b")
+
+[node name="T3_5" type="Sprite2D" parent="BaseB"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 12)
+position = Vector2(276, 44)
+texture = ExtResource("t_base_b")
+
+[node name="T4_5" type="Sprite2D" parent="BaseB"]
+texture_filter = 1
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 4, 12)
+position = Vector2(292, 44)
+texture = ExtResource("t_base_b")
+
+[node name="Wall1" type="StaticBody2D" parent="."]
+position = Vector2(-120, -108)
+collision_layer = 2
+
+[node name="Collision" type="CollisionShape2D" parent="Wall1"]
+shape = SubResource("Shape_wall")
+
+[node name="Visual" type="Node2D" parent="Wall1"]
+
+[node name="W0_0" type="Sprite2D" parent="Wall1/Visual"]
+texture_filter = 1
+centered = false
+position = Vector2(-16, -16)
+texture = ExtResource("t_wall")
+
+[node name="W1_0" type="Sprite2D" parent="Wall1/Visual"]
+texture_filter = 1
+centered = false
+position = Vector2(0, -16)
+texture = ExtResource("t_wall")
+
+[node name="W0_1" type="Sprite2D" parent="Wall1/Visual"]
+texture_filter = 1
+centered = false
+position = Vector2(-16, 0)
+texture = ExtResource("t_wall")
+
+[node name="W1_1" type="Sprite2D" parent="Wall1/Visual"]
+texture_filter = 1
+centered = false
+position = Vector2(0, 0)
+texture = ExtResource("t_wall")
+
+[node name="Wall2" type="StaticBody2D" parent="."]
+position = Vector2(120, -108)
+collision_layer = 2
+
+[node name="Collision" type="CollisionShape2D" parent="Wall2"]
+shape = SubResource("Shape_wall")
+
+[node name="Visual" type="Node2D" parent="Wall2"]
+
+[node name="W0_0" type="Sprite2D" parent="Wall2/Visual"]
+texture_filter = 1
+centered = false
+position = Vector2(-16, -16)
+texture = ExtResource("t_wall")
+
+[node name="W1_0" type="Sprite2D" parent="Wall2/Visual"]
+texture_filter = 1
+centered = false
+position = Vector2(0, -16)
+texture = ExtResource("t_wall")
+
+[node name="W0_1" type="Sprite2D" parent="Wall2/Visual"]
+texture_filter = 1
+centered = false
+position = Vector2(-16, 0)
+texture = ExtResource("t_wall")
+
+[node name="W1_1" type="Sprite2D" parent="Wall2/Visual"]
+texture_filter = 1
+centered = false
+position = Vector2(0, 0)
+texture = ExtResource("t_wall")
+
+[node name="Wall3" type="StaticBody2D" parent="."]
+position = Vector2(-120, 132)
+collision_layer = 2
+
+[node name="Collision" type="CollisionShape2D" parent="Wall3"]
+shape = SubResource("Shape_wall")
+
+[node name="Visual" type="Node2D" parent="Wall3"]
+
+[node name="W0_0" type="Sprite2D" parent="Wall3/Visual"]
+texture_filter = 1
+centered = false
+position = Vector2(-16, -16)
+texture = ExtResource("t_wall")
+
+[node name="W1_0" type="Sprite2D" parent="Wall3/Visual"]
+texture_filter = 1
+centered = false
+position = Vector2(0, -16)
+texture = ExtResource("t_wall")
+
+[node name="W0_1" type="Sprite2D" parent="Wall3/Visual"]
+texture_filter = 1
+centered = false
+position = Vector2(-16, 0)
+texture = ExtResource("t_wall")
+
+[node name="W1_1" type="Sprite2D" parent="Wall3/Visual"]
+texture_filter = 1
+centered = false
+position = Vector2(0, 0)
+texture = ExtResource("t_wall")
+
+[node name="Wall4" type="StaticBody2D" parent="."]
+position = Vector2(120, 132)
+collision_layer = 2
+
+[node name="Collision" type="CollisionShape2D" parent="Wall4"]
+shape = SubResource("Shape_wall")
+
+[node name="Visual" type="Node2D" parent="Wall4"]
+
+[node name="W0_0" type="Sprite2D" parent="Wall4/Visual"]
+texture_filter = 1
+centered = false
+position = Vector2(-16, -16)
+texture = ExtResource("t_wall")
+
+[node name="W1_0" type="Sprite2D" parent="Wall4/Visual"]
+texture_filter = 1
+centered = false
+position = Vector2(0, -16)
+texture = ExtResource("t_wall")
+
+[node name="W0_1" type="Sprite2D" parent="Wall4/Visual"]
+texture_filter = 1
+centered = false
+position = Vector2(-16, 0)
+texture = ExtResource("t_wall")
+
+[node name="W1_1" type="Sprite2D" parent="Wall4/Visual"]
+texture_filter = 1
+centered = false
+position = Vector2(0, 0)
+texture = ExtResource("t_wall")
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="Spawn1" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(-232, -20)
+
+[node name="Spawn2" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(232, 60)
+
+[node name="Spawn3" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(-200, 60)
+
+[node name="Spawn4" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(200, -20)
+
+[node name="Players" type="Node2D" parent="."]
+
+[node name="Golems" type="Node2D" parent="."]
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
+spawn_path = NodePath("../Players")
+
+[node name="Manager" type="Node" parent="."]
+script = ExtResource("mgr")
+player_scene = ExtResource("player")
+mode = 0
+match_seed = 20260101
+art_mode = true
+art_scale = 1.6
+mode_hint = "1..5: orbs  |  Q: conjurar  |  F: invocar golem  |  E: soco  |  Ctrl: guarda  |  Shift: dash"
+intro_text = "五 · PROTOTIPO PICO-8 - arte do Aseprite, regras do Cinco Elementos."
+
+[node name="HUD" parent="." instance=ExtResource("hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("pm")]

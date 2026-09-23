@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/moba_player.gd" id="1_moba8"]
+
+[sub_resource type="RectangleShape2D" id="Shape_moba8_body"]
+size = Vector2(16, 16)
+
+[node name="MobaPico8Player" type="CharacterBody2D"]
+collision_layer = 1
+collision_mask = 3
+motion_mode = 1
+script = ExtResource("1_moba8")
+art_mode = true
+art_scale = 1.6
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+shape = SubResource("Shape_moba8_body")

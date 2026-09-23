@@ -1,12 +1,19 @@
 extends CanvasLayer
 
+## `--headless --script` nao registra classes globais: usamos preload.
+const HanziGlyph := preload("res://scripts/arena/hanzi_glyph.gd")
+const Elements := preload("res://scripts/moba/elements.gd")
+
 const MODE_NAMES := {
 	"last_standing": "Last Capivara Standing",
 	"hellball":      "Hellball",
 	"hellball_platform": "Hellball Plataforma",
 	"hellball_topdown":  "Hellball Topdown",
+	"pico8":         "PICO-8 (Prova de Conceito)",
 	"magnet": "Ímãs",
 	"swords": "Espadas",
+	"moba": "五 · Cinco Elementos",
+	"moba_pico8": "五 · Protótipo PICO-8",
 	"capivara_bomb": "Capivara Bomb",
 	"king_of_hill":  "King of the Hill",
 	"race":          "Corrida de Obstáculos",
@@ -26,6 +33,16 @@ var _announce_panel: PanelContainer
 var _announce_lbl: Label
 var _hint_lbl: Label
 var _diag_lbl: Label
+var _recipe_panel: PanelContainer
+var _recipe_lbl: Label
+var _river_lbl: Label
+var _moba_poll: float = 0.0
+
+## Estado do rio elemental publicado pelo `ElementRiver` (o rio é Node2D e o HUD é
+## CanvasLayer, então eles não compartilham a mesma classe: a comunicação é por
+## estas propriedades, lidas no `_process`).
+var pending_river_phase: int = 0
+var pending_river_element: String = ""
 
 
 func _ready() -> void:
@@ -35,6 +52,44 @@ func _ready() -> void:
 	_refresh()
 	_build_scoreboard()
 	_build_diagnostics()
+	# Faixa do rio elemental (nasce escondida; só o modo Cinco Elementos a usa).
+	_build_river_label()
+	# Painel de receita do modo Cinco Elementos (só aparece quando há jogador MOBA).
+	_update_moba_panels()
+
+
+## Só o minigame Cinco Elementos tem orbs/magias: o HUD consulta o jogador LOCAL
+## (autoridade) e atualiza o painel de receita. Faz polling lento porque mana e
+## cooldown mudam sozinhos; a troca de orb também chama `update_spell_recipe`
+## na hora, então a leitura responde no mesmo frame.
+func _process(delta: float) -> void:
+	_moba_poll += delta
+	if _moba_poll < 0.2:
+		return
+	_moba_poll = 0.0
+	_update_moba_panels()
+
+
+func _update_moba_panels() -> void:
+	# Faixa do rio elemental (publicada pelo ElementRiver).
+	show_river_status(pending_river_phase, pending_river_element)
+	var me := _local_moba_player()
+	if me == null:
+		return
+	# Cria o painel na primeira vez que existe um jogador MOBA (não polui o HUD
+	# dos outros minigames).
+	if not is_instance_valid(_recipe_panel):
+		_build_recipe_panel()
+	update_spell_recipe(me.hud_orbs(), me.current_spell(), me.hud_cast_ready())
+
+
+func _local_moba_player() -> Node:
+	for p: Node in get_tree().get_nodes_in_group("player"):
+		if not p.is_multiplayer_authority():
+			continue
+		if p.has_method("hud_orbs") and p.has_method("current_spell"):
+			return p
+	return null
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -288,6 +343,115 @@ func show_mode_hint(text: String) -> void:
 		_hint_lbl.add_theme_constant_override("outline_size", 6)
 		add_child(_hint_lbl)
 	_hint_lbl.text = text
+
+
+# ── Rio elemental + receita de magia (minigame Cinco Elementos) ───────────────
+
+## Painel de ORBS/MAGIA do jogador local. É a UI que ENSINA o sistema de 10
+## receitas: mostra as orbs escolhidas (glifo + cor), a magia resultante (nome da
+## emoção + glifo) ou a instrução de quantas faltam. Sem isto, um sistema
+## Invoker-like de 10 combinações seria ilegível.
+func update_spell_recipe(orbs: Array, spell: Dictionary, cast_ready: bool) -> void:
+	if not is_instance_valid(_recipe_panel):
+		_build_recipe_panel()
+	var parts: Array[String] = []
+	for e: String in orbs:
+		parts.append("%s %s" % [
+			Elements.hanzi(e), Elements.display_name(e)
+		])
+	var orb_txt := " + ".join(parts)
+	if orb_txt.is_empty():
+		orb_txt = "(nenhuma)"
+
+	var line1 := "式 RECEITA:  %s" % orb_txt
+	var line2 := ""
+	if not spell.is_empty():
+		var sid: String = str(spell.get("id", ""))
+		var cost := int(round(float(spell.get("mana", 0.0))))
+		line2 = "%s %s  —  %d mana%s" % [
+			str(spell.get("hanzi", "")),
+			str(spell.get("name", "")),
+			cost,
+			"" if cast_ready else "  (indisponível)",
+		]
+	elif orbs.size() < 2:
+		line2 = "Escolha mais %d orb(s)  ·  Q para conjurar" % (2 - orbs.size())
+	else:
+		line2 = "Duas orbs iguais não formam magia"
+	_recipe_lbl.text = line1 + "\n" + line2
+	_recipe_lbl.modulate = Color(1, 1, 1) if (cast_ready and not spell.is_empty()) else Color(0.75, 0.75, 0.75)
+	_recipe_panel.visible = true
+
+
+## Faixa de status do rio elemental (aviso + elemento atual).
+## `phase` segue `ElementRiver.Phase` (0 IDLE, 1 TELEGRAPH, 2 FLOWING, 3 RECEDE).
+func show_river_status(phase: int, element: String) -> void:
+	if not is_instance_valid(_river_lbl):
+		_build_river_label()
+	if element.is_empty() or phase == 0:
+		_river_lbl.visible = false
+		return
+	var el_txt := "%s %s" % [Elements.hanzi(element), Elements.display_name(element).to_upper()]
+	if phase == 1:
+		_river_lbl.text = "河 AVISO — rio de %s chegando! Saia da faixa" % el_txt
+		_river_lbl.modulate = Color(1.0, 0.82, 0.25)
+	else:
+		_river_lbl.text = "河 RIO DE %s — posição negada, empurrão ativo" % el_txt
+		_river_lbl.modulate = Elements.color(element)
+	_river_lbl.visible = true
+
+
+func _build_recipe_panel() -> void:
+	var overlay := Control.new()
+	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(overlay)
+
+	var cc := CenterContainer.new()
+	cc.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	cc.offset_top = -132.0
+	cc.offset_bottom = -64.0
+	cc.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	overlay.add_child(cc)
+
+	_recipe_panel = PanelContainer.new()
+	_recipe_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_recipe_panel.visible = false
+	cc.add_child(_recipe_panel)
+
+	var bg := StyleBoxFlat.new()
+	bg.bg_color = Color(0.08, 0.09, 0.12, 0.80)
+	bg.set_corner_radius_all(8)
+	bg.content_margin_left = 18
+	bg.content_margin_right = 18
+	bg.content_margin_top = 8
+	bg.content_margin_bottom = 8
+	_recipe_panel.add_theme_stylebox_override("panel", bg)
+
+	_recipe_lbl = Label.new()
+	_recipe_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_recipe_lbl.add_theme_font_size_override("font_size", 15)
+	# Texto sempre com contorno escuro (Invariant C4: contraste >= 4.5:1).
+	_recipe_lbl.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	_recipe_lbl.add_theme_constant_override("outline_size", 6)
+	# Fonte CJK para os hanzi, se houver (fallback: o texto em pt-BR continua).
+	HanziGlyph.apply_to_label(_recipe_lbl, 15)
+	_recipe_panel.add_child(_recipe_lbl)
+
+
+func _build_river_label() -> void:
+	_river_lbl = Label.new()
+	_river_lbl.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	_river_lbl.offset_top = 18.0
+	_river_lbl.offset_bottom = 46.0
+	_river_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_river_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_river_lbl.visible = false
+	_river_lbl.add_theme_font_size_override("font_size", 17)
+	_river_lbl.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	_river_lbl.add_theme_constant_override("outline_size", 6)
+	HanziGlyph.apply_to_label(_river_lbl, 17)
+	add_child(_river_lbl)
 
 
 # ── Diagnóstico de resposta (F3) ─────────────────────────────────────────────

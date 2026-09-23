@@ -1,0 +1,12 @@
+DeepSeek Harness Launcher
+=========================
+Checkout: C:\workspace\Franklin's Project\deepseek-harness
+Encerrando o harness anterior (PID 6752) para subir o codigo atual...
+Servidor iniciado (PID 44376). Aguardando a URL com token...
+
+dsh web: http://127.0.0.1:3080/?token=bqDuvo0JVoG3ANZn0dgFTIyzDUPMcbHOj6tlk5KWWds
+
+URL encontrada: http://127.0.0.1:3080/?token=bqDuvo0JVoG3ANZn0dgFTIyzDUPMcbHOj6tlk5KWWds
+Abrindo em tela cheia...
+
+Servidor em execucao. Encerre esta janela para parar o harness.

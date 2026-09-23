@@ -1,12 +1,16 @@
 // DeepSeek Harness Launcher
-// 1) Inicia o servidor "dsh web" (sem abrir navegador sozinho).
-// 2) Captura a URL autenticada (com token) do stdout.
-// 3) Abre o Edge/Chrome em tela cheia nessa URL.
-// 4) Mantem o servidor vivo enquanto o launcher estiver aberto.
-// Compilar com: C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /target:exe /out:DshHarnessLauncher.exe DshHarnessLauncher.cs
+// 1) Encerra o servidor "dsh web" anterior (codigo/bundles velhos em memoria).
+// 2) Inicia um servidor novo do checkout atual (sem abrir navegador sozinho).
+// 3) Captura a URL autenticada (com token) do stdout.
+// 4) Abre o Edge/Chrome em tela cheia nessa URL.
+// 5) Mantem o servidor vivo enquanto o launcher estiver aberto.
+// Use --keep para NAO reiniciar (reaproveita o servidor que ja estiver na porta).
+// Compilar com: C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /target:exe /reference:System.Management.dll /out:DshHarnessLauncher.exe DshHarnessLauncher.cs
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Management;
 using System.Net.Sockets;
 using System.Text.RegularExpressions;
 using System.Threading;
@@ -29,24 +33,33 @@ class DshHarnessLauncher
         @"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
     };
 
-    static int Main()
+    static int Main(string[] args)
     {
+        bool keepExisting = Array.IndexOf(args, "--keep") >= 0;
+
         Console.WriteLine("DeepSeek Harness Launcher");
         Console.WriteLine("=========================");
         Console.WriteLine("Checkout: " + Checkout);
 
-        // 0) Se a porta ja esta ocupada, nao inicia um segundo servidor.
-        if (IsPortOpen(Port))
+        // 0) Um servidor antigo segurando a porta continua servindo o roster de
+        // plugins que ele carregou na memoria quando subiu, enquanto o HMR dele
+        // ja troca os bundles em disco pelo codigo de agora. O roster velho nao
+        // tem os pacotes novos, entao servicos como fileUpload/sessions nunca
+        // aparecem e as plugins ficam "pending" para sempre: a pagina mostra
+        // "Failed to load plugins". Reiniciar e o unico jeito de ficar com o
+        // codigo atual, entao o padrao e sempre subir um servidor novo.
+        if (!keepExisting)
         {
-            Console.WriteLine();
-            Console.WriteLine("O harness ja parece estar rodando na porta " + Port + ".");
-            Console.WriteLine("Vou abrir a URL base em tela cheia. Se aparecer 'authentication',");
-            Console.WriteLine("feche a instancia anterior e rode este launcher novamente.");
-            string baseUrl = "http://127.0.0.1:" + Port + "/";
-            OpenFullScreen(baseUrl);
-            Console.WriteLine("Navegador aberto. Encerre esta janela para sair.");
-            WaitForExitKey();
-            return 0;
+            StopPreviousHarness();
+            if (!WaitForPortFree(8000))
+            {
+                Console.WriteLine();
+                Console.WriteLine("A porta " + Port + " continua ocupada por outro processo (que nao e o harness).");
+                Console.WriteLine("Descubra com: netstat -ano | findstr :" + Port);
+                Console.WriteLine("Feche esse processo e rode o launcher de novo.");
+                WaitForExitKey();
+                return 1;
+            }
         }
 
         // 1) Inicia o servidor, capturando stdout/stderr.
@@ -147,6 +160,62 @@ class DshHarnessLauncher
         Console.WriteLine("Servidor encerrado.");
         WaitForExitKey();
         return 0;
+    }
+
+    /// <summary>
+    /// Encerra qualquer instancia anterior de "dsh web" deste checkout. E o que
+    /// garante que a pagina servida use os bundles e o roster de plugins atuais.
+    /// </summary>
+    static void StopPreviousHarness()
+    {
+        List<Process> stale = new List<Process>();
+        try
+        {
+            using (ManagementObjectSearcher searcher = new ManagementObjectSearcher(
+                "SELECT ProcessId, CommandLine FROM Win32_Process WHERE Name = 'node.exe'"))
+            {
+                foreach (ManagementBaseObject row in searcher.Get())
+                {
+                    string commandLine = row["CommandLine"] as string;
+                    if (commandLine == null) continue;
+                    if (commandLine.IndexOf("bin.ts", StringComparison.OrdinalIgnoreCase) < 0) continue;
+                    if (commandLine.IndexOf(" web", StringComparison.OrdinalIgnoreCase) < 0) continue;
+                    if (commandLine.IndexOf("--port", StringComparison.OrdinalIgnoreCase) < 0) continue;
+                    int pid = Convert.ToInt32(row["ProcessId"]);
+                    if (pid == Process.GetCurrentProcess().Id) continue;
+                    try { stale.Add(Process.GetProcessById(pid)); } catch { }
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("[aviso] nao consegui listar os processos node: " + ex.Message);
+        }
+
+        foreach (Process p in stale)
+        {
+            try
+            {
+                Console.WriteLine("Encerrando o harness anterior (PID " + p.Id + ") para subir o codigo atual...");
+                p.Kill();
+                p.WaitForExit(5000);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("[aviso] falha ao encerrar o PID " + p.Id + ": " + ex.Message);
+            }
+        }
+    }
+
+    static bool WaitForPortFree(int timeoutMs)
+    {
+        int waited = 0;
+        while (waited < timeoutMs && IsPortOpen(Port))
+        {
+            Thread.Sleep(200);
+            waited += 200;
+        }
+        return !IsPortOpen(Port);
     }
 
     static bool IsPortOpen(int port)

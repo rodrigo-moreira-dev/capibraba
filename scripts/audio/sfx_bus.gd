@@ -22,6 +22,12 @@ const SOUNDS := {
 	"swap":         {"wave": 0, "freq": 480.0, "freq_end": 1250.0,"dur": 0.25, "vol": 0.50},
 	"lava":         {"wave": 2, "freq": 95.0,  "freq_end": 55.0,  "dur": 0.28, "vol": 0.50},
 	"hurt":         {"wave": 2, "freq": 320.0, "freq_end": 120.0, "dur": 0.14, "vol": 0.50},
+	"fire":         {"wave": 1, "freq": 520.0, "freq_end": 210.0, "dur": 0.14, "vol": 0.40},
+	"bigfire":      {"wave": 2, "freq": 760.0, "freq_end": 160.0, "dur": 0.22, "vol": 0.50},
+	"belly":        {"wave": 1, "freq": 300.0, "freq_end": 140.0, "dur": 0.10, "vol": 0.42},
+	"seal":         {"wave": 0, "freq": 780.0, "freq_end": 1650.0,"dur": 0.16, "vol": 0.40},
+	"warp":         {"wave": 0, "freq": 880.0, "freq_end": 110.0, "dur": 0.12, "vol": 0.40},
+	"jump":         {"wave": 0, "freq": 240.0, "freq_end": 520.0, "dur": 0.08, "vol": 0.25},
 }
 
 

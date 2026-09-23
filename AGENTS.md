@@ -45,6 +45,19 @@ docs/            # Documentos de design
 | `scenes/levels/hellball_arena.tscn` | Arena Hellball 3D de lava |
 | `scenes/levels/hellball_platform.tscn` | Arena Hellball 2D side-view |
 | `scenes/levels/hellball_topdown.tscn` | Arena Hellball 2D top-down |
+| `scripts/game/moba_match_manager.gd` | **五 Cinco Elementos** (MOBA): modos 1v1/2v2/FFA, times, abate, respawn, invocação |
+| `scripts/moba/elements.gd` | Os 5 elementos (Wu Xing): ciclos 生/克, matriz de dano, cores pastel |
+| `scripts/moba/spell_catalog.gd` | As **10 magias** de 2 orbs (nomes de emoções humanas) |
+| `scripts/moba/golem_catalog.gd` | Os 5 golems (creeps), imunidades e contra-jogo |
+| `scripts/moba/element_river.gd` | **Rio elemental**: aviso → fluxo (nega a lane) → power-up |
+| `scripts/units/golem.gd` | Golem como unidade servidor-autoritativa (IA, imunidade, Fervura) |
+| `scripts/player/moba_player.gd` | Jogador do MOBA: orbs, conjuração, essência, afinidade |
+| `scripts/arena/hanzi_glyph.gd` | Hanzi rasterizado como pixel-art (a arte-como-sistema) |
+| `scenes/levels/moba_arena.tscn` | Arena do MOBA Cinco Elementos (lane + rio) |
+| `scripts/arena/moba_sprite_bank.gd` | Porta única da arte PICO-8 do Aseprite (com fallback procedural) |
+| `scenes/levels/moba_pico8_arena.tscn` | **Protótipo PICO-8** jogável (arte do Aseprite, mesma lógica) |
+| `tools/art/` | Ferramentas de arte: gerador Aseprite, folha de contato, GIFs, validador de GIF |
+| `docs/arte_prototipo_pico8.md` | Pipeline de arte, limitações e as armadilhas encontradas |
 
 ## 5. Convenções
 
@@ -240,5 +253,7 @@ Capa+Explosão.
 - `docs/gamefeel/06_audio.md` — padrões de áudio e mapa de sons.
 - `docs/gamefeel/07_hellball_application.md` — game feel aplicado ao Hellball.
 - `docs/items.md` — design de ações básicas e itens.
+- `docs/cinco_elementos.md` — design do MOBA 五 Cinco Elementos (elementos, magias, rio, modos).
+- `docs/arte_prototipo_pico8.md` — pipeline de arte PICO-8/Aseprite e o protótipo jogável.
 - `docs/hellball.md`, `docs/last_standing.md`, `docs/relatorio_roadmap_minigames.md`,
   `docs/feature_system_summary.md` — modos e roadmap (consulte conforme a tarefa).

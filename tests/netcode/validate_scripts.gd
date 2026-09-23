@@ -20,6 +20,35 @@ const TARGETS := [
 	"res://scripts/player/hellball_platform_player.gd",
 	"res://scripts/player/hellball_topdown_player.gd",
 	"res://scripts/player/hellball_player.gd",
+	"res://scripts/player/pico8_platform_player.gd",
+	"res://scripts/player/pico8_fireball.gd",
+	"res://scripts/player/pico8_seal.gd",
+	"res://scripts/game/pico8_platform_manager.gd",
+	"res://scripts/arena/warp_zone.gd",
+	# ── Minigame CINCO ELEMENTOS (MOBA) ──────────────────────────────────────
+	# Este runner é só um smoke de parse/carga; a validação de INVARIANTES do modo
+	# (10 magias, matriz 生/克, imunidade do golem de lava, rio determinístico) e o
+	# teste de RUNTIME estão em `validate_five_elements.gd` e `moba_smoke_test.gd`.
+	"res://scripts/moba/elements.gd",
+	"res://scripts/moba/spell_catalog.gd",
+	"res://scripts/moba/golem_catalog.gd",
+	"res://scripts/moba/element_river.gd",
+	"res://scripts/moba/spell_zone.gd",
+	"res://scripts/moba/spell_projectile.gd",
+	"res://scripts/moba/river_powerup.gd",
+	"res://scripts/arena/hanzi_glyph.gd",
+	"res://scripts/arena/moba_tiles.gd",
+	"res://scripts/units/golem_sprites.gd",
+	"res://scripts/units/golem.gd",
+	"res://scripts/player/moba_player.gd",
+	"res://scripts/game/moba_match_manager.gd",
+	# ── Protótipo PICO-8 (arte do Aseprite) ──────────────────────────────────
+	# A validação de ARTE (banco de sprites, arena gerada, art_mode ligado) está
+	# em `validate_pico8_arena.gd`, e o teste de RUNTIME na arena PICO-8 roda com
+	# `DSH_MOBA_ARENA=res://scenes/levels/moba_pico8_arena.tscn`.
+	"res://scripts/arena/moba_sprite_bank.gd",
+	"res://tools/art/contact_sheet.gd",
+	"res://tools/art/gif_writer.gd",
 ]
 
 

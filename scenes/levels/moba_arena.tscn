@@ -1,0 +1,137 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script"      path="res://scripts/arena/arena_camera_2d.gd" id="1_cam"]
+[ext_resource type="Script"      path="res://scripts/game/moba_match_manager.gd" id="2_mgr"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn"                 id="3_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn"          id="4_pm"]
+[ext_resource type="PackedScene" path="res://scenes/player/moba_player.tscn"     id="5_mp"]
+[ext_resource type="Script"      path="res://scripts/moba/element_river.gd"      id="6_river"]
+[ext_resource type="PackedScene" path="res://scenes/units/golem.tscn"            id="7_golem"]
+
+[sub_resource type="RectangleShape2D" id="Shape_wall"]
+size = Vector2(26, 26)
+
+[sub_resource type="RectangleShape2D" id="Shape_edge"]
+size = Vector2(600, 26)
+
+[node name="MobaArena" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(3.2, 3.2)
+script = ExtResource("1_cam")
+
+[node name="Background" type="Polygon2D" parent="."]
+color = Color(0.09, 0.11, 0.14, 1)
+polygon = PackedVector2Array(-320, -200, 320, -200, 320, 200, -320, 200)
+
+[node name="ElementRiver" type="Node2D" parent="."]
+script = ExtResource("6_river")
+band_y = 20
+band_half_height = 36.0
+bank_left_x = -250.0
+bank_right_x = 250.0
+
+[node name="Lane" type="Node2D" parent="."]
+
+[node name="LaneFloor" type="Polygon2D" parent="Lane"]
+color = Color(0.24, 0.22, 0.19, 1)
+polygon = PackedVector2Array(-280, -70, 280, -70, 280, 90, -280, 90)
+
+[node name="BushNorth" type="Polygon2D" parent="Lane"]
+color = Color(0.22, 0.28, 0.22, 1)
+polygon = PackedVector2Array(-250, -150, 250, -150, 250, -82, -250, -82)
+
+[node name="BushSouth" type="Polygon2D" parent="Lane"]
+color = Color(0.22, 0.28, 0.22, 1)
+polygon = PackedVector2Array(-250, 102, 250, 102, 250, 170, -250, 170)
+
+[node name="BaseA" type="Node2D" parent="."]
+position = Vector2(-262, 10)
+
+[node name="Floor" type="Polygon2D" parent="BaseA"]
+color = Color(0.36, 0.33, 0.26, 1)
+polygon = PackedVector2Array(-34, -46, 34, -46, 34, 46, -34, 46)
+
+[node name="BaseB" type="Node2D" parent="."]
+position = Vector2(262, 10)
+
+[node name="Floor" type="Polygon2D" parent="BaseB"]
+color = Color(0.33, 0.29, 0.38, 1)
+polygon = PackedVector2Array(-34, -46, 34, -46, 34, 46, -34, 46)
+
+[node name="Wall1" type="StaticBody2D" parent="."]
+position = Vector2(-120, -108)
+collision_layer = 2
+
+[node name="Collision" type="CollisionShape2D" parent="Wall1"]
+shape = SubResource("Shape_wall")
+
+[node name="Visual" type="Polygon2D" parent="Wall1"]
+color = Color(0.40, 0.40, 0.44, 1)
+polygon = PackedVector2Array(-13, -13, 13, -13, 13, 13, -13, 13)
+
+[node name="Wall2" type="StaticBody2D" parent="."]
+position = Vector2(120, -108)
+collision_layer = 2
+
+[node name="Collision" type="CollisionShape2D" parent="Wall2"]
+shape = SubResource("Shape_wall")
+
+[node name="Visual" type="Polygon2D" parent="Wall2"]
+color = Color(0.40, 0.40, 0.44, 1)
+polygon = PackedVector2Array(-13, -13, 13, -13, 13, 13, -13, 13)
+
+[node name="Wall3" type="StaticBody2D" parent="."]
+position = Vector2(-120, 132)
+collision_layer = 2
+
+[node name="Collision" type="CollisionShape2D" parent="Wall3"]
+shape = SubResource("Shape_wall")
+
+[node name="Visual" type="Polygon2D" parent="Wall3"]
+color = Color(0.40, 0.40, 0.44, 1)
+polygon = PackedVector2Array(-13, -13, 13, -13, 13, 13, -13, 13)
+
+[node name="Wall4" type="StaticBody2D" parent="."]
+position = Vector2(120, 132)
+collision_layer = 2
+
+[node name="Collision" type="CollisionShape2D" parent="Wall4"]
+shape = SubResource("Shape_wall")
+
+[node name="Visual" type="Polygon2D" parent="Wall4"]
+color = Color(0.40, 0.40, 0.44, 1)
+polygon = PackedVector2Array(-13, -13, 13, -13, 13, 13, -13, 13)
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="Spawn1" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(-232, -20)
+
+[node name="Spawn2" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(232, 60)
+
+[node name="Spawn3" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(-200, 60)
+
+[node name="Spawn4" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(200, -20)
+
+[node name="Players" type="Node2D" parent="."]
+
+[node name="Golems" type="Node2D" parent="."]
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
+spawn_path = NodePath("../Players")
+
+[node name="Manager" type="Node" parent="."]
+script = ExtResource("2_mgr")
+player_scene = ExtResource("5_mp")
+mode = 0
+match_seed = 20260101
+mode_hint = "1..5: orbs  ·  Q: conjurar (2 orbs = 1 magia)  ·  F: invocar golem  ·  E: soco  ·  Ctrl: guarda  ·  Shift: dash (1,3 s)"
+intro_text = "五 · CINCO ELEMENTOS — O rio elemental vai cruzar a lane. Ele nega a posição, mas paga com o power-up do elemento."
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("4_pm")]

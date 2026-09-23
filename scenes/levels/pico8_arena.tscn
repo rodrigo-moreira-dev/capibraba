@@ -1,0 +1,204 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script"      path="res://scripts/arena/arena_camera_2d.gd" id="1_cam"]
+[ext_resource type="Script"      path="res://scripts/game/pico8_platform_manager.gd" id="2_mgr"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="4_pm"]
+[ext_resource type="PackedScene" path="res://scenes/player/pico8_platform_player.tscn" id="5_pp"]
+[ext_resource type="Script"      path="res://scripts/arena/arena_tile_renderer.gd" id="6_tiles"]
+[ext_resource type="Script"      path="res://scripts/arena/warp_zone.gd" id="7_warp"]
+
+[sub_resource type="RectangleShape2D" id="Shape_floor"]
+size = Vector2(208, 40)
+
+[sub_resource type="RectangleShape2D" id="Shape_small"]
+size = Vector2(120, 20)
+
+[sub_resource type="RectangleShape2D" id="Shape_lateral"]
+size = Vector2(104, 20)
+
+[sub_resource type="RectangleShape2D" id="Shape_lava"]
+size = Vector2(1100, 176)
+
+[sub_resource type="RectangleShape2D" id="Shape_warp"]
+size = Vector2(40, 512)
+
+[node name="Pico8Arena" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(512, 256)
+zoom = Vector2(1, 1)
+script = ExtResource("1_cam")
+
+[node name="Background" type="Polygon2D" parent="."]
+color = Color(0.09, 0.04, 0.03, 1)
+polygon = PackedVector2Array(-40, -40, 1064, -40, 1064, 560, -40, 560)
+
+[node name="Floor1" type="StaticBody2D" parent="."]
+position = Vector2(104, 372)
+collision_layer = 2
+groups = ["tiled_ground"]
+
+[node name="Collision" type="CollisionShape2D" parent="Floor1"]
+shape = SubResource("Shape_floor")
+
+[node name="Visual" type="Polygon2D" parent="Floor1"]
+color = Color(0.24, 0.20, 0.17, 1)
+polygon = PackedVector2Array(-104, -20, 104, -20, 104, 20, -104, 20)
+
+[node name="Floor2" type="StaticBody2D" parent="."]
+position = Vector2(376, 372)
+collision_layer = 2
+groups = ["tiled_ground"]
+
+[node name="Collision" type="CollisionShape2D" parent="Floor2"]
+shape = SubResource("Shape_floor")
+
+[node name="Visual" type="Polygon2D" parent="Floor2"]
+color = Color(0.24, 0.20, 0.17, 1)
+polygon = PackedVector2Array(-104, -20, 104, -20, 104, 20, -104, 20)
+
+[node name="Floor3" type="StaticBody2D" parent="."]
+position = Vector2(648, 372)
+collision_layer = 2
+groups = ["tiled_ground"]
+
+[node name="Collision" type="CollisionShape2D" parent="Floor3"]
+shape = SubResource("Shape_floor")
+
+[node name="Visual" type="Polygon2D" parent="Floor3"]
+color = Color(0.24, 0.20, 0.17, 1)
+polygon = PackedVector2Array(-104, -20, 104, -20, 104, 20, -104, 20)
+
+[node name="Floor4" type="StaticBody2D" parent="."]
+position = Vector2(920, 372)
+collision_layer = 2
+groups = ["tiled_ground"]
+
+[node name="Collision" type="CollisionShape2D" parent="Floor4"]
+shape = SubResource("Shape_floor")
+
+[node name="Visual" type="Polygon2D" parent="Floor4"]
+color = Color(0.24, 0.20, 0.17, 1)
+polygon = PackedVector2Array(-104, -20, 104, -20, 104, 20, -104, 20)
+
+[node name="DegrauEsq" type="StaticBody2D" parent="."]
+position = Vector2(116, 290)
+collision_layer = 4
+groups = ["tiled_ground"]
+
+[node name="Collision" type="CollisionShape2D" parent="DegrauEsq"]
+shape = SubResource("Shape_small")
+one_way_collision = true
+
+[node name="Visual" type="Polygon2D" parent="DegrauEsq"]
+color = Color(0.30, 0.25, 0.21, 1)
+polygon = PackedVector2Array(-60, -10, 60, -10, 60, 10, -60, 10)
+
+[node name="DegrauDir" type="StaticBody2D" parent="."]
+position = Vector2(908, 290)
+collision_layer = 4
+groups = ["tiled_ground"]
+
+[node name="Collision" type="CollisionShape2D" parent="DegrauDir"]
+shape = SubResource("Shape_small")
+one_way_collision = true
+
+[node name="Visual" type="Polygon2D" parent="DegrauDir"]
+color = Color(0.30, 0.25, 0.21, 1)
+polygon = PackedVector2Array(-60, -10, 60, -10, 60, 10, -60, 10)
+
+[node name="LateralEsq" type="StaticBody2D" parent="."]
+position = Vector2(260, 230)
+collision_layer = 4
+groups = ["tiled_ground"]
+
+[node name="Collision" type="CollisionShape2D" parent="LateralEsq"]
+shape = SubResource("Shape_lateral")
+one_way_collision = true
+
+[node name="Visual" type="Polygon2D" parent="LateralEsq"]
+color = Color(0.34, 0.28, 0.22, 1)
+polygon = PackedVector2Array(-52, -10, 52, -10, 52, 10, -52, 10)
+
+[node name="LateralDir" type="StaticBody2D" parent="."]
+position = Vector2(764, 230)
+collision_layer = 4
+groups = ["tiled_ground"]
+
+[node name="Collision" type="CollisionShape2D" parent="LateralDir"]
+shape = SubResource("Shape_lateral")
+one_way_collision = true
+
+[node name="Visual" type="Polygon2D" parent="LateralDir"]
+color = Color(0.34, 0.28, 0.22, 1)
+polygon = PackedVector2Array(-52, -10, 52, -10, 52, 10, -52, 10)
+
+[node name="LavaArea" type="Area2D" parent="."]
+position = Vector2(512, 480)
+collision_layer = 0
+collision_mask = 1
+groups = ["lava_area"]
+
+[node name="Collision" type="CollisionShape2D" parent="LavaArea"]
+shape = SubResource("Shape_lava")
+
+[node name="Visual" type="Polygon2D" parent="LavaArea"]
+color = Color(0.95, 0.38, 0.02, 1)
+polygon = PackedVector2Array(-550, -88, 550, -88, 550, 88, -550, 88)
+
+[node name="Glow" type="PointLight2D" parent="LavaArea"]
+energy = 1.8
+color = Color(1, 0.45, 0.05, 1)
+
+[node name="WarpLeft" type="Area2D" parent="."]
+position = Vector2(-20, 256)
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("7_warp")
+side = "left"
+target_x = 1000.0
+
+[node name="Collision" type="CollisionShape2D" parent="WarpLeft"]
+shape = SubResource("Shape_warp")
+
+[node name="WarpRight" type="Area2D" parent="."]
+position = Vector2(1044, 256)
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("7_warp")
+side = "right"
+target_x = 24.0
+
+[node name="Collision" type="CollisionShape2D" parent="WarpRight"]
+shape = SubResource("Shape_warp")
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="Spawn1" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(104, 320)
+
+[node name="Spawn2" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(376, 320)
+
+[node name="Spawn3" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(648, 320)
+
+[node name="Spawn4" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(920, 320)
+
+[node name="Players" type="Node2D" parent="."]
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
+spawn_path = NodePath("../Players")
+
+[node name="Pico8Manager" type="Node" parent="."]
+script = ExtResource("2_mgr")
+player_scene = ExtResource("5_pp")
+
+[node name="TileRenderer" type="Node2D" parent="."]
+script = ExtResource("6_tiles")
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("4_pm")]

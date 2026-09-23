@@ -4,9 +4,12 @@ const MODES := [
 	{id = "last_standing", name = "Last Capivara\nStanding",  desc = "Plataformas somem.\nÚltimo de pé vence.",  color = Color(0.80, 0.25, 0.15), available = true},
 	{id = "hellball",      name = "Hellball",                 desc = "Charge Gun empurra para a lava.\nTeleport Gun troca de lugar!", color = Color(0.95, 0.40, 0.05), available = true},
 	{id = "hellball_platform", name = "Hellball\nPlataforma",  desc = "2D de lado. Pulos e\nplataformas na lava.",   color = Color(0.90, 0.55, 0.15), available = true},
+	{id = "pico8", name = "PICO-8\nProva de Conceito",  desc = "Barrigada, bola de fogo\ne selo. Warp Pac-Man.",   color = Color(0.85, 0.30, 0.55), available = true},
 	{id = "hellball_topdown",  name = "Hellball\nTopdown",     desc = "2D visto de cima.\nMira no mouse.",          color = Color(0.95, 0.65, 0.10), available = true},
 	{id = "magnet",         name = "Ímãs",                     desc = "Polos opostos se atraem.\nArrraste rivais para a lava!", color = Color(0.30, 0.55, 1.00), available = true},
 	{id = "swords",         name = "Espadas",                  desc = "Espada 1-hit-kill.\nEspada x Espada = parry!", color = Color(0.80, 0.30, 0.25), available = true},
+	{id = "moba",           name = "五 · Cinco\nElementos",     desc = "MOBA 1x1 topdown. 2 orbs\n= 1 magia. Rio elemental.", color = Color(0.63, 0.72, 0.86), available = true},
+	{id = "moba_pico8",     name = "五 · Protótipo\nPICO-8",    desc = "O mesmo MOBA com arte\ndo Aseprite. 8px, 16 cores.", color = Color(0.99, 0.80, 0.10), available = true},
 	{id = "capivara_bomb", name = "Capivara Bomb",            desc = "Passe a bomba antes\nque exploda.",         color = Color(0.90, 0.55, 0.05), available = false},
 	{id = "king_of_hill",  name = "King of the Hill",         desc = "Domine a zona e\nacumule pontos.",          color = Color(0.15, 0.55, 0.80), available = false},
 	{id = "race",          name = "Corrida de\nObstáculos",   desc = "Primeiro ao fim\nvence.",                   color = Color(0.25, 0.70, 0.30), available = false},
@@ -96,8 +99,8 @@ func _style_back(btn: Button) -> void:
 
 func _select(mode_id: String) -> void:
 	GameSettings.selected_mode = mode_id
-	# Last Standing has an extra arena selection step
-	if mode_id == "last_standing":
+	# Last Standing e PICO-8 têm uma etapa extra de seleção de arena
+	if mode_id == "last_standing" or mode_id == "pico8":
 		get_tree().change_scene_to_file("res://scenes/ui/arena_select.tscn")
 	else:
 		get_tree().change_scene_to_file("res://scenes/ui/lobby.tscn")

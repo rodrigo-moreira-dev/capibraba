@@ -1,25 +1,41 @@
 extends Control
 
-const ARENAS := [
-	{
-		id    = "lava_flat",
-		name  = "Plataforma Central",
-		desc  = "Uma arena plana cercada de lava.\nSobreviva na última plataforma.",
-		color = Color(0.80, 0.30, 0.08),
-	},
-	{
-		id    = "lava_islands",
-		name  = "Ilhas de Lava",
-		desc  = "Cinco ilhas sobre um mar de lava.\nPule entre elas e derrube os rivais.",
-		color = Color(0.65, 0.22, 0.06),
-	},
-	{
-		id    = "lava_shrinking",
-		name  = "Plataforma Maldita",
-		desc  = "A plataforma some aos poucos.\nFique em pé até o fim.",
-		color = Color(0.50, 0.15, 0.05),
-	},
-]
+const ARENAS := {
+	"last_standing": [
+		{
+			id    = "lava_flat",
+			name  = "Plataforma Central",
+			desc  = "Uma arena plana cercada de lava.\nSobreviva na última plataforma.",
+			color = Color(0.80, 0.30, 0.08),
+		},
+		{
+			id    = "lava_islands",
+			name  = "Ilhas de Lava",
+			desc  = "Cinco ilhas sobre um mar de lava.\nPule entre elas e derrube os rivais.",
+			color = Color(0.65, 0.22, 0.06),
+		},
+		{
+			id    = "lava_shrinking",
+			name  = "Plataforma Maldita",
+			desc  = "A plataforma some aos poucos.\nFique em pé até o fim.",
+			color = Color(0.50, 0.15, 0.05),
+		},
+	],
+	"pico8": [
+		{
+			id    = "pico8_arena",
+			name  = "Passarela Tracejada",
+			desc  = "Chão em segmentos com vãos de lava,\ndegraus, laterais e warp nas bordas.",
+			color = Color(0.85, 0.30, 0.55),
+		},
+		{
+			id    = "pico8_arena_2",
+			name  = "Torres e Ilhas",
+			desc  = "Ilhas laterais, torre central\ne plataformas altas nas pontas.",
+			color = Color(0.55, 0.30, 0.75),
+		},
+	],
+}
 
 @onready var arenas_box: HBoxContainer = $Layout/CC/ArenasBox
 @onready var back_btn:   Button        = $Layout/Header/BackBtn
@@ -31,7 +47,8 @@ func _ready() -> void:
 		func(): get_tree().change_scene_to_file("res://scenes/ui/mode_select.tscn")
 	)
 	_style_back(back_btn)
-	for a: Dictionary in ARENAS:
+	var list: Array = ARENAS.get(GameSettings.selected_mode, ARENAS["last_standing"])
+	for a: Dictionary in list:
 		arenas_box.add_child(_make_card(a))
 
 
