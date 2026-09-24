@@ -10,6 +10,8 @@ const MODES := [
 	{id = "swords",         name = "Espadas",                  desc = "Espada 1-hit-kill.\nEspada x Espada = parry!", color = Color(0.80, 0.30, 0.25), available = true},
 	{id = "moba",           name = "五 · Cinco\nElementos",     desc = "MOBA 1x1 topdown. 2 orbs\n= 1 magia. Rio elemental.", color = Color(0.63, 0.72, 0.86), available = true},
 	{id = "moba_pico8",     name = "五 · Protótipo\nPICO-8",    desc = "O mesmo MOBA com arte\ndo Aseprite. 8px, 16 cores.", color = Color(0.99, 0.80, 0.10), available = true},
+	{id = "ninjas",         name = "忍 · Ninjas",               desc = "TowerFall com ninjas. Kunai
+mata, Kawarimi salva.",     color = Color(0.36, 0.34, 0.46), available = true},
 	{id = "capivara_bomb", name = "Capivara Bomb",            desc = "Passe a bomba antes\nque exploda.",         color = Color(0.90, 0.55, 0.05), available = false},
 	{id = "king_of_hill",  name = "King of the Hill",         desc = "Domine a zona e\nacumule pontos.",          color = Color(0.15, 0.55, 0.80), available = false},
 	{id = "race",          name = "Corrida de\nObstáculos",   desc = "Primeiro ao fim\nvence.",                   color = Color(0.25, 0.70, 0.30), available = false},

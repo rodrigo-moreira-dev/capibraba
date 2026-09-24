@@ -27,6 +27,7 @@ const MODE_NAMES := {
 	"swords": "Espadas",
 	"moba": "五 · Cinco Elementos",
 	"moba_pico8": "五 · Protótipo PICO-8",
+	"ninjas": "忍 · Ninjas",
 	"capivara_bomb": "Capivara Bomb",
 	"king_of_hill":  "King of the Hill",
 	"race":          "Corrida de Obstáculos",
@@ -248,6 +249,8 @@ func _start_game(preset_id: String) -> void:
 			scene = "res://scenes/levels/moba_arena.tscn"
 		"moba_pico8":
 			scene = "res://scenes/levels/moba_pico8_arena.tscn"
+		"ninjas":
+			scene = "res://scenes/levels/ninja_arena.tscn"
 		"pico8":
 			scene = ARENA_SCENES.get(
 				GameSettings.selected_arena,

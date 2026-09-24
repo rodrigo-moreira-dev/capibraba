@@ -53,7 +53,8 @@ class Strip:
 ## Compõe uma folha a partir de faixas. `sheet_w` é a largura alvo; faixas mais
 ## largas são QUEBRADAS em várias linhas, para a folha não virar um banner
 ## horizontal impossível de olhar.
-static func compose(strips: Array, sheet_w: int = 1500) -> Image:
+static func compose(strips: Array, sheet_w: int = 1500,
+		title: String = "五 CINCO ELEMENTOS - FOLHA DE CONTATO DA ARTE") -> Image:
 	# ── Passo 1: medir, quebrando faixas largas demais em sub-faixas ───────────
 	var rows: Array = []      # cada item: {"title": String, "items": Array, "zoom": int}
 	for s: Strip in strips:
@@ -92,7 +93,7 @@ static func compose(strips: Array, sheet_w: int = 1500) -> Image:
 
 	# ── Passo 2: desenhar ─────────────────────────────────────────────────────
 	var y := MARGIN
-	_draw_text(sheet, "五 CINCO ELEMENTOS - FOLHA DE CONTATO DA ARTE", MARGIN, y, 3, LABEL)
+	_draw_text(sheet, title, MARGIN, y, 3, LABEL)
 	y += TITLE_H
 	for i in rows.size():
 		y = _draw_row(sheet, rows[i], y, row_heights[i])

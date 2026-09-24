@@ -1,0 +1,37 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/ninja/ninja_level.gd" id="1_lvl"]
+[ext_resource type="Script" path="res://scripts/arena/arena_camera_2d.gd" id="2_cam"]
+[ext_resource type="Script" path="res://scripts/ninja/ninja_manager.gd" id="3_mgr"]
+[ext_resource type="PackedScene" path="res://scenes/player/ninja_player.tscn" id="4_np"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="5_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="6_pm"]
+
+[node name="NinjaArena" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1_lvl")
+
+[node name="Backdrop" type="Polygon2D" parent="."]
+z_index = -10
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(-2000, -2000, 2320, -2000, 2320, 2184, -2000, 2184)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(160, 92)
+zoom = Vector2(4, 4)
+script = ExtResource("2_cam")
+
+[node name="Players" type="Node2D" parent="."]
+
+[node name="Effects" type="Node2D" parent="."]
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
+spawn_path = NodePath("../Players")
+
+[node name="NinjaManager" type="Node" parent="."]
+script = ExtResource("3_mgr")
+player_scene = ExtResource("4_np")
+
+[node name="HUD" parent="." instance=ExtResource("5_hud")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("6_pm")]

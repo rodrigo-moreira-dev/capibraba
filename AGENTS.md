@@ -58,6 +58,12 @@ docs/            # Documentos de design
 | `scenes/levels/moba_pico8_arena.tscn` | **Protótipo PICO-8** jogável (arte do Aseprite, mesma lógica) |
 | `tools/art/` | Ferramentas de arte: gerador Aseprite, folha de contato, GIFs, validador de GIF |
 | `docs/arte_prototipo_pico8.md` | Pipeline de arte, limitações e as armadilhas encontradas |
+| `scripts/ninja/ninja_manager.gd` | **忍 Ninjas** (homenagem ao TowerFall): rounds, kunai letal, parry, Kawarimi, shuriken, pisão |
+| `scripts/ninja/ninja_player.gd` | Ninja: parede/teto com stamina, dash intangível, invisibilidade, bots |
+| `scripts/ninja/ninja_level.gd` | Arena Ninjas a partir de mapa de texto (8px, wrap nas 4 bordas, zoom inteiro) |
+| `scripts/ninja/ninja_art.gd` | Arte procedural do Ninjas (mapas de caracteres + contorno automático) |
+| `scenes/levels/ninja_arena.tscn` | Arena do Ninjas |
+| `tools/test/` | Testes do Ninjas: mecânicas (24 checagens) e rede host+cliente |
 
 ## 5. Convenções
 
@@ -255,5 +261,6 @@ Capa+Explosão.
 - `docs/items.md` — design de ações básicas e itens.
 - `docs/cinco_elementos.md` — design do MOBA 五 Cinco Elementos (elementos, magias, rio, modos).
 - `docs/arte_prototipo_pico8.md` — pipeline de arte PICO-8/Aseprite e o protótipo jogável.
+- `docs/ninjas.md` — design, controles, arquitetura e testes do minigame Ninjas.
 - `docs/hellball.md`, `docs/last_standing.md`, `docs/relatorio_roadmap_minigames.md`,
   `docs/feature_system_summary.md` — modos e roadmap (consulte conforme a tarefa).

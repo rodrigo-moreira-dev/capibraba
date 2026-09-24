@@ -28,6 +28,20 @@ const SOUNDS := {
 	"seal":         {"wave": 0, "freq": 780.0, "freq_end": 1650.0,"dur": 0.16, "vol": 0.40},
 	"warp":         {"wave": 0, "freq": 880.0, "freq_end": 110.0, "dur": 0.12, "vol": 0.40},
 	"jump":         {"wave": 0, "freq": 240.0, "freq_end": 520.0, "dur": 0.08, "vol": 0.25},
+	# ── Ninjas ──
+	"kunai":        {"wave": 1, "freq": 1400.0,"freq_end": 700.0, "dur": 0.06, "vol": 0.35},
+	"ninja_kill":   {"wave": 2, "freq": 420.0, "freq_end": 60.0,  "dur": 0.30, "vol": 0.60},
+	"shuriken":     {"wave": 0, "freq": 1800.0,"freq_end": 1200.0,"dur": 0.07, "vol": 0.30},
+	"shuriken_stick": {"wave": 2, "freq": 900.0, "freq_end": 700.0, "dur": 0.04, "vol": 0.30},
+	"kawarimi_arm": {"wave": 0, "freq": 600.0, "freq_end": 900.0, "dur": 0.06, "vol": 0.25},
+	"kawarimi":     {"wave": 0, "freq": 1650.0,"freq_end": 480.0, "dur": 0.22, "vol": 0.50},
+	"stun":         {"wave": 1, "freq": 700.0, "freq_end": 300.0, "dur": 0.16, "vol": 0.45},
+	"stomp":        {"wave": 1, "freq": 180.0, "freq_end": 420.0, "dur": 0.08, "vol": 0.40},
+	"stealth":      {"wave": 0, "freq": 500.0, "freq_end": 150.0, "dur": 0.20, "vol": 0.30},
+	"stamina_out":  {"wave": 1, "freq": 330.0, "freq_end": 220.0, "dur": 0.10, "vol": 0.30},
+	"empty":        {"wave": 2, "freq": 160.0, "freq_end": 150.0, "dur": 0.04, "vol": 0.25},
+	"pickup":       {"wave": 0, "freq": 880.0, "freq_end": 1320.0,"dur": 0.08, "vol": 0.35},
+	"round":        {"wave": 1, "freq": 440.0, "freq_end": 880.0, "dur": 0.25, "vol": 0.40},
 }
 
 

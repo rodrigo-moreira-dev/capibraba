@@ -14,6 +14,7 @@ const MODE_NAMES := {
 	"swords": "Espadas",
 	"moba": "五 · Cinco Elementos",
 	"moba_pico8": "五 · Protótipo PICO-8",
+	"ninjas": "忍 · Ninjas",
 	"capivara_bomb": "Capivara Bomb",
 	"king_of_hill":  "King of the Hill",
 	"race":          "Corrida de Obstáculos",
@@ -129,6 +130,21 @@ func update_lives(lives: Dictionary) -> void:
 		var hearts: String = "♥ ".repeat(remaining).strip_edges() + " ♡".repeat(maxi(0, max_lives - remaining))
 		lbl.text = "• " + data.get("name", "Capivara") + "  " + hearts
 		lbl.add_theme_font_size_override("font_size", 14)
+		player_list.add_child(lbl)
+
+
+## Vitórias de round (modo Ninjas): "• Nome  ★★☆☆☆" até `target`.
+func update_round_wins(wins: Dictionary, target: int) -> void:
+	for child in player_list.get_children():
+		child.queue_free()
+	for id: int in NetworkManager.players:
+		var data: Dictionary = NetworkManager.players[id]
+		var won: int = wins.get(id, 0)
+		var lbl := Label.new()
+		lbl.text = "• %s  %s%s" % [data.get("name", "Ninja"), "★".repeat(won), "☆".repeat(maxi(0, target - won))]
+		lbl.add_theme_font_size_override("font_size", 14)
+		lbl.add_theme_color_override("font_outline_color", Color(0, 0, 0))
+		lbl.add_theme_constant_override("outline_size", 6)
 		player_list.add_child(lbl)
 
 
