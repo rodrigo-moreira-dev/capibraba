@@ -18,6 +18,7 @@ const ARENA_SCENES := {
 }
 
 const MODE_NAMES := {
+	"session": "Sessão · Hellball + Ninjas",
 	"last_standing": "Last Capivara Standing",
 	"hellball":      "Hellball",
 	"hellball_platform": "Hellball Plataforma",
@@ -112,6 +113,10 @@ func _on_join() -> void:
 
 
 func _on_start() -> void:
+	# Sessão: abre o lobby da sessão para todos (o host escolhe os mapas lá)
+	if GameSettings.selected_mode == "session":
+		Session.begin()
+		return
 	# Envia a escolha de preset do HOST para todos os peers, garantindo que
 	# todos apliquem o mesmo estilo de partida.
 	_start_game.rpc(GameSettings.selected_preset)

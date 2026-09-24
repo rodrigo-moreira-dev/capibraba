@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/ninja/ninja_player.gd" id="1_np"]
 
@@ -28,6 +28,11 @@ properties/6/path = NodePath(".:attack_dir")
 properties/6/spawn = true
 properties/6/replication_mode = 1
 
+[sub_resource type="SceneReplicationConfig" id="ReplicationConfig_gate"]
+properties/0/path = NodePath(".:facing")
+properties/0/spawn = true
+properties/0/replication_mode = 0
+
 [node name="NinjaPlayer" type="CharacterBody2D"]
 collision_layer = 1
 collision_mask = 2
@@ -38,3 +43,6 @@ shape = SubResource("RectangleShape2D_np")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("ReplicationConfig_np")
+
+[node name="SpawnGate" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("ReplicationConfig_gate")

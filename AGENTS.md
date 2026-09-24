@@ -63,7 +63,11 @@ docs/            # Documentos de design
 | `scripts/ninja/ninja_level.gd` | Arena Ninjas a partir de mapa de texto (8px, wrap nas 4 bordas, zoom inteiro) |
 | `scripts/ninja/ninja_art.gd` | Arte procedural do Ninjas (mapas de caracteres + contorno automático) |
 | `scenes/levels/ninja_arena.tscn` | Arena do Ninjas |
-| `tools/test/` | Testes do Ninjas: mecânicas (24 checagens) e rede host+cliente |
+| `tools/test/` | Testes do Ninjas (mecânicas, rede) e da Sessão (3 processos: host, cliente, espectador) |
+| `scripts/network/session.gd` | Autoload `Session`: vários mapas na mesma sala, placar por uid, barreira de cena, espectador |
+| `scripts/game/character_catalog.gd` | Personagens (Ninja, Demônio) e os 6 itens do modo composto; validação de loadout |
+| `scripts/game/map_registry.gd` | Mapas da coleção jogáveis numa sessão |
+| `scenes/ui/session_lobby.tscn` | Lobby entre mapas: placar, personagem/loadout, próximo mapa |
 
 ## 5. Convenções
 
@@ -262,5 +266,6 @@ Capa+Explosão.
 - `docs/cinco_elementos.md` — design do MOBA 五 Cinco Elementos (elementos, magias, rio, modos).
 - `docs/arte_prototipo_pico8.md` — pipeline de arte PICO-8/Aseprite e o protótipo jogável.
 - `docs/ninjas.md` — design, controles, arquitetura e testes do minigame Ninjas.
+- `docs/composicao.md` — decisões do modo composto (personagens, itens, dano estilo Smash + FRAIL, sessão).
 - `docs/hellball.md`, `docs/last_standing.md`, `docs/relatorio_roadmap_minigames.md`,
   `docs/feature_system_summary.md` — modos e roadmap (consulte conforme a tarefa).

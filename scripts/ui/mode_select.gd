@@ -1,6 +1,9 @@
 extends Control
 
 const MODES := [
+	{id = "session",        name = "Sessão
+Hellball + Ninjas",   desc = "Vários mapas seguidos na
+mesma sala. Placar acumulado.", color = Color(0.55, 0.40, 0.85), available = true},
 	{id = "last_standing", name = "Last Capivara\nStanding",  desc = "Plataformas somem.\nÚltimo de pé vence.",  color = Color(0.80, 0.25, 0.15), available = true},
 	{id = "hellball",      name = "Hellball",                 desc = "Charge Gun empurra para a lava.\nTeleport Gun troca de lugar!", color = Color(0.95, 0.40, 0.05), available = true},
 	{id = "hellball_platform", name = "Hellball\nPlataforma",  desc = "2D de lado. Pulos e\nplataformas na lava.",   color = Color(0.90, 0.55, 0.15), available = true},

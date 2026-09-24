@@ -147,6 +147,12 @@ func _enter_tree() -> void:
 	is_bot = n.begins_with("bot_")
 	player_index = n.trim_prefix("bot_").to_int()
 	set_multiplayer_authority(1 if is_bot else player_index)
+	# Portão de spawn: sincronizador SEMPRE do host. O Godot só aplica o filtro
+	# de visibilidade do spawn a sincronizadores do host; com este portão, o nó
+	# de um cliente também só é enviado a quem já carregou a cena (Session).
+	var gate := get_node_or_null("SpawnGate")
+	if gate:
+		gate.set_multiplayer_authority(1)
 
 
 ## Nome do nó para um jogador (usado pelo NinjaManager ao spawnar).

@@ -37,7 +37,11 @@ func _ready() -> void:
 			lava.body_entered.connect(_on_lava_body_entered)
 
 	if not multiplayer.is_server():
+		Session.report_scene_ready()
 		return
+
+	# Sessão: só spawna depois que todos carregaram a cena (sem sessão, volta na hora)
+	await Session.wait_scene_ready()
 
 	# Registra bots e prepara a lista de jogadores
 	_setup_bots()
@@ -67,15 +71,21 @@ func _setup_bots() -> void:
 	# do editor (sem passar pelo lobby), onde NetworkManager.players está vazio.
 	if NetworkManager.players.is_empty():
 		NetworkManager.players[1] = NetworkManager.my_data.duplicate()
+	# Bots de um mapa anterior (sessão) não são reaproveitados
+	for id: int in NetworkManager.players.keys():
+		if NetworkManager.players[id].get("bot", false):
+			NetworkManager.players.erase(id)
 	# Preenche slots vazios até 4 com bots (ids 2..8 para não colidir com peers).
+	# Os bots entram em `players`, então o tamanho de `players` já os conta.
 	var next_id := 2
-	while NetworkManager.players.size() + _bot_ids.size() < 4:
+	while NetworkManager.players.size() < 4:
 		while NetworkManager.players.has(next_id) or _bot_ids.has(next_id):
 			next_id += 1
 		_bot_ids.append(next_id)
 		NetworkManager.players[next_id] = {
 			"name": "Bot " + str(_bot_ids.size()),
 			"color_index": (_bot_ids.size() + 1) % 6,
+			"bot": true,
 		}
 		next_id += 1
 	if not _bot_ids.is_empty():
@@ -92,11 +102,10 @@ func _spawn_player(id: int) -> void:
 	if player_scene == null:
 		return
 	var player := player_scene.instantiate()
-	player.name = str(id)
-	var is_bot := _bot_ids.has(id)
-	player.player_index = id
-	player.is_bot = is_bot
-	player.set_multiplayer_authority(1 if is_bot else id)
+	# O nome carrega a identidade: o Pico8PlatformPlayer deriva índice, bot e
+	# autoridade dele no _enter_tree, em TODOS os peers.
+	player.name = ("bot_%d" if _bot_ids.has(id) else "%d") % id
+	Session.track_player(player)
 
 	var spawn_node := get_node_or_null("../SpawnPoints")
 	if spawn_node:
@@ -110,9 +119,20 @@ func _spawn_player(id: int) -> void:
 
 
 func _on_players_updated() -> void:
-	if not multiplayer.is_server():
+	# O sinal vem de um autoload: pode chegar com a cena já saindo da árvore
+	if not is_inside_tree() or not multiplayer.is_server():
 		return
+	# Quem saiu no meio do mapa sai da partida
+	for node in _all_player_nodes():
+		var pid: int = node.get("player_index")
+		if not NetworkManager.players.has(pid):
+			_lives.erase(pid)
+			node.queue_free()
+			_broadcast_lives_stats()
+			_check_win()
 	for id: int in NetworkManager.players:
+		if Session.is_spectator(id):
+			continue  # sessão: entra no próximo mapa (C-16)
 		if not _bot_ids.has(id) and not _has_player_node(id):
 			if not _lives.has(id):
 				_init_player(id)
@@ -121,7 +141,7 @@ func _on_players_updated() -> void:
 
 
 func _has_player_node(id: int) -> bool:
-	return _players_node.has_node(str(id))
+	return get_player_node(id) != null
 
 
 func _all_player_nodes() -> Array[Node]:
@@ -264,6 +284,7 @@ func _check_win() -> void:
 			last_id = id
 	if with_lives <= 1 and _initial_player_count > 1:
 		_round_done = true
+		Session.record_result(last_id if with_lives == 1 else -1, _kills)
 		_broadcast_winner(last_id if with_lives == 1 else -1)
 
 
@@ -275,6 +296,19 @@ func _check_win() -> void:
 # o método localmente (mesmo efeito, sem peer). Isso permite rodar a cena direto
 # do editor (F6) com bots sem rede.
 
+## Broadcast para todos (inclusive local). Numa sessão, só para quem já tem a
+## cena (Session.broadcast_peers); sem peer, executa localmente.
+func _all(method: String, args: Array) -> void:
+	if Session.active and multiplayer.is_server():
+		for pid: int in Session.broadcast_peers():
+			callv("rpc_id", [pid, method] + args)
+		callv(method, args)
+	elif multiplayer.has_multiplayer_peer():
+		callv("rpc", [method] + args)
+	else:
+		callv(method, args)
+
+
 func _broadcast_players() -> void:
 	if multiplayer.has_multiplayer_peer():
 		NetworkManager._sync_players.rpc(NetworkManager.players)
@@ -283,26 +317,16 @@ func _broadcast_players() -> void:
 
 
 func _broadcast_lives_stats() -> void:
-	if multiplayer.has_multiplayer_peer():
-		_sync_lives.rpc(_lives)
-		_sync_stats.rpc(_deaths, _kills)
-	else:
-		_sync_lives(_lives)
-		_sync_stats(_deaths, _kills)
+	_all("_sync_lives", [_lives])
+	_all("_sync_stats", [_deaths, _kills])
 
 
 func _broadcast_intro() -> void:
-	if multiplayer.has_multiplayer_peer():
-		_show_intro.rpc()
-	else:
-		_show_intro()
+	_all("_show_intro", [])
 
 
 func _broadcast_winner(winner_id: int) -> void:
-	if multiplayer.has_multiplayer_peer():
-		_announce_winner.rpc(winner_id)
-	else:
-		_announce_winner(winner_id)
+	_all("_announce_winner", [winner_id])
 
 
 @rpc("authority", "call_local", "reliable")
@@ -312,6 +336,9 @@ func _announce_winner(winner_id: int) -> void:
 		hud.show_winner(winner_id)
 	await get_tree().create_timer(5.0).timeout
 	if not is_inside_tree():
+		return
+	if Session.active:
+		Session.return_to_lobby()  # só o host troca a cena (os outros esperam)
 		return
 	NetworkManager.disconnect_game()
 	get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")

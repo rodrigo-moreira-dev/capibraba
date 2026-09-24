@@ -87,8 +87,11 @@ func _ready() -> void:
 	if player_scene:
 		_spawner.add_spawnable_scene(player_scene.resource_path)
 	if not multiplayer.is_server():
+		Session.report_scene_ready()
 		return
 
+	# Sessão: só spawna depois que todos carregaram a cena (sem sessão, volta na hora)
+	await Session.wait_scene_ready()
 	_target_wins = MatchSettings.rounds_to_win if MatchSettings.rounds_to_win > 0 else DEFAULT_ROUNDS
 	_setup_bots()
 	for id: int in NetworkManager.players:
@@ -109,6 +112,10 @@ func _ready() -> void:
 func _setup_bots() -> void:
 	if NetworkManager.players.is_empty():
 		NetworkManager.players[1] = NetworkManager.my_data.duplicate()
+	# Bots de um mapa anterior (sessão) não são reaproveitados
+	for id: int in NetworkManager.players.keys():
+		if NetworkManager.players[id].get("bot", false):
+			NetworkManager.players.erase(id)
 	var next_id := 2
 	while NetworkManager.players.size() < 4:
 		while NetworkManager.players.has(next_id):
@@ -117,6 +124,7 @@ func _setup_bots() -> void:
 		NetworkManager.players[next_id] = {
 			"name": "Bot " + str(_bot_ids.size()),
 			"color_index": (_bot_ids.size() + 1) % 6,
+			"bot": true,
 		}
 		next_id += 1
 	if not _bot_ids.is_empty():
@@ -140,6 +148,7 @@ func _spawn_player(id: int) -> void:
 	# O nome carrega a identidade (ver NinjaPlayer._enter_tree)
 	player.name = NINJA.node_name(id, _bot_ids.has(id))
 	player.position = _spawn_pos(id)
+	Session.track_player(player)
 	_players_node.add_child(player, true)
 
 
@@ -150,11 +159,20 @@ func _spawn_pos(id: int) -> Vector2:
 	return _level.spawn_points[idx % _level.spawn_points.size()]
 
 
-## Late joiner: entra como espectador até o próximo round.
+## Late joiner: fora de sessão, entra morto até o próximo round; numa sessão,
+## é espectador (C-16) e só joga no próximo mapa. Quem SAIU tem o nó removido.
 func _on_players_updated() -> void:
-	if not multiplayer.is_server():
+	# O sinal vem de um autoload: pode chegar com a cena já saindo da árvore
+	if not is_inside_tree() or not multiplayer.is_server():
 		return
+	for p in _players_node.get_children():
+		if p is NinjaPlayer and not NetworkManager.players.has(p.player_index):
+			_alive[p.player_index] = false
+			p.queue_free()
+			_check_round_end()
 	for id: int in NetworkManager.players:
+		if Session.is_spectator(id):
+			continue
 		if not _has_player_node(id):
 			_init_player(id)
 			_spawn_player(id)
@@ -222,6 +240,7 @@ func _check_round_end() -> void:
 	_sync_score()
 	if winner != -1 and _wins[winner] >= _target_wins:
 		_match_over = true
+		Session.record_result(winner, _kills)
 		_all("_b_match_end", [winner])
 		return
 	_all("_b_round_end", [winner, _round])
@@ -542,6 +561,9 @@ func _b_match_end(winner: int) -> void:
 	await get_tree().create_timer(5.0).timeout
 	if not is_inside_tree():
 		return
+	if Session.active:
+		Session.return_to_lobby()  # só o host troca a cena (os outros esperam)
+		return
 	NetworkManager.disconnect_game()
 	get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")
 
@@ -709,7 +731,13 @@ func _shake(strength: float, duration: float) -> void:
 
 ## Broadcast para todos (inclusive local). Sem peer, executa localmente.
 func _all(method: String, args: Array) -> void:
-	if multiplayer.has_multiplayer_peer():
+	if Session.active and multiplayer.is_server():
+		# Sessão: só para quem já tem a cena (um espectador carregando não pode
+		# receber RPC deste nó antes de ele existir — ver Session.broadcast_peers).
+		for pid: int in Session.broadcast_peers():
+			callv("rpc_id", [pid, method] + args)
+		callv(method, args)
+	elif multiplayer.has_multiplayer_peer():
 		callv("rpc", [method] + args)
 	else:
 		callv(method, args)

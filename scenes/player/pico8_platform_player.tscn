@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/pico8_platform_player.gd" id="1_pp"]
 
@@ -9,20 +9,15 @@ height = 10.0
 [sub_resource type="SceneReplicationConfig" id="ReplicationConfig_pp"]
 properties/0/path = NodePath(".:position")
 properties/0/spawn = true
-properties/0/sync = true
-properties/0/watch_mode = 0
-properties/1/path = NodePath(".:player_index")
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:facing")
 properties/1/spawn = true
-properties/1/sync = true
-properties/1/watch_mode = 0
-properties/2/path = NodePath(".:facing")
-properties/2/spawn = true
-properties/2/sync = true
-properties/2/watch_mode = 0
-properties/3/path = NodePath(".:is_bot")
-properties/3/spawn = true
-properties/3/sync = true
-properties/3/watch_mode = 0
+properties/1/replication_mode = 1
+
+[sub_resource type="SceneReplicationConfig" id="ReplicationConfig_gate"]
+properties/0/path = NodePath(".:facing")
+properties/0/spawn = true
+properties/0/replication_mode = 0
 
 [node name="Pico8PlatformPlayer" type="CharacterBody2D"]
 collision_layer = 1
@@ -35,3 +30,6 @@ shape = SubResource("CapsuleShape2D_pp")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
 replication_config = SubResource("ReplicationConfig_pp")
+
+[node name="SpawnGate" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("ReplicationConfig_gate")

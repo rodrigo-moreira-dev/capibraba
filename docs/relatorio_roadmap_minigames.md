@@ -304,3 +304,59 @@ nos "tracos", shake suave.
 - [ ] 1-hit-kill não vira "frustrante": morte sempre tem wind-up telegrafado e
       sempre havia um parry possível (mesmo que arriscado).
 - [ ] Nenhuma tela fica "sem juice" por mais de 2 interações.
+
+---
+
+## 8. Roadmap de conteúdo — coleção de 8 minijogos (adicionado em 2026-09-24)
+
+> **Visão:** o Capibraba é uma coleção de **8 minijogos** de plataforma. Cada
+> minijogo homenageia um jogo de origem e as mecânicas dos seus personagens se
+> decompõem em **3 itens** (ex.: Ninjas = Botas do ninja + Armas do ninja +
+> Jutsus ninja). Dois modos compostos: escolher o **personagem** de qualquer
+> minijogo, ou montar um **loadout** de até 3 itens. As decisões (C-01 a C-22)
+> estão em `docs/composicao.md`; o questionário, em
+> `.claude/questionario_composicao.md`.
+
+### 8.1 Requisito por minijogo
+
+| Entrega | Quantidade | Homenagem |
+|---|---|---|
+| Mapas | **8** (cenas TileMap) | Temática do jogo de origem |
+| Powerup | **1**, presente nos 8 mapas | Homenageia o jogo de origem |
+| Evento de arena | **1**, presente nos 8 mapas | Homenageia o jogo de origem |
+
+### 8.2 Estado atual (2026-09-24)
+
+Por enquanto a coleção tem **2 minijogos** (C-01). Os demais entram depois, em
+versão de plataforma (C-02).
+
+| Minijogo | Homenageia | Mapas hoje | Faltam | Powerup | Evento |
+|---|---|---|---|---|---|
+| Hellball (base PICO-8) | Warlock, MageQuit | 2 (`pico8_arena`, `pico8_arena_2`) | 6 | ❌ | ❌ |
+| 忍 Ninjas | TowerFall | 1 (mapa em texto, a migrar para TileMap) | 7 | ❌ | ❌ |
+
+### 8.3 Pré-requisitos técnicos (antes de produzir os mapas)
+
+1. **Padrão de mapa em TileMap** (C-19): um `TileSet` por tema com colisão,
+   marcadores de spawn e de perigo, e a definição das bordas (abertas ou com wrap).
+   Para seguir o padrão, o mapa do Ninjas, hoje em texto (`ninja_level.gd`),
+   passa a ser uma cena TileMap.
+2. **Framework 2D de powerup e evento:** hoje `powerup_base.gd`,
+   `powerup_manager.gd` e `arena_event_manager.gd` são **só 3D** (`Area3D`,
+   `Vector3`). É preciso uma base 2D com spawn autoritativo, e cada minijogo
+   registrar o seu powerup e o seu evento.
+3. **Registro de minijogos e mapas** (a Fase 1 deste roadmap, ainda pendente),
+   no lugar das listas copiadas em `mode_select`, `lobby` e `hud`.
+
+### 8.4 Fases
+
+| Fase | Entrega | Depende de |
+|---|---|---|
+| **C0 — Sessão e rede** ✅ (2026-09-24, ver `docs/composicao.md` §6) | Sessão que não desconecta entre partidas; placar acumulado; próximo mapa por playlist, votação ou aleatório (C-12); placar salvo de quem sai e volta ao menu se o host cair (C-17); espectador para quem entra tarde (C-16); lobby carregando personagem e loadout; identidade estável e autoridade correta no cliente (lacunas L8/L9) | — |
+| **C1 — Personagem unificado** | Um controlador de plataforma comum na escala do Ninjas (C-18) com punch, guard e dash (C-05); itens como componentes, que podem substituir uma ação básica; botões por slot | C0 |
+| **C2 — Modelo de dano** | % de dano com empurrão crescente, FRAIL a partir de 100%, bordas abertas ou com wrap, perigos do mapa (C-06/C-07); o RPC único de deslocamento (C-15) | C1 |
+| **C3 — Fatia vertical** | Hellball (base PICO-8) e Ninjas sobre o controlador comum, com os 6 itens; arte do demônio em 8 px; modo "personagem" | C2 |
+| **C4 — Loadout** | Modo "até 3 itens" validado no host; bônus de slot vazio (C-09) | C3 |
+| **C5 — Conteúdo** | 8 mapas + powerup + evento por minijogo, sobre o padrão TileMap e o framework 2D | C3, 8.3 |
+| **C6 — Mais minijogos** | Ímãs, Espadas e Cinco Elementos em plataforma, e novos até completar 8 | C3 |
+| **Depois** | Steam Lobbies e migração automática de host (Fase 4 do plano de arquitetura); 6 e depois 8 jogadores (C-14) | C0 |

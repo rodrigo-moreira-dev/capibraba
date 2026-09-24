@@ -5,6 +5,7 @@ const HanziGlyph := preload("res://scripts/arena/hanzi_glyph.gd")
 const Elements := preload("res://scripts/moba/elements.gd")
 
 const MODE_NAMES := {
+	"session": "Sessão · Hellball + Ninjas",
 	"last_standing": "Last Capivara Standing",
 	"hellball":      "Hellball",
 	"hellball_platform": "Hellball Plataforma",
@@ -492,8 +493,11 @@ func _build_diagnostics() -> void:
 
 
 func _process_diag_tick(dt: float) -> void:
+	# Fora da árvore (troca de cena numa sessão), o laço para aqui.
+	if not is_inside_tree():
+		return
 	await get_tree().create_timer(0.25).timeout
-	if not is_instance_valid(_diag_lbl):
+	if not is_inside_tree() or not is_instance_valid(_diag_lbl):
 		return
 	if _diag_lbl.visible:
 		var s := TelemetryStats.summary()

@@ -4,6 +4,11 @@ Minigame de plataforma 2D para 2–4 ninjas (online + bots). Movimento inspirado
 TowerFall; em vez de arco e flecha, kunai letal, shurikens que atordoam e o
 Kawarimi no Jutsu. Decisões fechadas em `.claude/questionario_ninjas.md`.
 
+> ⚠️ **Regras de combate com prazo:** pelas decisões de composição
+> (`docs/composicao.md`, C-06/C-07), a kunai deixa de ser letal e os rounds de 1
+> vida dão lugar ao dano estilo Smash com FRAIL, na fase C2 do roadmap. Este
+> documento descreve o jogo como ele está hoje.
+
 ## Regras
 
 | Elemento | Regra |

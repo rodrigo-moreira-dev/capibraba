@@ -24,6 +24,7 @@ MatchSettings="*res://scripts/game/match_settings.gd"
 MatchPresets="*res://scripts/game/match_presets.gd"
 SfxBus="*res://scripts/audio/sfx_bus.gd"
 TelemetryStats="*res://scripts/audio/telemetry_stats.gd"
+Session="*res://scripts/network/session.gd"
 
 [input]
 

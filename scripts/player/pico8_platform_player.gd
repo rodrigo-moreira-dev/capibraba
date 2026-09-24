@@ -105,6 +105,22 @@ var _hitstop_count := 0
 var _name_label
 
 
+## Identidade e autoridade vêm do NOME do nó ("bot_<i>" ou "<peer_id>"), em
+## todos os peers: no cliente, o nó chega pelo MultiplayerSpawner sem a
+## autoridade definida no host, e o estado de spawn chega tarde demais.
+func _enter_tree() -> void:
+	var n := String(name)
+	is_bot = n.begins_with("bot_")
+	player_index = n.trim_prefix("bot_").to_int()
+	set_multiplayer_authority(1 if is_bot else player_index)
+	# Portão de spawn: sincronizador SEMPRE do host. O Godot só aplica o filtro
+	# de visibilidade do spawn a sincronizadores do host; com este portão, o nó
+	# de um cliente também só é enviado a quem já carregou a cena (Session).
+	var gate := get_node_or_null("SpawnGate")
+	if gate:
+		gate.set_multiplayer_authority(1)
+
+
 func _ready() -> void:
 	add_to_group("player")
 	_build_visual()
