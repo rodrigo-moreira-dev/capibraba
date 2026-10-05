@@ -49,6 +49,18 @@ const TARGETS := [
 	"res://scripts/arena/moba_sprite_bank.gd",
 	"res://tools/art/contact_sheet.gd",
 	"res://tools/art/gif_writer.gd",
+	# ── Minigame 六 HEXPUNCH ─────────────────────────────────────────────────
+	# Regras/arte/rede: testes em tools/test/hex_mechanics.gd e hex_net.gd.
+	"res://scripts/hex/hex_grid.gd",
+	"res://scripts/hex/hex_ball.gd",
+	"res://scripts/hex/hex_sim.gd",
+	"res://scripts/hex/hex_art.gd",
+	"res://scripts/hex/hex_player.gd",
+	"res://scripts/hex/hex_level.gd",
+	"res://scripts/hex/hex_manager.gd",
+	# ── 五行 Wǔxíng Hexpunch (co-op; mesmo jogo, modo "wuxing") ─────────────────
+	"res://scripts/hex/hex_wuxing.gd",
+	"res://scripts/hex/hex_wave.gd",
 ]
 
 

@@ -26,6 +26,18 @@ Tema: fogo / inferno / capivara. Fundos quentes e escuros para máximo contraste
 | Aviso | Amarelo `#FFD23F` | cooldown quase pronto, aviso de evento |
 | Neutro | Cinza `#B8B8B8` | texto secundário |
 
+> **Extensão registrada (Hexpunch, 2026-10-04):** o ciano `#4DC9FF` também
+> marca **reflexo** — a hellball rebatida por parry (anel ciano na bola e no
+> aparador por 0,1 s). Reflexo é informação + deslocamento, a mesma família de
+> "teleporte / info". Ver `docs/arte_hexpunch.md` §5.
+
+> **Extensão registrada (五行 Wǔxíng Hexpunch, 2026-10-04):** **geração 生 =
+> linha CHEIA verde-menta `#7BE38B`**; **dominação 克 = linha TRACEJADA
+> vermelho-escuro `#B23A2E`**. A forma (cheia/tracejada) carrega o significado,
+> não só a cor (C3). As 5 cores de elemento (jade, rosa-carmim, ocre, prata fria,
+> índigo) são de identidade, como as cores de jogador: nenhuma é cor de função
+> pura. Ver `docs/arte_wuxing_hexpunch.md`.
+
 ## Cores dos Jogadores (paleta existente — manter)
 
 ```

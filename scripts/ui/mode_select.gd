@@ -15,6 +15,9 @@ mesma sala. Placar acumulado.", color = Color(0.55, 0.40, 0.85), available = tru
 	{id = "moba_pico8",     name = "五 · Protótipo\nPICO-8",    desc = "O mesmo MOBA com arte\ndo Aseprite. 8px, 16 cores.", color = Color(0.99, 0.80, 0.10), available = true},
 	{id = "ninjas",         name = "忍 · Ninjas",               desc = "TowerFall com ninjas. Kunai
 mata, Kawarimi salva.",     color = Color(0.36, 0.34, 0.46), available = true},
+	{id = "hexpunch",       name = "六 · Hexpunch",            desc = "Peões num tabuleiro hexagonal.
+Rebata a bola no tempo!", color = Color(0.85, 0.42, 0.10), available = true},
+	{id = "wuxing_hexpunch", name = "五行 · Wǔxíng\nHexpunch",  desc = "Co-op: 5 elementos defendem\na ilha de ondas de hellballs.", color = Color(0.30, 0.52, 0.40), available = true},
 	{id = "capivara_bomb", name = "Capivara Bomb",            desc = "Passe a bomba antes\nque exploda.",         color = Color(0.90, 0.55, 0.05), available = false},
 	{id = "king_of_hill",  name = "King of the Hill",         desc = "Domine a zona e\nacumule pontos.",          color = Color(0.15, 0.55, 0.80), available = false},
 	{id = "race",          name = "Corrida de\nObstáculos",   desc = "Primeiro ao fim\nvence.",                   color = Color(0.25, 0.70, 0.30), available = false},

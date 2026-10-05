@@ -19,6 +19,8 @@ const ARENA_SCENES := {
 
 const MODE_NAMES := {
 	"session": "Sessão · Hellball + Ninjas",
+	"hexpunch": "六 · Hexpunch",
+	"wuxing_hexpunch": "五行 · Wǔxíng Hexpunch",
 	"last_standing": "Last Capivara Standing",
 	"hellball":      "Hellball",
 	"hellball_platform": "Hellball Plataforma",
@@ -77,6 +79,8 @@ func _ready() -> void:
 
 	_build_color_row()
 	_build_preset_row()
+	if GameSettings.selected_mode == "wuxing_hexpunch":
+		_build_element_row()
 	NetworkManager.players_updated.connect(_refresh)
 	NetworkManager.connection_failed.connect(func(): _set_status("Falha na conexão.", true))
 	NetworkManager.server_disconnected.connect(
@@ -187,6 +191,43 @@ func _apply_swatch(btn: Button, idx: int, selected: bool) -> void:
 
 # ── Preset picker (estilo da partida) ──────────────────────────────────────────
 
+## 五行: escolha do elemento (só neste modo). Vai em my_data["element"] e chega
+## ao host no registro; dentro da partida, Tab troca.
+func _build_element_row() -> void:
+	const WX := preload("res://scripts/hex/hex_wuxing.gd")
+	var vbox: VBoxContainer = mode_label.get_parent()
+	var row := VBoxContainer.new()
+	var lbl := Label.new()
+	lbl.text = "Seu elemento (五行):"
+	row.add_child(lbl)
+	var buttons := HBoxContainer.new()
+	buttons.add_theme_constant_override("separation", 6)
+	row.add_child(buttons)
+	var current: int = int(NetworkManager.my_data.get("element", 0))
+	for e in WX.COUNT:
+		var b := Button.new()
+		b.text = "%s %s" % [WX.HANZI[e], WX.NAMES[e]]
+		b.toggle_mode = true
+		b.button_pressed = e == current
+		var st := StyleBoxFlat.new()
+		st.bg_color = WX.COLORS[e].darkened(0.35)
+		st.set_corner_radius_all(6)
+		b.add_theme_stylebox_override("normal", st)
+		var stp := st.duplicate() as StyleBoxFlat
+		stp.set_border_width_all(2)
+		stp.border_color = Color.WHITE
+		b.add_theme_stylebox_override("pressed", stp)
+		b.add_theme_stylebox_override("hover", stp)
+		var idx := e
+		b.pressed.connect(func() -> void:
+			NetworkManager.my_data["element"] = idx
+			for i in buttons.get_child_count():
+				(buttons.get_child(i) as Button).set_pressed_no_signal(i == idx))
+		buttons.add_child(b)
+	vbox.add_child(row)
+	vbox.move_child(row, mode_label.get_index() + 1)
+
+
 func _build_preset_row() -> void:
 	var vbox: VBoxContainer = mode_label.get_parent()
 
@@ -256,6 +297,9 @@ func _start_game(preset_id: String) -> void:
 			scene = "res://scenes/levels/moba_pico8_arena.tscn"
 		"ninjas":
 			scene = "res://scenes/levels/ninja_arena.tscn"
+		"hexpunch", "wuxing_hexpunch":
+			# Mesma arena; o HexManager lê o modo (PvP ou co-op 五行)
+			scene = "res://scenes/levels/hex_arena.tscn"
 		"pico8":
 			scene = ARENA_SCENES.get(
 				GameSettings.selected_arena,

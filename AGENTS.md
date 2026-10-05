@@ -68,6 +68,11 @@ docs/            # Documentos de design
 | `scripts/game/character_catalog.gd` | Personagens (Ninja, Demônio) e os 6 itens do modo composto; validação de loadout |
 | `scripts/game/map_registry.gd` | Mapas da coleção jogáveis numa sessão |
 | `scenes/ui/session_lobby.tscn` | Lobby entre mapas: placar, personagem/loadout, próximo mapa |
+| `scripts/hex/hex_sim.gd` | **六 Hexpunch**: todas as regras, puras e determinísticas (passo/dash/parry/bola/explosão/abismo) |
+| `scripts/hex/hex_grid.gd` · `hex_art.gd` | Grade hexagonal (fonte única) e toda a arte procedural do Hexpunch |
+| `scripts/hex/hex_manager.gd` · `hex_player.gd` · `hex_level.gd` | Rede/host, peão + bots, desenho da arena |
+| `scenes/levels/hex_arena.tscn` | Arena do Hexpunch |
+| `scripts/hex/hex_wuxing.gd` · `hex_wave.gd` | **五行 Wǔxíng Hexpunch** (co-op, modo `wuxing` do HexSim): tabelas 生/克, elementos, ondas |
 
 ## 5. Convenções
 
@@ -266,6 +271,8 @@ Capa+Explosão.
 - `docs/cinco_elementos.md` — design do MOBA 五 Cinco Elementos (elementos, magias, rio, modos).
 - `docs/arte_prototipo_pico8.md` — pipeline de arte PICO-8/Aseprite e o protótipo jogável.
 - `docs/ninjas.md` — design, controles, arquitetura e testes do minigame Ninjas.
+- `docs/hexpunch.md` / `docs/arte_hexpunch.md` — design, rede, testes e gramática de arte do Hexpunch.
+- `docs/wuxing_hexpunch.md` / `docs/arte_wuxing_hexpunch.md` — o modo co-op 五行 (elementos, ondas, decisões).
 - `docs/composicao.md` — decisões do modo composto (personagens, itens, dano estilo Smash + FRAIL, sessão).
 - `docs/hellball.md`, `docs/last_standing.md`, `docs/relatorio_roadmap_minigames.md`,
   `docs/feature_system_summary.md` — modos e roadmap (consulte conforme a tarefa).

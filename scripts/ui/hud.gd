@@ -6,6 +6,8 @@ const Elements := preload("res://scripts/moba/elements.gd")
 
 const MODE_NAMES := {
 	"session": "Sessão · Hellball + Ninjas",
+	"hexpunch": "六 · Hexpunch",
+	"wuxing_hexpunch": "五行 · Wǔxíng Hexpunch",
 	"last_standing": "Last Capivara Standing",
 	"hellball":      "Hellball",
 	"hellball_platform": "Hellball Plataforma",
