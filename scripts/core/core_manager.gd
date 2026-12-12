@@ -30,6 +30,15 @@ const ITEM_SCRIPTS := {
 	"bola_de_fogo": "res://scripts/core/items/bola_de_fogo.gd",
 	"selo":         "res://scripts/core/items/selo.gd",
 	"espelho":      "res://scripts/core/items/espelho.gd",
+	"martelo":      "res://scripts/core/items/martelo.gd",
+	"brado":        "res://scripts/core/items/brado.gd",
+	"couraca":      "res://scripts/core/items/couraca.gd",
+	"luvas_impacto":   "res://scripts/core/items/luvas_impacto.gd",
+	"botas_investida": "res://scripts/core/items/botas_investida.gd",
+	"colar_furia":     "res://scripts/core/items/colar_furia.gd",
+	"cetro_gelo":   "res://scripts/core/items/cetro_gelo.gd",
+	"onda_choque":  "res://scripts/core/items/onda_choque.gd",
+	"aura_lenta":   "res://scripts/core/items/aura_lenta.gd",
 }
 
 ## Arquétipos jogáveis e seus itens padrão (fase N3 liga ao CharacterCatalog).
@@ -52,6 +61,7 @@ var _immune_until := {}     ## imunidade a Controle
 var _ctl_until := {}
 var _ctl_kind := {}
 var _med_t := {}
+var _med_grace := {}        ## Firmeza: tempo fora da meditação sem perder o progresso
 var _last_hit := {}         ## pid -> [atacante, tempo]
 var _hazard_cd := {}
 var _windows := {}          ## pid -> {"item": id, "t0": float, "t1": float}
@@ -333,13 +343,44 @@ func _tick_sudden_death(delta: float) -> void:
 
 func _tick_meditation(p: CorePlayer, delta: float) -> void:
 	var id := p.player_index
-	if _shield.get(id, true) or sudden_death or not p.meditating:
+	if _shield.get(id, true) or sudden_death:
 		_med_t[id] = 0.0
 		return
+	if not p.meditating:
+		# Firmeza (Brado): empurrão e Controle só pausam; só Dano zera (resolve_hit)
+		if _is_firm(p) and _med_t.get(id, 0.0) > 0.0 and _med_grace.get(id, 0.0) < 1.0:
+			_med_grace[id] = _med_grace.get(id, 0.0) + delta
+			return
+		_med_t[id] = 0.0
+		return
+	_med_grace[id] = 0.0
 	_med_t[id] = _med_t.get(id, 0.0) + delta
-	if _med_t[id] >= RULES.MEDITATE_TIME:
+	if _med_t[id] >= meditate_time_for(p):
 		_med_t[id] = 0.0
 		restore_shield(id, "meditate")
+
+
+## Tempo de meditação de um jogador (o Refúgio do Santuário encurta).
+func meditate_time_for(p: CorePlayer) -> float:
+	var t := RULES.MEDITATE_TIME
+	for q in players():
+		for it in q.items:
+			if it.has_method("meditate_time_for"):
+				t = minf(t, it.meditate_time_for(p))
+	return t
+
+
+func _is_firm(p: CorePlayer) -> bool:
+	for it in p.items:
+		if it.has_method("firm_meditation") and it.firm_meditation():
+			return true
+	return false
+
+
+## Progresso da meditação no host (0..1), para testes e HUD.
+func meditate_progress(pid: int) -> float:
+	var p := get_player_node(pid)
+	return clampf(_med_t.get(pid, 0.0) / meditate_time_for(p), 0.0, 1.0) if p else 0.0
 
 
 ## Restaura o escudo (meditação, Raio do Cajado, Brado...).
@@ -451,7 +492,8 @@ func resolve_hit(victim: int, hit: Dictionary) -> String:
 			_all("_b_push", [victim, push])
 		if hit.ctl != "" and hit.ctl_t > 0.0:
 			if _immune_until.get(victim, 0.0) <= t:
-				_med_t[victim] = 0.0
+				if not _is_firm(v):
+					_med_t[victim] = 0.0
 				_ctl_until[victim] = t + hit.ctl_t
 				_ctl_kind[victim] = hit.ctl
 				_immune_until[victim] = t + hit.ctl_t + RULES.CONTROL_IMMUNITY
@@ -520,6 +562,7 @@ func request_punch(pid: int, dir: Vector2, charge: float) -> void:
 	charge = clampf(charge, 0.0, 1.0)
 	var strong := charge >= 1.0
 	_all("_b_punch_fx", [pid, dir, strong])
+	destroy_traps_near(a.global_position + dir * RULES.PUNCH_REACH, RULES.PUNCH_RADIUS, pid)
 	var victim := find_target(pid, a.global_position + dir * RULES.PUNCH_REACH, RULES.PUNCH_RADIUS)
 	if victim == -1:
 		return
@@ -653,8 +696,11 @@ func _tick_projectiles() -> void:
 			continue
 		if p.life <= 0.0:
 			end_projectile(id, "expire")
-		elif p.is_flying():
+		elif p.opts.get("trap", false):
 			_proj_hits(id, p)
+		elif p.is_flying():
+			if not _proj_vs_traps(id, p):
+				_proj_hits(id, p)
 		elif p.opts.get("collect", false):
 			_proj_collect(id, p)
 
@@ -678,7 +724,7 @@ func _proj_hits(id: int, p: Node) -> void:
 		var it = o.get_item(p.item_id) if o else null
 		var res: String = it.host_projectile_hit(p, vid, hit) if it else resolve_hit(vid, hit)
 		# Refletido, parado ou encerrado durante a resolução: não mexe mais
-		if not _projs.has(id) or p.owner_id != owner0 or not p.is_flying():
+		if not _projs.has(id) or p.owner_id != owner0 or (not p.is_flying() and not p.opts.get("trap", false)):
 			return
 		p.hits.append(vid)
 		if res == "dodged" or res == "invuln" or res == "ignored":
@@ -686,6 +732,30 @@ func _proj_hits(id: int, p: Node) -> void:
 		if res == "windowed" or p.hits.size() > int(p.opts.get("pierce", 0)):
 			end_projectile(id, "hit")
 			return
+
+
+## Armadilhas (Rede, clone da Isca...) são destruídas por projéteis inimigos.
+func _proj_vs_traps(id: int, p: Node) -> bool:
+	for tid: int in _projs.keys():
+		var tr := get_projectile(tid)
+		if tr == null or not tr.opts.get("trap", false) or tr.owner_id == p.owner_id:
+			continue
+		if tr.position.distance_to(p.position) <= 6.0:
+			tr.set_meta("destroyer", p.owner_id)
+			end_projectile(tid, "destroyed")
+			end_projectile(id, "hit")
+			return true
+	return false
+
+
+## Host: golpes corpo a corpo destroem armadilhas de outros donos.
+func destroy_traps_near(center: Vector2, radius: float, attacker: int) -> void:
+	for tid: int in _projs.keys():
+		var tr := get_projectile(tid)
+		if tr and tr.opts.get("trap", false) and tr.owner_id != attacker \
+				and tr.position.distance_to(center) <= radius + 3.0:
+			tr.set_meta("destroyer", attacker)
+			end_projectile(tid, "destroyed")
 
 
 func _proj_collect(id: int, p: Node) -> void:
@@ -755,6 +825,9 @@ func _b_proj_end(id: int, why: String, pos: Vector2) -> void:
 			PLAYER.burst(_fx_node, pos, col, 6, 40.0, 0.2, Vector2.ZERO)
 		"stop":
 			PLAYER.burst(_fx_node, pos, col, 5, 20.0, 0.4, Vector2(0, 120))
+		"destroyed":
+			SfxBus.play("trap_break")
+			PLAYER.burst(_fx_node, pos, col, 8, 35.0, 0.3, Vector2(0, 60))
 		"collect":
 			SfxBus.play("pickup")
 	p.queue_free()

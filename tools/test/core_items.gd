@@ -37,6 +37,9 @@ func _initialize() -> void:
 
 	await _test_ninja()
 	await _test_demonio()
+	await _test_tanque()
+	await _test_rushdown()
+	await _test_controle()
 
 	print("checagens: %d" % checks)
 	print("=== CORE ITEMS: %s ===" % ("OK" if fails == 0 else "FALHOU (%d)" % fails))
@@ -329,3 +332,236 @@ func _test_demonio() -> void:
 	await _tap(p1, "defense")
 	var r2: String = mgr.resolve_hit(1, RULES.hit({"dano": true, "origin": p2.global_position, "attacker": 2, "melee": true}))
 	_check(r2 == "broke", "Espelho: recarga de 8 s (não abre de novo)", r2)
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# 4 · TANQUE
+# ═══════════════════════════════════════════════════════════════════════════════
+
+func _test_tanque() -> void:
+	print("— Tanque —")
+	_equip(p1, ["martelo", "brado", "couraca"])
+	_equip(p2, [])
+	_check(is_equal_approx(float(p1.stats.push_mult), 0.6), "Couraça: Peso (−40% de empurrão)")
+
+	# Martelo: aviso de 0,5 s, Dano em área à frente, Tremor em quem está no chão
+	await _reset_all()
+	_place(p1, 150.0, 1.0)
+	_place(p2, 159.0, -1.0)
+	_place(p3, 136.0, 1.0)
+	await _frames(3)
+	await _tap(p1, "attack")
+	await _wait(0.3)
+	_check(mgr.has_shield(2) and p1.item_state & 16 != 0, "Martelo: aviso de 0,5 s (martelo erguido)")
+	await _wait(0.35)
+	_check(not mgr.has_shield(2), "Martelo: golpe em área é Dano")
+	_check(mgr.is_controlled(3, "stun") or mgr._immune_until.get(3, 0.0) > 0.0, "Martelo: Tremor atordoa quem está no chão perto")
+
+	# Queda pesada: no ar desce rápido e acerta no pouso
+	await _reset_all()
+	_place(p2, 156.0, -1.0)
+	p1.global_position = Vector2(152, 118)
+	p1.velocity = Vector2.ZERO
+	await _frames(2)
+	await _tap(p1, "attack")
+	await _wait(0.4)
+	_check(not mgr.has_shield(2), "Martelo: Queda pesada acerta no pouso")
+
+	# Brado: empurrão em área, sem Dano
+	await _reset_all()
+	_place(p1, 150.0, 1.0)
+	_place(p2, 158.0, -1.0)
+	await _frames(3)
+	await _tap(p1, "utility")
+	await _wait(0.1)
+	_check(mgr.has_shield(2) and p2.global_position.x > 159.0, "Brado: empurra em área (sem Dano)", "x=%.1f" % p2.global_position.x)
+
+	# Firmeza: empurrão não zera a meditação do Tanque
+	await _reset_all()
+	_place(p1, 150.0, 1.0)
+	await _frames(3)
+	mgr._shield[1] = false
+	p1.set_shield(false, false)
+	await _wait(1.6)
+	mgr.resolve_hit(1, RULES.hit({"push": Vector2(120, 0), "origin": Vector2(140, 147.5), "attacker": 3}))
+	var prog: float = mgr.meditate_progress(1)
+	_check(prog > 0.4, "Firmeza: empurrão só pausa a meditação", "%.2f" % prog)
+	await _wait(2.0)
+	_check(mgr.has_shield(1), "Firmeza: a meditação termina sem recomeçar")
+
+	# Couraça: janela 360° anula Dano e atordoa o atacante corpo a corpo
+	await _reset_all()
+	_place(p1, 150.0, 1.0)
+	_place(p2, 142.0, 1.0)  # atacando pelas costas
+	await _frames(3)
+	await _tap(p1, "defense")
+	var r: String = mgr.resolve_hit(1, RULES.hit({"dano": true, "origin": p2.global_position, "attacker": 2, "melee": true}))
+	_check(r == "windowed" and mgr.has_shield(1), "Couraça: bloqueio em 360° anula o Dano", r)
+	_check(mgr.is_controlled(2, "stun"), "Couraça: o atacante corpo a corpo fica atordoado")
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# 2 · RUSHDOWN
+# ═══════════════════════════════════════════════════════════════════════════════
+
+func _test_rushdown() -> void:
+	print("— Rushdown —")
+	_equip(p1, ["luvas_impacto", "botas_investida", "colar_furia"])
+	_equip(p2, [])
+
+	# Combo de 3: o 3º é Dano se os dois primeiros conectaram; Ímpeto
+	await _reset_all()
+	_place(p1, 150.0, 1.0)
+	await _frames(3)
+	p1.stamina = 0
+	for n in 3:
+		_place(p2, 157.0, -1.0)
+		await _frames(1)
+		await _tap(p1, "attack")
+		await _wait(0.18)
+		if n < 2:
+			_check(mgr.has_shield(2), "Combo: o %dº golpe só empurra" % (n + 1))
+	_check(not mgr.has_shield(2), "Combo: o 3º golpe é Dano (1º e 2º conectaram)")
+	_check(p1.stamina >= 1, "Ímpeto: +1 stamina no combo completo", str(p1.stamina))
+
+	# Errar: recuperação de 0,4 s e o combo recomeça (o próximo não é Dano)
+	await _reset_all()
+	_place(p1, 150.0, 1.0)
+	await _frames(3)
+	_place(p2, 157.0, -1.0)
+	await _tap(p1, "attack")
+	await _wait(0.18)
+	_place(p2, 184.0, -1.0)
+	await _tap(p1, "attack")
+	await _wait(0.1)
+	_check(p1._locked > 0.0, "Combo: errar dá 0,4 s de recuperação")
+	await _wait(0.5)
+	_place(p2, 157.0, -1.0)
+	await _tap(p1, "attack")
+	await _wait(0.2)
+	_check(mgr.has_shield(2), "Combo: depois do erro recomeça no 1º (sem Dano)")
+
+	# Investida: o dash empurra quem atravessa; quem está no Guard não
+	await _reset_all()
+	_place(p1, 140.0, 1.0)
+	_place(p2, 160.0, -1.0)
+	await _frames(3)
+	await _tap(p1, "dash", {"x": 1.0})
+	await _wait(0.25)
+	_check(p2.global_position.x > 161.0 and mgr.has_shield(2), "Investida: empurra quem atravessa", "x=%.1f" % p2.global_position.x)
+	await _reset_all()
+	_place(p1, 140.0, 1.0)
+	_place(p2, 160.0, -1.0)
+	p2.test_input = {"guard_held": true}
+	await _frames(3)
+	await _tap(p1, "dash", {"x": 1.0})
+	await _wait(0.25)
+	_check(absf(p2.global_position.x - 160.0) < 1.0, "Investida: não afeta quem está no Guard", "x=%.1f" % p2.global_position.x)
+	p2.test_input = {}
+
+	# Corrida: 1 s correndo no chão → velocidade máxima → combo começa no 2º
+	await _reset_all()
+	_place(p1, 130.0, 1.0)
+	_place(p2, 20.0, 1.0)
+	await _frames(3)
+	var boots = p1.get_item("botas_investida")
+	p1.test_input = {"x": 1.0}
+	await _wait(0.55)
+	_check(not boots.at_speed, "Corrida: ainda não está na velocidade máxima com 0,5 s")
+	# Volta para o começo da plataforma sem parar (a velocidade se mantém)
+	p1.global_position.x = 130.0
+	await _wait(0.6)
+	_check(boots.at_speed and p1.item_state & 64 != 0, "Corrida: 1 s correndo = velocidade máxima (rastro)")
+	# Golpeia ainda correndo (parar perde a Corrida)
+	p2.global_position = p1.global_position + Vector2(7, 0)
+	p2.velocity = Vector2.ZERO
+	await _tap(p1, "attack", {"x": 1.0})
+	p1.test_input = {}
+	await _wait(0.12)
+	var luvas = p1.get_item("luvas_impacto")
+	_check(luvas._next == 3, "Corrida: o combo começa no 2º golpe", str(luvas._next))
+
+	# Contra-ataque: janela anula e empurra o atacante; Sangue Quente
+	await _reset_all()
+	_place(p1, 150.0, 1.0)
+	_place(p2, 158.0, -1.0)
+	await _frames(3)
+	await _tap(p1, "defense")
+	var r: String = mgr.resolve_hit(1, RULES.hit({"dano": true, "origin": p2.global_position, "attacker": 2, "melee": true}))
+	await _frames(2)
+	_check(r == "windowed" and p2.velocity.x > 100.0, "Contra-ataque: anula e empurra o atacante", "%s vx=%.0f" % [r, p2.velocity.x])
+	await _wait(0.4)
+	mgr.resolve_hit(1, RULES.hit({"dano": true, "origin": p2.global_position, "attacker": 2}))
+	await _frames(2)
+	_check(is_equal_approx(float(p1.stats.speed_mult), 1.2) and is_equal_approx(float(p1.stats.stamina_regen), 3.0),
+		"Sangue Quente: sem escudo, +20% de velocidade e stamina a cada 3 s")
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# 8 · CONTROLE
+# ═══════════════════════════════════════════════════════════════════════════════
+
+func _test_controle() -> void:
+	print("— Controle —")
+	_equip(p1, ["cetro_gelo", "onda_choque", "aura_lenta"])
+	_equip(p2, [])
+
+	# Cetro: projétil lento que congela (sem Dano); Estilhaço
+	await _reset_all()
+	_place(p1, 134.0, 1.0)
+	_place(p2, 184.0, -1.0)
+	await _frames(3)
+	await _tap(p1, "attack", {"x": 1.0})
+	await _wait(0.3)
+	_check(not mgr.is_controlled(2, "freeze"), "Cetro: projétil lento (ainda não chegou)")
+	await _wait(0.4)
+	_check(mgr.is_controlled(2, "freeze") and mgr.has_shield(2), "Cetro: congela sem Dano")
+	var r: String = mgr.resolve_hit(2, RULES.hit({"push": Vector2(-100, 0), "origin": p1.global_position, "attacker": 1}))
+	_check(r == "broke", "Estilhaço: congelado + empurrão = perde o escudo", r)
+
+	# Onda de Choque: aviso de 0,2 s, empurrão forte em cone
+	await _reset_all()
+	_place(p1, 150.0, 1.0)
+	_place(p2, 164.0, -1.0)
+	await _frames(3)
+	await _tap(p1, "utility", {"x": 1.0})
+	await _wait(0.1)
+	_check(p1.item_state & 128 != 0 and absf(p2.velocity.x) < 1.0, "Onda: aviso de 0,2 s (cone desenhado)")
+	await _wait(0.2)
+	_check(p2.global_position.x > 166.0 and mgr.has_shield(2), "Onda: empurrão forte (sem Dano)", "x=%.1f" % p2.global_position.x)
+
+	# Impacto: empurrado contra a parede = stun de 0,5 s
+	await _reset_all()
+	p1.global_position = Vector2(30, 83.5)
+	p1.facing = -1.0
+	p2.global_position = Vector2(14, 83.5)
+	p2.facing = 1.0
+	p1.velocity = Vector2.ZERO
+	p2.velocity = Vector2.ZERO
+	await _frames(3)
+	await _tap(p1, "utility", {"x": -1.0})
+	await _wait(0.3)
+	_check(mgr.is_controlled(2, "stun") or mgr._immune_until.get(2, 0.0) > 0.0, "Onda: Impacto (contra a parede) atordoa")
+
+	# Aura Lenta: inimigo perto fica 20% mais lento
+	await _reset_all()
+	_place(p1, 150.0, 1.0)
+	_place(p2, 160.0, -1.0)
+	await _frames(2)
+	_check(is_equal_approx(p2.speed_mult(), 0.8), "Aura Lenta: inimigo a 2 tiles fica 20% mais lento", "%.2f" % p2.speed_mult())
+	_place(p2, 184.0, -1.0)
+	await _frames(2)
+	_check(is_equal_approx(p2.speed_mult(), 1.0), "Aura Lenta: longe, velocidade normal")
+
+	# Estase: projéteis no raio param e caem
+	await _reset_all()
+	_equip(p2, ["armas_ninja"])
+	_place(p1, 184.0, -1.0)
+	_place(p2, 134.0, 1.0)
+	await _frames(3)
+	await _tap(p2, "utility", {"x": 1.0})
+	await _wait(0.08)
+	await _tap(p1, "defense")
+	await _wait(0.4)
+	_check(mgr.has_shield(1) and mgr.projectiles_of(2).is_empty(), "Estase: o projétil para e cai")
+	_equip(p2, [])

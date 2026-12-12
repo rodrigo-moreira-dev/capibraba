@@ -787,6 +787,14 @@ func freeze(duration: float) -> void:
 	_freeze = maxf(_freeze, duration)
 
 
+## Recuperação: `t` s sem controle (golpe errado do combo, mergulho, gancho).
+## Só tem efeito no dono do nó.
+func recover(t: float) -> void:
+	if is_multiplayer_authority():
+		_locked = maxf(_locked, t)
+		_flash = maxf(_flash, 0.06)
+
+
 ## Pose de ataque por `t` s (itens: kunai, martelo, combo...). Só no dono.
 func show_attack(t: float) -> void:
 	_attack_t = maxf(_attack_t, t)

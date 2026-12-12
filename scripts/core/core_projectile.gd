@@ -11,7 +11,9 @@ class_name CoreProjectile
 ##   speed/gravity/radius/life/max_dist, stick (crava), rest (para e fica),
 ##   collect (pode ser recolhido), reflectable, pierce (atravessa N alvos),
 ##   art (chave de sprite), color, spin (gira), trail (cor do rastro),
-##   hit (golpe a aplicar), stuck_life (vida depois de cravar)
+##   hit (golpe a aplicar), stuck_life (vida depois de cravar),
+##   trap (objeto parado que dispara ao toque: Rede, clone), camo (s até a
+##   camuflagem), tex_arch/tex_color (sprite de um arquétipo: o clone)
 
 const RULES := preload("res://scripts/core/core_rules.gd")
 const ART := preload("res://scripts/core/core_art.gd")
@@ -29,6 +31,8 @@ const SPRITES := {
 	"bolt":     ["######"],
 	"ice":      [".#.", "###", ".#."],
 	"dot":      ["##", "##"],
+	"net":      ["#.#.#.#", ".#.#.#.", "#.#.#.#"],
+	"bolt_l":   [".##.", "####", ".##."],
 }
 
 var id := 0
@@ -41,6 +45,29 @@ var travelled := 0.0
 var life := 0.0
 var hits := []              ## pids já atingidos (pierce)
 var _trail_t := 0.0
+var _age := 0.0
+var _blink := 0.0           ## aviso do Detonador: pisca por `_blink` s
+
+
+## Camuflagem: depois de `camo` s, quase invisível para os rivais, com brilho
+## a cada 1 s. O dono sempre vê.
+func _tick_camo() -> void:
+	if _blink > 0.0:
+		_blink -= get_physics_process_delta_time()
+		modulate = Color(2.0, 1.4, 0.6) if int(_blink * 20.0) % 2 == 0 else Color.WHITE
+		return
+	if not opts.has("camo") or _age < float(opts.camo):
+		modulate = Color.WHITE
+		return
+	if multiplayer.get_unique_id() == owner_id or (owner_id < 0):
+		modulate = Color(1, 1, 1, 0.6)
+		return
+	var phase := fmod(_age, 1.0)
+	modulate = Color(1, 1, 1, 0.8 if phase < 0.12 else 0.12)
+
+
+func blink(t: float) -> void:
+	_blink = t
 
 var _sprite: Sprite2D
 var _level: Node
@@ -54,6 +81,8 @@ func setup(p_id: int, p_owner: int, p_item: String, pos: Vector2, p_vel: Vector2
 	vel = p_vel
 	opts = p_opts
 	life = float(opts.get("life", 3.0))
+	if opts.get("trap", false):
+		pstate = PS.REST
 
 
 func _ready() -> void:
@@ -63,7 +92,11 @@ func _ready() -> void:
 	_sprite = Sprite2D.new()
 	var key: String = opts.get("art", "dot")
 	var col: Color = opts.get("color", Color.WHITE)
-	_sprite.texture = ART.sprite(key, SPRITES.get(key, SPRITES["dot"]), col)
+	if opts.has("tex_arch"):
+		_sprite.texture = ART.texture(str(opts.tex_arch), "idle", opts.get("tex_color", col))
+		_sprite.flip_h = float(opts.get("tex_facing", 1.0)) < 0.0
+	else:
+		_sprite.texture = ART.sprite(key, SPRITES.get(key, SPRITES["dot"]), col)
 	add_child(_sprite)
 	if not opts.get("spin", false):
 		_sprite.rotation = vel.angle() if vel.length() > 0.1 else 0.0
@@ -95,6 +128,8 @@ func _physics_process(delta: float) -> void:
 	elif pstate == PS.FLY and vel.length() > 0.1:
 		_sprite.rotation = vel.angle()
 	life -= delta
+	_age += delta
+	_tick_camo()
 	# O host encerra; nos outros peers só some da tela até o aviso chegar
 	if life <= 0.0:
 		visible = false

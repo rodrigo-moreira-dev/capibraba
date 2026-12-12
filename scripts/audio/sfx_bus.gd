@@ -58,6 +58,19 @@ const SOUNDS := {
 	"window":       {"wave": 0, "freq": 700.0, "freq_end": 1100.0,"dur": 0.08, "vol": 0.30},
 	"charge":       {"wave": 1, "freq": 200.0, "freq_end": 420.0, "dur": 0.12, "vol": 0.20},
 	"mark":         {"wave": 0, "freq": 1000.0,"freq_end": 1000.0,"dur": 0.10, "vol": 0.30},
+	"trap_break":   {"wave": 2, "freq": 700.0, "freq_end": 250.0, "dur": 0.12, "vol": 0.40},
+	# ── Núcleo: Tanque, Rushdown, Controle ──
+	"hammer_raise": {"wave": 1, "freq": 160.0, "freq_end": 260.0, "dur": 0.30, "vol": 0.30},
+	"hammer":       {"wave": 2, "freq": 120.0, "freq_end": 40.0,  "dur": 0.35, "vol": 0.65},
+	"shout":        {"wave": 1, "freq": 240.0, "freq_end": 160.0, "dur": 0.30, "vol": 0.50},
+	"plate":        {"wave": 2, "freq": 1100.0,"freq_end": 800.0, "dur": 0.10, "vol": 0.35},
+	"combo1":       {"wave": 1, "freq": 420.0, "freq_end": 220.0, "dur": 0.06, "vol": 0.40},
+	"combo3":       {"wave": 2, "freq": 260.0, "freq_end": 70.0,  "dur": 0.16, "vol": 0.60},
+	"rush":         {"wave": 1, "freq": 220.0, "freq_end": 640.0, "dur": 0.14, "vol": 0.35},
+	"counter":      {"wave": 2, "freq": 900.0, "freq_end": 200.0, "dur": 0.18, "vol": 0.55},
+	"ice":          {"wave": 0, "freq": 1800.0,"freq_end": 1400.0,"dur": 0.12, "vol": 0.30},
+	"wave":         {"wave": 1, "freq": 180.0, "freq_end": 90.0,  "dur": 0.22, "vol": 0.50},
+	"stasis":       {"wave": 0, "freq": 400.0, "freq_end": 200.0, "dur": 0.25, "vol": 0.35},
 }
 
 
