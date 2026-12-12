@@ -118,12 +118,23 @@ func _process(delta: float) -> bool:
 		4:
 			var me = _node(root.multiplayer.get_unique_id())
 			if role == "client":
+				# Espera o host se posicionar (o cliente carrega a cena antes)
+				var h = _node(1)
+				if stage == 0:
+					if h and h.global_position.distance_to(Vector2(150, 147.5)) < 2.0:
+						stage = 1
+						t = 0.0
+					elif t > 10.0:
+						_check(false, "host se posicionou para o punch")
+						stage = 1
+					return false
 				# Carrega o Punch por 0,8 s e solta perto do host
 				if t > 0.2 and t < 1.0:
 					me.test_input = {"punch_held": true}
 					me.facing = -1.0
 				elif t >= 1.0:
 					me.test_input = {}
+					stage = 0
 					phase = 5
 					t = 0.0
 			else:

@@ -40,6 +40,9 @@ func _initialize() -> void:
 	await _test_tanque()
 	await _test_rushdown()
 	await _test_controle()
+	await _test_mobilidade()
+	await _test_armadilheiro()
+	await _test_suporte()
 
 	print("checagens: %d" % checks)
 	print("=== CORE ITEMS: %s ===" % ("OK" if fails == 0 else "FALHOU (%d)" % fails))
@@ -565,3 +568,225 @@ func _test_controle() -> void:
 	await _wait(0.4)
 	_check(mgr.has_shield(1) and mgr.projectiles_of(2).is_empty(), "Estase: o projétil para e cai")
 	_equip(p2, [])
+
+
+## Zera as recargas de um jogador (cliente e host) para encadear testes.
+func _ready_items(p) -> void:
+	for it in p.items:
+		it.cooldown = 0.0
+		it.host_cd = 0.0
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# 7 · MOBILIDADE
+# ═══════════════════════════════════════════════════════════════════════════════
+
+func _test_mobilidade() -> void:
+	print("— Mobilidade —")
+	_equip(p1, ["asas", "salto_duplo", "gancho"])
+	_equip(p2, [])
+	_check(int(p1.stats.air_jumps) == 1 and is_equal_approx(float(p1.stats.wall_jump_mult), 1.3),
+		"Salto Duplo: 1 pulo aéreo e wall jump +30%")
+
+	# Planeio: segurar pulo no ar = queda lenta
+	await _reset_all()
+	p1.global_position = Vector2(150, 90)
+	p1.velocity = Vector2.ZERO
+	p1.test_input = {"jump_held": true}
+	await _wait(0.4)
+	_check(p1.velocity.y < 60.0 and p1.item_state & 256 != 0, "Asas: Planeio (queda lenta)", "vy=%.0f" % p1.velocity.y)
+	p1.test_input = {}
+
+	# Mergulho: só no ar, Dano em quem tocar
+	await _reset_all()
+	_place(p2, 168.0, -1.0)
+	p1.global_position = Vector2(150, 122)
+	p1.velocity = Vector2.ZERO
+	await _frames(1)
+	await _tap(p1, "attack", {"x": 1.0})
+	await _wait(0.5)
+	_check(not mgr.has_shield(2), "Asas: Mergulho é Dano")
+
+	# Mergulho errado: 0,4 s exposto no pouso
+	await _reset_all()
+	_place(p2, 20.0, 1.0)
+	p1.global_position = Vector2(150, 122)
+	p1.velocity = Vector2.ZERO
+	_ready_items(p1)
+	await _frames(1)
+	await _tap(p1, "attack", {"x": 1.0})
+	var locked := false
+	for i in 40:
+		await _frames(1)
+		locked = locked or p1._locked > 0.0
+	_check(locked, "Asas: errar o mergulho deixa exposto no pouso")
+
+	# Gancho: puxa até a plataforma; os primeiros 0,25 s são janela de defesa
+	await _reset_all()
+	_place(p1, 150.0, -1.0)
+	_ready_items(p1)
+	await _frames(3)
+	await _tap(p1, "defense", {"x": -1.0, "y": -1.0})
+	var r: String = mgr.resolve_hit(1, RULES.hit({"dano": true, "origin": Vector2(170, 147.5), "attacker": 2, "melee": true}))
+	_check(r == "windowed", "Gancho: os primeiros 0,25 s anulam o golpe", r)
+	await _wait(0.3)
+	_check(p1.global_position.y < 138.0, "Gancho: puxa até a parede/teto", "y=%.1f" % p1.global_position.y)
+
+	# Gancho errado: gasta a carga e deixa 0,4 s exposto
+	await _reset_all()
+	_place(p1, 150.0, 1.0)
+	_ready_items(p1)
+	await _frames(3)
+	await _tap(p1, "defense", {"x": 1.0})
+	_check(p1._locked > 0.0 and p1.get_item("gancho").cooldown > 0.0, "Gancho: errar a mira gasta a carga e expõe")
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# 6 · ARMADILHEIRO
+# ═══════════════════════════════════════════════════════════════════════════════
+
+func _test_armadilheiro() -> void:
+	print("— Armadilheiro —")
+	_equip(p1, ["detonador", "rede", "isca"])
+	_equip(p2, [])
+	var rede = p1.get_item("rede")
+	_check(is_equal_approx(rede._cd(), 2.1), "Detonador: Economia (−30% na recarga da Rede)", "%.2f" % rede._cd())
+
+	# Rede: quem pisa fica imobilizado
+	await _reset_all()
+	_place(p1, 150.0, 1.0)
+	_place(p2, 184.0, -1.0)
+	await _frames(3)
+	await _tap(p1, "utility")
+	await _frames(2)
+	var nets: Array = mgr.projectiles_of(1, "rede")
+	_check(nets.size() == 1, "Rede: colocada no chão")
+	_place(p1, 176.0, 1.0)
+	_place(p2, 150.0, 1.0)
+	await _frames(3)
+	_check(mgr.is_controlled(2, "root") and mgr.projectiles_of(1, "rede").is_empty(), "Rede: imobiliza quem pisa (e some)")
+
+	# Máximo de 2 ativas
+	await _reset_all()
+	_place(p1, 140.0, 1.0)
+	_place(p2, 20.0, 1.0)
+	for x: float in [140.0, 155.0, 170.0]:
+		_ready_items(p1)
+		_place(p1, x, 1.0)
+		await _frames(2)
+		await _tap(p1, "utility")
+		await _frames(2)
+	_check(mgr.projectiles_of(1, "rede").size() == 2, "Rede: no máximo 2 ativas", str(mgr.projectiles_of(1, "rede").size()))
+
+	# Golpe destrói a rede
+	_equip(p2, [])
+	_place(p2, 148.0, 1.0)  # a rede mais antiga (x=140) já saiu; sobram 155 e 170
+	await _frames(2)
+	mgr.request_punch(2, Vector2.RIGHT, 0.2)
+	await _frames(2)
+	_check(mgr.projectiles_of(1, "rede").size() == 1, "Rede: destrutível por golpes")
+
+	# Isca: clone + deslize; na janela o golpe acerta o clone (stun + Eco)
+	await _reset_all()
+	_place(p1, 150.0, 1.0)
+	_place(p2, 142.0, 1.0)
+	await _frames(3)
+	await _tap(p1, "defense")
+	var r: String = mgr.resolve_hit(1, RULES.hit({"dano": true, "origin": p2.global_position, "attacker": 2, "melee": true}))
+	await _frames(2)
+	_check(r == "windowed" and mgr.has_shield(1), "Isca: na janela o golpe acerta o clone", r)
+	_check(mgr.is_controlled(2, "stun") and p2.marked_t > 0.0, "Isca: o clone explode (stun) e o Eco revela o atacante")
+	await _wait(0.3)
+	_check(p1.global_position.x > 160.0, "Isca: o Armadilheiro desliza para a frente", "x=%.1f" % p1.global_position.x)
+
+	# Clone fora de combate: explode ao toque de inimigo
+	await _reset_all()
+	_ready_items(p1)
+	_place(p1, 150.0, 1.0)
+	_place(p2, 184.0, -1.0)
+	await _frames(3)
+	await _tap(p1, "defense")
+	await _wait(0.5)
+	_check(mgr.projectiles_of(1, "isca").size() == 1, "Isca: o clone fica no lugar")
+	mgr._immune_until.clear()
+	_place(p2, 151.0, -1.0)
+	await _frames(3)
+	_check(mgr.is_controlled(2, "stun") and mgr.projectiles_of(1, "isca").is_empty(), "Isca: o clone explode ao toque de inimigo")
+
+	# Detonador: aviso de 0,4 s, explode as armadilhas (Dano)
+	await _reset_all()
+	_ready_items(p1)
+	_place(p1, 150.0, 1.0)
+	_place(p2, 184.0, -1.0)
+	await _frames(3)
+	await _tap(p1, "utility")
+	await _frames(2)
+	_place(p1, 182.0, -1.0)
+	_place(p2, 160.0, 1.0)
+	await _frames(2)
+	await _tap(p1, "attack")
+	await _wait(0.2)
+	_check(mgr.has_shield(2) and mgr.projectiles_of(1, "rede").size() == 1, "Detonador: aviso de 0,4 s (as armadilhas piscam)")
+	await _wait(0.35)
+	_check(not mgr.has_shield(2) and mgr.projectiles_of(1, "rede").is_empty(), "Detonador: explode e consome as armadilhas (Dano)")
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# 5 · SUPORTE
+# ═══════════════════════════════════════════════════════════════════════════════
+
+func _test_suporte() -> void:
+	print("— Suporte —")
+	_equip(p1, ["cajado_luz", "vinculo", "santuario"])
+	_equip(p2, [])
+
+	# Raio: aviso de 0,2 s; Dano no inimigo
+	await _reset_all()
+	_place(p1, 134.0, 1.0)
+	_place(p2, 184.0, -1.0)
+	await _frames(3)
+	await _tap(p1, "attack", {"x": 1.0})
+	await _wait(0.1)
+	_check(mgr.projectiles_of(1).is_empty() and p1.item_state & 2048 != 0, "Cajado: brilha 0,2 s antes do raio")
+	await _wait(0.6)
+	_check(not mgr.has_shield(2), "Cajado: o raio é Dano no inimigo")
+
+	# Empatia: o escudo do Suporte volta → empurrão em volta
+	await _reset_all()
+	_place(p1, 150.0, 1.0)
+	_place(p2, 158.0, -1.0)
+	await _frames(3)
+	mgr._shield[1] = false
+	p1.set_shield(false, false)
+	mgr.restore_shield(1, "teste")
+	await _wait(0.1)
+	_check(p2.global_position.x > 159.0, "Cajado: Empatia empurra ao restaurar o escudo", "x=%.1f" % p2.global_position.x)
+
+	# Elo: teleporta para perto do jogador mirado; Sintonia +1 stamina
+	await _reset_all()
+	_place(p1, 134.0, 1.0)
+	_place(p2, 184.0, -1.0)
+	await _frames(3)
+	p1.stamina = 0
+	await _tap(p1, "utility", {"x": 1.0})
+	await _wait(0.15)
+	_check(p1.global_position.x < 140.0, "Vínculo: aviso de 0,3 s antes do teleporte")
+	await _wait(0.3)
+	_check(p1.global_position.distance_to(p2.global_position) < 14.0 and p1.global_position.x < p2.global_position.x,
+		"Vínculo: Elo leva para perto do jogador mirado", "p1=%s p2=%s" % [p1.global_position, p2.global_position])
+	_check(p1.stamina == 1, "Vínculo: Sintonia dá +1 stamina", str(p1.stamina))
+
+	# Santuário: janela anula e abre a zona; Refúgio: meditação em 1,5 s
+	await _reset_all()
+	_place(p1, 150.0, 1.0)
+	_place(p2, 184.0, -1.0)
+	await _frames(3)
+	await _tap(p1, "defense")
+	var r: String = mgr.resolve_hit(1, RULES.hit({"dano": true, "origin": p2.global_position, "attacker": 2}))
+	await _frames(2)
+	var sanct = p1.get_item("santuario")
+	_check(r == "windowed" and sanct.zone_t > 0.0, "Santuário: anula o golpe e abre a zona", r)
+	mgr._shield[1] = false
+	p1.set_shield(false, false)
+	await _wait(1.7)
+	_check(mgr.has_shield(1), "Santuário: Refúgio (meditação em 1,5 s na zona)")

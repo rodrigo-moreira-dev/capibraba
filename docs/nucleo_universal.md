@@ -234,6 +234,10 @@ melhor-de-3 por padrão (`MatchSettings`).
 - **Custom:** as Armas do Ninja usam J e K e colidem com itens de Utilidade que têm botão (Selo, Brado, Vínculo, Rede, Onda). Resolver na fase do Custom.
 - Bônus de slot vazio (C-09) no Custom.
 - Todos os números das tabelas do §8.
+- O Impacto da Onda de Choque é aproximado no host: há stun se existe parede
+  até 2 tiles atrás do alvo na direção do empurrão (o movimento é do cliente).
+- O Tremor do Martelo considera "no chão" quem não está na pose de ar e não tem
+  velocidade vertical; validar no beta com latência.
 
 ## 11. Relação com `docs/composicao.md`
 
@@ -266,6 +270,15 @@ Bola de fogo e o Selo do PICO-8.
 
 As fases C1–C6 de `relatorio_roadmap_minigames.md` §8.4 são substituídas por
 esta tabela. A fase C0 (Sessão) continua como base.
+
+**Estado em 12/12/2026:** N1 a N4 implementadas (PRs empilhados #3 → #4 → #5 →
+N4b). Os 8 arquétipos e os 24 itens estão jogáveis no modo Default, com bots,
+nos dois mapas. Próximo passo: o **beta** (teste humano com 2–4 jogadores) e a
+N5 (ajuste dos números com a telemetria).
+
+Partes dos itens que dependem do modo times (N6) e ainda não existem no FFA:
+o Brado restaurando o escudo de aliados, o Raio do Cajado restaurando aliados e
+a Sintonia do Vínculo dando stamina ao aliado. No FFA, todos são inimigos.
 
 ### 12.1 Arquitetura (fase N1)
 

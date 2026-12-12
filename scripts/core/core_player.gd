@@ -1046,7 +1046,9 @@ func _tick_visual(delta: float) -> void:
 
 
 func meditate_progress() -> float:
-	return clampf(_med_vis / RULES.MEDITATE_TIME, 0.0, 1.0)
+	var mgr := get_tree().get_first_node_in_group("core_manager")
+	var total: float = mgr.meditate_time_for(self) if mgr else RULES.MEDITATE_TIME
+	return clampf(_med_vis / total, 0.0, 1.0)
 
 
 func fx_parent() -> Node:
