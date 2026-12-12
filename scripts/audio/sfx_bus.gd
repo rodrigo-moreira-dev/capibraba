@@ -71,6 +71,13 @@ const SOUNDS := {
 	"ice":          {"wave": 0, "freq": 1800.0,"freq_end": 1400.0,"dur": 0.12, "vol": 0.30},
 	"wave":         {"wave": 1, "freq": 180.0, "freq_end": 90.0,  "dur": 0.22, "vol": 0.50},
 	"stasis":       {"wave": 0, "freq": 400.0, "freq_end": 200.0, "dur": 0.25, "vol": 0.35},
+	# ── Núcleo: Mobilidade, Armadilheiro, Suporte ──
+	"dive":         {"wave": 1, "freq": 900.0, "freq_end": 300.0, "dur": 0.16, "vol": 0.40},
+	"hook":         {"wave": 1, "freq": 1200.0,"freq_end": 500.0, "dur": 0.10, "vol": 0.35},
+	"trap_set":     {"wave": 2, "freq": 500.0, "freq_end": 420.0, "dur": 0.06, "vol": 0.30},
+	"net":          {"wave": 1, "freq": 300.0, "freq_end": 500.0, "dur": 0.12, "vol": 0.40},
+	"fuse":         {"wave": 2, "freq": 1500.0,"freq_end": 1500.0,"dur": 0.40, "vol": 0.25},
+	"ray":          {"wave": 0, "freq": 1300.0,"freq_end": 1700.0,"dur": 0.12, "vol": 0.35},
 }
 
 

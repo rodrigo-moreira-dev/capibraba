@@ -39,6 +39,15 @@ const ITEM_SCRIPTS := {
 	"cetro_gelo":   "res://scripts/core/items/cetro_gelo.gd",
 	"onda_choque":  "res://scripts/core/items/onda_choque.gd",
 	"aura_lenta":   "res://scripts/core/items/aura_lenta.gd",
+	"cajado_luz":   "res://scripts/core/items/cajado_luz.gd",
+	"vinculo":      "res://scripts/core/items/vinculo.gd",
+	"santuario":    "res://scripts/core/items/santuario.gd",
+	"detonador":    "res://scripts/core/items/detonador.gd",
+	"rede":         "res://scripts/core/items/rede.gd",
+	"isca":         "res://scripts/core/items/isca.gd",
+	"asas":         "res://scripts/core/items/asas.gd",
+	"salto_duplo":  "res://scripts/core/items/salto_duplo.gd",
+	"gancho":       "res://scripts/core/items/gancho.gd",
 }
 
 ## Arquétipos jogáveis e seus itens padrão (fase N3 liga ao CharacterCatalog).

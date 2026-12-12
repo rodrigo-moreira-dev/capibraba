@@ -62,6 +62,11 @@ func _process(delta: float) -> bool:
 	return false
 
 func _host(nm, ses) -> void:
+	# Núcleo: bots congelados (os 8 arquétipos se matam sozinhos e roubariam abates)
+	if nucleo and _scene() == arena and phase >= 3 and phase <= 5:
+		for p in current_scene.get_node("Players").get_children():
+			if p.get("is_bot"):
+				p.bot_frozen = true
 	match phase:
 		0:
 			for id in nm.players:
