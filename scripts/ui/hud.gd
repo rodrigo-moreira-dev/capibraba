@@ -18,6 +18,7 @@ const MODE_NAMES := {
 	"moba": "五 · Cinco Elementos",
 	"moba_pico8": "五 · Protótipo PICO-8",
 	"ninjas": "忍 · Ninjas",
+	"nucleo": "Núcleo · Default",
 	"capivara_bomb": "Capivara Bomb",
 	"king_of_hill":  "King of the Hill",
 	"race":          "Corrida de Obstáculos",

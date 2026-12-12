@@ -42,6 +42,16 @@ const SOUNDS := {
 	"empty":        {"wave": 2, "freq": 160.0, "freq_end": 150.0, "dur": 0.04, "vol": 0.25},
 	"pickup":       {"wave": 0, "freq": 880.0, "freq_end": 1320.0,"dur": 0.08, "vol": 0.35},
 	"round":        {"wave": 1, "freq": 440.0, "freq_end": 880.0, "dur": 0.25, "vol": 0.40},
+	# ── Núcleo Universal ──
+	"punch_strong": {"wave": 2, "freq": 220.0, "freq_end": 70.0,  "dur": 0.16, "vol": 0.55},
+	"slide":        {"wave": 1, "freq": 180.0, "freq_end": 120.0, "dur": 0.18, "vol": 0.25},
+	"guard_break":  {"wave": 2, "freq": 620.0, "freq_end": 140.0, "dur": 0.22, "vol": 0.50},
+	"shield_break": {"wave": 2, "freq": 1200.0,"freq_end": 260.0, "dur": 0.20, "vol": 0.55},
+	"shield_up":    {"wave": 0, "freq": 520.0, "freq_end": 1040.0,"dur": 0.30, "vol": 0.45},
+	"freeze":       {"wave": 0, "freq": 1600.0,"freq_end": 2200.0,"dur": 0.14, "vol": 0.35},
+	"shatter":      {"wave": 2, "freq": 2400.0,"freq_end": 600.0, "dur": 0.18, "vol": 0.45},
+	"sudden_death": {"wave": 2, "freq": 110.0, "freq_end": 70.0,  "dur": 0.60, "vol": 0.55},
+	"hazard_grow":  {"wave": 1, "freq": 90.0,  "freq_end": 70.0,  "dur": 0.12, "vol": 0.25},
 }
 
 

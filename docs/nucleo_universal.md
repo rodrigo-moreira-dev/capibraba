@@ -28,7 +28,7 @@ e 24 itens**, em free-for-all de até 8 jogadores, com times (2v2) como opção.
 | Escudo-bolha | Começa cheio. **É binário:** inteiro ou quebrado. Sem escudo, o próximo Dano mata |
 | Quebra de escudo | Quem tem o escudo quebrado ganha 0,3 s de invulnerabilidade |
 | Meditação | No chão e parado, 3 s regeneram o escudo inteiro. Qualquer Dano ou Controle interrompe. Aviso visual e sonoro forte. Pode meditar com o escudo cheio (sem efeito) |
-| Morte súbita | A partir de `MatchSettings.sudden_death_time` (**padrão 30 s** de rodada) a meditação desliga. Configurável |
+| Morte súbita | A partir de `MatchSettings.core_sudden_death_time` (**padrão 30 s** de rodada) a meditação desliga e **a faixa de perigo começa a crescer** (1 tile a cada 2,5 s, até 35% do eixo de perigo por lado). Configurável |
 | Stamina | **2 cargas inteiras.** O dash gasta 1. Recupera 1 carga a cada 4 s, inclusive no ar |
 | Pulo | Simples. Pulo duplo só por item |
 | Wall jump | Universal, sem custo e sem recarga |
@@ -44,7 +44,7 @@ e 24 itens**, em free-for-all de até 8 jogadores, com times (2v2) como opção.
 | Item | Regra |
 |---|---|
 | **Punch** | **Carregável**, inclusive no ar e andando. Toque = empurrão leve. Carga cheia (0,6 s) = empurrão forte + stun de 0,5 s. **Nunca causa Dano.** Recarga de 0,4 s |
-| **Guard** | Segurar **bloqueia o Dano vindo da frente**. O empurrão ainda acontece, reduzido em 80%. Movimento −50% e sem atacar enquanto segura. Não protege de Controle |
+| **Guard** | Segurar **bloqueia o Dano vindo da frente**. O empurrão ainda acontece, reduzido. Movimento −50% e sem atacar enquanto segura. Não protege de Controle. **Sem custo, mas com banco de guard:** o banco esvazia cada vez mais rápido quanto mais tempo o Guard fica pressionado, e a redução de empurrão cai de 80% para 40% em 3 s. Cada Dano bloqueado gasta 30% do banco. **Banco vazio = guard break: 1 s sem Guard** (aviso amarelo antes). Soltar recarrega o banco |
 | **Dash** | O dash do núcleo. Um item pode substituí-lo (ex.: Botas de Investida) |
 
 ## 3. Classes de efeito
@@ -76,12 +76,12 @@ inteiro. "1 tile" nas tabelas = 8 px.
 |---|---|---|
 | Mover / mirar (8 direções) | WASD | Analógico |
 | Pulo | Espaço | A |
-| Dash | Shift | RB |
+| Dash | Shift | L2 |
 | Item de **Ataque** | J / clique esquerdo | X |
 | Item de **Utilidade** | K / clique direito | Y |
 | Item de **Defesa** | L / Ctrl | B |
-| Punch | U *(proposta)* | RT *(proposta)* |
-| Guard | I *(proposta)* | LT *(proposta)* |
+| Punch (segurar carrega) | U | R2 |
+| Guard | I | RB |
 
 Mecânicas de contato (grudar na parede), de gesto (invisibilidade) e de pulo
 (pulo duplo) não ocupam botão.
@@ -222,12 +222,14 @@ melhor-de-3 por padrão (`MatchSettings`).
 | N-13 | Morte súbita | Configurável; padrão 30 s de rodada |
 | N-14 | Custom Livre | Até 3 itens do mesmo arquétipo; o mesmo item não se repete |
 | N-15 | Beta | 8 arquétipos selecionáveis no modo Default |
+| N-16 | Controles | Controle: dash no L2, punch no R2 (carregável), guard no RB; LB livre. Teclado: Shift dash, U punch, I guard |
+| N-17 | Banco de guard | Guard sem custo, mas o banco esvazia cada vez mais rápido e o bloqueio perde eficácia com o tempo; banco vazio = 1 s sem Guard |
+| N-18 | Morte súbita | Aos 30 s (padrão) a meditação desliga e a borda de perigo começa a crescer |
+| N-19 | Implementação | Controlador novo em `scripts/core/`; o Ninjas avulso continua com as regras dele. Arte e som procedurais. Teste humano a partir do beta |
 
 ### Em aberto (decidir em teste ou na fase indicada)
 
-- Teclas de Punch e Guard (proposta: U/RT e I/LT).
-- Se o Guard precisa de custo (pode virar tartaruga em 1v1).
-- Tempo máximo de rodada e desempate, se ninguém morrer depois da morte súbita.
+- Desempate se a rodada empatar (todos morrem juntos): hoje a rodada é refeita sem pontuar.
 - Botão K livre no Rushdown (Investida fica no Shift) e no Mobilidade (Salto Duplo fica no pulo).
 - **Custom:** as Armas do Ninja usam J e K e colidem com itens de Utilidade que têm botão (Selo, Brado, Vínculo, Rede, Onda). Resolver na fase do Custom.
 - Bônus de slot vazio (C-09) no Custom.
@@ -264,3 +266,29 @@ Bola de fogo e o Selo do PICO-8.
 
 As fases C1–C6 de `relatorio_roadmap_minigames.md` §8.4 são substituídas por
 esta tabela. A fase C0 (Sessão) continua como base.
+
+### 12.1 Arquitetura (fase N1)
+
+| Arquivo | Papel |
+|---|---|
+| `scripts/core/core_rules.gd` | Todos os números do §2 e §3; formato do golpe (`hit`) |
+| `scripts/core/core_input.gd` | Ações `core_*` registradas em tempo de execução (§5) |
+| `scripts/core/core_player.gd` | Controlador comum: movimento, stamina, dash, slide, Punch, Guard, meditação, pisão, bots, visual |
+| `scripts/core/core_manager.gd` | Host: `resolve_hit` (caminho único de Dano/Empurrão/Controle), escudo, meditação, perigo, morte súbita, rodadas, Sessão |
+| `scripts/core/core_item.gd` | Base dos 24 itens (lados cliente, host e efeitos) |
+| `scripts/core/core_level.gd` | Mapas em texto, tipo horizontal/vertical, portais e faixa de perigo |
+| `scripts/core/core_art.gd` | Arte procedural dos 8 arquétipos (8x8, contorno automático) |
+| `scenes/core/core_player.tscn`, `scenes/levels/core_arena_*.tscn` | Jogador e arenas (Pontes de Pedra = horizontal, Poço dos Portais = vertical) |
+
+**Autoridade:** movimento no cliente (dono do nó), combate no host. O cliente
+só pede (`to_host`); o host resolve e transmite. O relógio do host é o tempo de
+física (`CoreManager.now`), não o relógio de parede.
+
+### 12.2 Testes
+
+```bash
+GODOT="C:/Program Files (x86)/Steam/steamapps/common/Godot Engine/godot.windows.opt.tools.64.exe"
+"$GODOT" --headless --path . --script res://tools/test/core_mechanics.gd     # 42 checagens do núcleo
+"$GODOT" --headless --path . --script res://tools/test/core_net.gd -- host &
+"$GODOT" --headless --path . --script res://tools/test/core_net.gd -- client  # host + cliente ENet
+```
