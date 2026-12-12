@@ -22,7 +22,7 @@ var players: Dictionary = {}
 ## `character`/`loadout` = perfil do modo composto (CharacterCatalog).
 var my_data: Dictionary = {
 	name = "Capivara", color_index = 0, uid = "",
-	character = "ninja", loadout = ["botas_ninja", "armas_ninja", "jutsus_ninja"],
+	character = "ninja", loadout = ["armas_ninja", "botas_ninja", "jutsus_ninja"],
 }
 
 

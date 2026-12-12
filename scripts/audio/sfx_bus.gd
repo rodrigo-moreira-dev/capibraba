@@ -52,6 +52,12 @@ const SOUNDS := {
 	"shatter":      {"wave": 2, "freq": 2400.0,"freq_end": 600.0, "dur": 0.18, "vol": 0.45},
 	"sudden_death": {"wave": 2, "freq": 110.0, "freq_end": 70.0,  "dur": 0.60, "vol": 0.55},
 	"hazard_grow":  {"wave": 1, "freq": 90.0,  "freq_end": 70.0,  "dur": 0.12, "vol": 0.25},
+	"reflect":      {"wave": 0, "freq": 1900.0,"freq_end": 2600.0,"dur": 0.12, "vol": 0.45},
+	"parry":        {"wave": 2, "freq": 1700.0,"freq_end": 900.0, "dur": 0.12, "vol": 0.55},
+	"mirror":       {"wave": 0, "freq": 1300.0,"freq_end": 1900.0,"dur": 0.10, "vol": 0.30},
+	"window":       {"wave": 0, "freq": 700.0, "freq_end": 1100.0,"dur": 0.08, "vol": 0.30},
+	"charge":       {"wave": 1, "freq": 200.0, "freq_end": 420.0, "dur": 0.12, "vol": 0.20},
+	"mark":         {"wave": 0, "freq": 1000.0,"freq_end": 1000.0,"dur": 0.10, "vol": 0.30},
 }
 
 

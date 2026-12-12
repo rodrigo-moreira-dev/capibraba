@@ -7,11 +7,22 @@ class_name MapRegistry
 ## Meta do roadmap (§8): 8 mapas por minijogo. Novos mapas entram só aqui.
 
 const MINIGAMES := {
+	"nucleo":   {"name": "Núcleo", "homage": "TowerFall, Bopl Battle"},
 	"hellball": {"name": "Hellball", "homage": "Warlock, MageQuit"},
 	"ninjas":   {"name": "忍 Ninjas", "homage": "TowerFall"},
 }
 
 const MAPS: Array[Dictionary] = [
+	{
+		"id": "core_pontes", "minigame": "nucleo", "mode": "nucleo",
+		"name": "Pontes de Pedra (horizontal)",
+		"scene": "res://scenes/levels/core_arena_pontes.tscn",
+	},
+	{
+		"id": "core_poco", "minigame": "nucleo", "mode": "nucleo",
+		"name": "Poço dos Portais (vertical)",
+		"scene": "res://scenes/levels/core_arena_poco.tscn",
+	},
 	{
 		"id": "hellball_passarela", "minigame": "hellball", "mode": "pico8",
 		"name": "Passarela Tracejada",
@@ -34,6 +45,16 @@ static func ids() -> Array:
 	var out: Array = []
 	for m: Dictionary in MAPS:
 		out.append(m.id)
+	return out
+
+
+## Playlist padrão de uma Sessão nova: os mapas do Núcleo (direção atual).
+## Os mapas avulsos continuam registrados e o host pode habilitá-los.
+static func default_playlist() -> Array:
+	var out: Array = []
+	for m: Dictionary in MAPS:
+		if m.minigame == "nucleo":
+			out.append(m.id)
 	return out
 
 

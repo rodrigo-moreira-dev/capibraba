@@ -61,6 +61,7 @@ var has_shield := true
 var invuln_t := 0.0
 var alive := true
 var ctl := ""               ## Controle ativo ("stun", "freeze", "root")
+var marked_t := 0.0         ## marcado (Olho/Eco): visível mesmo invisível
 
 # ── Números ajustáveis por itens ─────────────────────────────────────────────
 var stats := {}
@@ -98,6 +99,7 @@ var _locked := 0.0
 var _was_on_floor := true
 var _run_anim := 0.0
 var _last_inp := {}
+var _attack_t := 0.0        ## pose de ataque forçada por item (kunai, combo...)
 
 # ── Bot ────────────────────────────────────────────────────────────────────
 var _bot_dt := 0.0
@@ -546,6 +548,9 @@ func _touching(dir: Vector2) -> bool:
 # ═══════════════════════════════════════════════════════════════════════════════
 
 func _actions(delta: float, inp: Dictionary) -> void:
+	# Atacar, lançar ou usar a defesa revela quem está invisível
+	if invisible and (inp.attack or inp.utility or inp.defense or inp.punch_held):
+		invisible = false
 	if inp.dash:
 		_try_dash(inp)
 	# Punch carregável (segurar carrega; soltar golpeia)
@@ -726,6 +731,7 @@ func apply_control(kind: String, duration: float) -> void:
 	if is_multiplayer_authority():
 		meditating = false
 		guarding = false
+		invisible = false
 		_release_punch(false)
 		if kind == "root":
 			_ctl_t = duration
@@ -781,6 +787,15 @@ func freeze(duration: float) -> void:
 	_freeze = maxf(_freeze, duration)
 
 
+## Pose de ataque por `t` s (itens: kunai, martelo, combo...). Só no dono.
+func show_attack(t: float) -> void:
+	_attack_t = maxf(_attack_t, t)
+
+
+func is_grounded() -> bool:
+	return state == St.NORMAL and is_on_floor()
+
+
 ## Início de rodada: volta ao spawn, controles travados por `lock` segundos.
 func round_reset(pos: Vector2, lock: float) -> void:
 	visible = true
@@ -788,6 +803,7 @@ func round_reset(pos: Vector2, lock: float) -> void:
 	has_shield = true
 	invuln_t = 0.0
 	ctl = ""
+	marked_t = 0.0
 	_locked = lock
 	_marker_t = lock + 1.0
 	for it in items:
@@ -930,7 +946,10 @@ func _update_pose(delta: float) -> void:
 		St.SLIDE:
 			pose = "slide"
 		_:
-			if guarding:
+			if _attack_t > 0.0:
+				_attack_t -= delta
+				pose = "attack"
+			elif guarding:
 				pose = "guard"
 			elif charge > 0.0:
 				pose = "attack" if charge >= 1.0 else "idle"
@@ -969,9 +988,10 @@ func _tick_visual(delta: float) -> void:
 	_marker_t = maxf(_marker_t - delta, 0.0)
 
 	var local_human := is_multiplayer_authority() and not is_bot
+	marked_t = maxf(marked_t - delta, 0.0)
 	var alpha := 1.0
 	if invisible:
-		alpha = 0.3 if local_human else 0.0
+		alpha = 0.3 if local_human else (0.6 if marked_t > 0.0 else 0.0)
 	_visual.modulate.a = alpha
 	_overlay.visible = alpha > 0.01
 	_overlay.queue_redraw()
@@ -1138,6 +1158,17 @@ class Overlay extends Node2D:
 			var gc := RULES.C_DEFENSE if p.guard_bank >= RULES.GUARD_WARN else RULES.C_WARN
 			draw_rect(Rect2(-4, 9, 8, 1), Color(0.15, 0.15, 0.2))
 			draw_rect(Rect2(-4, 9, 8.0 * clampf(p.guard_bank, 0.0, 1.0), 1), gc)
+		# Desenho dos itens (carga, aviso, janela)
+		for it in p.items:
+			it.draw_overlay(self)
+		# Marcado (Olho/Eco): mira ciano piscando
+		if p.marked_t > 0.0 and int(t * 8.0) % 2 == 0:
+			var m := RULES.C_INFO
+			for sx: float in [-1.0, 1.0]:
+				for sy: float in [-1.0, 1.0]:
+					var c0 := Vector2(sx * 9.0, sy * 9.0 - 0.5)
+					draw_line(c0, c0 - Vector2(sx * 3.0, 0), m, 1.0)
+					draw_line(c0, c0 - Vector2(0, sy * 3.0), m, 1.0)
 		# Pips dos itens (cargas por rodada etc.) em cima da cabeça
 		var y := -11.0
 		for it in p.items:

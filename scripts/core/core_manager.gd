@@ -20,9 +20,17 @@ class_name CoreManager
 const RULES := preload("res://scripts/core/core_rules.gd")
 const PLAYER := preload("res://scripts/core/core_player.gd")
 const ART := preload("res://scripts/core/core_art.gd")
+const PROJ := preload("res://scripts/core/core_projectile.gd")
 
-## Scripts dos itens (preenchido pelas fases N3/N4): id -> caminho.
-const ITEM_SCRIPTS := {}
+## Scripts dos itens: id -> caminho (os 24 de docs/nucleo_universal.md §8).
+const ITEM_SCRIPTS := {
+	"armas_ninja":  "res://scripts/core/items/armas_ninja.gd",
+	"botas_ninja":  "res://scripts/core/items/botas_ninja.gd",
+	"jutsus_ninja": "res://scripts/core/items/jutsus_ninja.gd",
+	"bola_de_fogo": "res://scripts/core/items/bola_de_fogo.gd",
+	"selo":         "res://scripts/core/items/selo.gd",
+	"espelho":      "res://scripts/core/items/espelho.gd",
+}
 
 ## Arquétipos jogáveis e seus itens padrão (fase N3 liga ao CharacterCatalog).
 const DEFAULT_ROUNDS := 2
@@ -61,6 +69,8 @@ var _clock := 0.0           ## relógio de física do host (janelas, imunidades)
 # ── Estado de todos os peers ─────────────────────────────────────────────────
 var sudden_death := false
 var hazard_extra := 0.0
+var _projs := {}            ## id -> CoreProjectile (todos os peers)
+var _proj_seq := 0
 
 
 func _ready() -> void:
@@ -94,6 +104,18 @@ func item_script(item_id: String) -> Script:
 	return load(path) if not path.is_empty() else null
 
 
+## Arquétipos com os 3 itens implementados (o lobby e os bots só usam estes).
+static func playable_archetypes() -> Array:
+	var out: Array = []
+	for arch: String in CharacterCatalog.ORDER:
+		var ok := true
+		for it in CharacterCatalog.default_items_for(arch):
+			ok = ok and ITEM_SCRIPTS.has(str(it))
+		if ok:
+			out.append(arch)
+	return out
+
+
 # ═══════════════════════════════════════════════════════════════════════════════
 # SETUP / SPAWN
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -104,7 +126,7 @@ func _setup_bots() -> void:
 	for id: int in NetworkManager.players.keys():
 		if NetworkManager.players[id].get("bot", false):
 			NetworkManager.players.erase(id)
-	var archs: Array = ART.archetypes()
+	var archs: Array = playable_archetypes()
 	var next_id := 2
 	while NetworkManager.players.size() < min_players:
 		while NetworkManager.players.has(next_id):
@@ -282,6 +304,7 @@ func _physics_process(delta: float) -> void:
 	_round_time += delta
 	_tick_sudden_death(delta)
 	var t := now()
+	_tick_projectiles()
 	for p in players():
 		var id: int = p.player_index
 		if not _alive.get(id, false):
@@ -566,6 +589,227 @@ func targets_in(center: Vector2, radius: float, except := -1) -> Array:
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
+# PROJÉTEIS (o host decide; todos os peers simulam)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+## Host: cria um projétil de `owner` (item `item_id`). Devolve o id.
+## `opts`: ver CoreProjectile. `opts.hit` = campos do golpe (RULES.hit).
+func spawn_projectile(owner: int, item_id: String, pos: Vector2, vel: Vector2, opts: Dictionary) -> int:
+	_proj_seq += 1
+	_all("_b_proj_spawn", [_proj_seq, owner, item_id, pos, vel, opts])
+	return _proj_seq
+
+
+func get_projectile(id: int) -> Node:
+	var p = _projs.get(id)
+	return p if is_instance_valid(p) else null
+
+
+## Projéteis vivos de um dono (e item).
+func projectiles_of(owner: int, item_id := "") -> Array:
+	var out: Array = []
+	for p in _projs.values():
+		if is_instance_valid(p) and p.owner_id == owner and (item_id == "" or p.item_id == item_id):
+			out.append(p)
+	return out
+
+
+## Projéteis voando dentro de `radius` de `center` que não são de `except`.
+func projectiles_near(center: Vector2, radius: float, except := -1) -> Array:
+	var out: Array = []
+	for p in _projs.values():
+		if is_instance_valid(p) and p.is_flying() and p.owner_id != except \
+				and p.position.distance_to(center) <= radius:
+			out.append(p)
+	return out
+
+
+## Host: o projétil passa a ser de `new_owner` e volta (Espelho).
+func reflect_projectile(id: int, new_owner: int) -> void:
+	var p := get_projectile(id)
+	if p == null:
+		return
+	_all("_b_proj_reflect", [id, new_owner, p.position, -p.vel * 1.15])
+
+
+## Host: tira o projétil do jogo (`why`: "hit", "expire", "collect", "stop"...).
+func end_projectile(id: int, why := "hit") -> void:
+	var p := get_projectile(id)
+	if p == null:
+		_projs.erase(id)
+		return
+	var o := get_player_node(p.owner_id)
+	var it = o.get_item(p.item_id) if o else null
+	if it:
+		it.host_projectile_end(p, why)
+	_all("_b_proj_end", [id, why, p.position])
+
+
+func _tick_projectiles() -> void:
+	for id: int in _projs.keys():
+		var p := get_projectile(id)
+		if p == null:
+			_projs.erase(id)
+			continue
+		if p.life <= 0.0:
+			end_projectile(id, "expire")
+		elif p.is_flying():
+			_proj_hits(id, p)
+		elif p.opts.get("collect", false):
+			_proj_collect(id, p)
+
+
+func _proj_hits(id: int, p: Node) -> void:
+	var r: float = float(p.opts.get("radius", 3.0)) + 4.0
+	for v in players():
+		var vid: int = v.player_index
+		if vid == p.owner_id or not _alive.get(vid, false) or p.hits.has(vid):
+			continue
+		if v.global_position.distance_to(p.position) > r:
+			continue
+		var owner0: int = p.owner_id
+		var hit := RULES.hit(p.opts.get("hit", {}).duplicate())
+		hit.origin = p.position
+		hit.attacker = owner0
+		hit.source = p.item_id
+		hit.projectile = true
+		hit["proj"] = id
+		var o := get_player_node(owner0)
+		var it = o.get_item(p.item_id) if o else null
+		var res: String = it.host_projectile_hit(p, vid, hit) if it else resolve_hit(vid, hit)
+		# Refletido, parado ou encerrado durante a resolução: não mexe mais
+		if not _projs.has(id) or p.owner_id != owner0 or not p.is_flying():
+			return
+		p.hits.append(vid)
+		if res == "dodged" or res == "invuln" or res == "ignored":
+			continue
+		if res == "windowed" or p.hits.size() > int(p.opts.get("pierce", 0)):
+			end_projectile(id, "hit")
+			return
+
+
+func _proj_collect(id: int, p: Node) -> void:
+	for v in players():
+		if not _alive.get(v.player_index, false):
+			continue
+		if v.global_position.distance_to(p.position) > 8.0:
+			continue
+		var it = v.get_item(p.item_id)
+		if it and it.host_collect(p):
+			end_projectile(id, "collect")
+			return
+
+
+@rpc("authority", "call_local", "reliable")
+func _b_proj_spawn(id: int, owner: int, item_id: String, pos: Vector2, vel: Vector2, opts: Dictionary) -> void:
+	var p := PROJ.new()
+	p.setup(id, owner, item_id, pos, vel, opts)
+	p.name = "Proj_%d" % id
+	_fx_node.add_child(p)
+	_projs[id] = p
+	if multiplayer.is_server():
+		p.settled.connect(_on_proj_settled.bind(id))
+	var o := get_player_node(owner)
+	var it = o.get_item(item_id) if o else null
+	if it:
+		it.on_projectile(p, "spawn")
+
+
+func _on_proj_settled(id: int) -> void:
+	var p := get_projectile(id)
+	if p:
+		_all("_b_proj_state", [id, p.pstate, p.position])
+
+
+@rpc("authority", "call_local", "reliable")
+func _b_proj_state(id: int, st: int, pos: Vector2) -> void:
+	var p := get_projectile(id)
+	if p and not multiplayer.is_server():
+		p.set_state(st, pos, Vector2.ZERO)
+
+
+@rpc("authority", "call_local", "reliable")
+func _b_proj_reflect(id: int, new_owner: int, pos: Vector2, v: Vector2) -> void:
+	var p := get_projectile(id)
+	if p == null:
+		return
+	p.position = pos
+	p.reflect(new_owner, v)
+	SfxBus.play("reflect")
+	PLAYER.burst(_fx_node, pos, Color(0.85, 0.9, 1.0), 8, 50.0, 0.2, Vector2.ZERO)
+
+
+@rpc("authority", "call_local", "reliable")
+func _b_proj_end(id: int, why: String, pos: Vector2) -> void:
+	var p := get_projectile(id)
+	_projs.erase(id)
+	if p == null:
+		return
+	var o := get_player_node(p.owner_id)
+	var it = o.get_item(p.item_id) if o else null
+	if it:
+		it.on_projectile(p, why)
+	var col: Color = p.opts.get("color", Color.WHITE)
+	match why:
+		"hit", "expire":
+			PLAYER.burst(_fx_node, pos, col, 6, 40.0, 0.2, Vector2.ZERO)
+		"stop":
+			PLAYER.burst(_fx_node, pos, col, 5, 20.0, 0.4, Vector2(0, 120))
+		"collect":
+			SfxBus.play("pickup")
+	p.queue_free()
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# EFEITOS GENÉRICOS DE ITEM (o host chama; todos os peers aplicam)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+## Teleporta um jogador (Selo, Kawarimi, Elo...).
+func teleport(pid: int, pos: Vector2) -> void:
+	_all("_b_teleport", [pid, pos])
+
+
+## Marca um jogador por `t` s: visível através da invisibilidade (Olho, Eco).
+func mark(pid: int, t: float) -> void:
+	_all("_b_mark", [pid, t])
+
+
+@rpc("authority", "call_local", "reliable")
+func _b_teleport(pid: int, pos: Vector2) -> void:
+	var p := get_player_node(pid)
+	if p == null:
+		return
+	PLAYER.burst(_fx_node, p.global_position, RULES.C_INFO, 8, 40.0, 0.25, Vector2.ZERO)
+	p.apply_teleport(pos)
+	PLAYER.burst(_fx_node, pos, RULES.C_INFO, 10, 50.0, 0.3, Vector2.ZERO)
+	SfxBus.play("teleport")
+
+
+@rpc("authority", "call_local", "reliable")
+func _b_mark(pid: int, t: float) -> void:
+	var p := get_player_node(pid)
+	if p:
+		p.marked_t = maxf(p.marked_t, t)
+
+
+## Posição livre perto de `pos` para um teleporte (tenta alguns pixels acima).
+func free_spot(pos: Vector2, fallback: Vector2) -> Vector2:
+	for dy: float in [0.0, -4.0, -8.0, -12.0, 4.0]:
+		var q: Vector2 = _level.wrap_pos(pos + Vector2(0, dy))
+		if not _solid_box(q):
+			return q
+	return fallback
+
+
+func _solid_box(c: Vector2) -> bool:
+	for off: Vector2 in [Vector2(-3, -4), Vector2(3, -4), Vector2(-3, 3), Vector2(3, 3)]:
+		var q: Vector2 = _level.wrap_pos(c + off)
+		if _level.is_solid(int(floor(q.x / RULES.TILE)), int(floor(q.y / RULES.TILE))):
+			return true
+	return false
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
 # BROADCASTS (rodam em todos os peers)
 # ═══════════════════════════════════════════════════════════════════════════════
 
@@ -588,6 +832,7 @@ func _b_round_start(round_no: int, spawns: Dictionary) -> void:
 		_level.set_hazard_extra(0.0)
 	for c in _fx_node.get_children():
 		c.queue_free()
+	_projs.clear()
 	for p in players():
 		if spawns.has(p.player_index):
 			p.round_reset(spawns[p.player_index], RULES.ROUND_LOCK)
