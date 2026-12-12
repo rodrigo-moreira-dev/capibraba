@@ -4,10 +4,10 @@ Minigame de plataforma 2D para 2–4 ninjas (online + bots). Movimento inspirado
 TowerFall; em vez de arco e flecha, kunai letal, shurikens que atordoam e o
 Kawarimi no Jutsu. Decisões fechadas em `.claude/questionario_ninjas.md`.
 
-> ⚠️ **Regras de combate com prazo:** pelas decisões de composição
-> (`docs/composicao.md`, C-06/C-07), a kunai deixa de ser letal e os rounds de 1
-> vida dão lugar ao dano estilo Smash com FRAIL, na fase C2 do roadmap. Este
-> documento descreve o jogo como ele está hoje.
+> ⚠️ **Regras de combate com prazo:** o Ninja passa a ser o arquétipo Assassino do
+> Núcleo Universal (`docs/nucleo_universal.md`): escudo-bolha (a kunai quebra o
+> escudo e mata quem está sem ele), shuriken que causa Dano em vez de stun, stamina
+> em cargas e Botas com 3 cargas. Este documento descreve o jogo como ele está hoje.
 
 ## Regras
 

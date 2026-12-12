@@ -350,6 +350,9 @@ versão de plataforma (C-02).
 
 ### 8.4 Fases
 
+> ⚠️ **Substituído em 2026-12-12:** as fases C1–C6 abaixo dão lugar ao plano
+> N1–N7 do `docs/nucleo_universal.md` §12. A fase C0 continua como base.
+
 | Fase | Entrega | Depende de |
 |---|---|---|
 | **C0 — Sessão e rede** ✅ (2026-09-24, ver `docs/composicao.md` §6) | Sessão que não desconecta entre partidas; placar acumulado; próximo mapa por playlist, votação ou aleatório (C-12); placar salvo de quem sai e volta ao menu se o host cair (C-17); espectador para quem entra tarde (C-16); lobby carregando personagem e loadout; identidade estável e autoridade correta no cliente (lacunas L8/L9) | — |
