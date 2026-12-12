@@ -5,6 +5,12 @@
 > modo composto. O roadmap de execução está em
 > `docs/relatorio_roadmap_minigames.md` §8.
 
+> ⚠️ **Parcialmente superado em 2026-12-12** pelo `docs/nucleo_universal.md`
+> (Núcleo Universal v1.2). Superadas: C-01, C-03, C-04, C-06, C-07, C-11, C-20 a
+> C-23 e C-25 (o dano em % e o FRAIL dão lugar ao escudo-bolha). Ajustadas: C-05,
+> C-08, C-10 e C-24. Continuam valendo: C-02 e C-12 a C-19. A tabela completa está
+> no §11 do Núcleo. A §6 (Sessão) continua sendo a referência da rede.
+
 ## 1. Decisões
 
 | # | Tema | Decisão |

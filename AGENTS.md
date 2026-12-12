@@ -9,6 +9,13 @@ Jogo multiplayer de arena em 3D (capybara battle royale). **Godot 4.7,
 GDScript, ENet, Jolt Physics.** Servidor é autoritativo para todo estado de
 jogo. Comentários e textos de UI em **português do Brasil**.
 
+**Direção atual (2026-12-12):** o jogo principal é a plataforma 2D do **Núcleo
+Universal** (`docs/nucleo_universal.md`): escudo-bolha, 8 arquétipos, 24 itens,
+8 modos. O beta é o modo Default com os 8 arquétipos. Os jogos avulsos (Hexpunch,
+Cinco Elementos, Hellball 3D/Topdown, Last Standing) saem do menu, continuam no
+repositório e servem de fonte de conteúdo. Em conflito, o Núcleo vence as
+seções 7, 8 e 11 deste arquivo.
+
 ## 2. Comandos e execução
 
 - **Rodar**: abrir no editor Godot 4.7 e apertar Play (cena principal:
@@ -120,6 +127,10 @@ para o spring — nunca setar escala por frame. 2D: animar `scale` do visual;
 
 ## 7. Ações básicas (desarmado, sempre disponíveis)
 
+> No Núcleo Universal, o Punch é carregável e nunca causa Dano, e o Guard bloqueia
+> Dano de frente (`docs/nucleo_universal.md` §2.1). O texto abaixo descreve os
+> jogos avulsos.
+
 - **Punch**: melee ~1,2 m (2D ~40 px), arco visual; knockback 20–30; hit-stop
   40 ms; cooldown 0,4 s. Não empurra o usuário.
 - **Guard**: segurar = escudo/bolha azul; reduz knockback recebido em 80%;
@@ -132,6 +143,10 @@ para o spring — nunca setar escala por frame. 2D: animar `scale` do visual;
   dash) — sempre documentado.
 
 ## 8. Itens (sistema conceitual)
+
+> No Núcleo Universal valem as regras de item e os 24 itens de
+> `docs/nucleo_universal.md` §6–§8 (3 itens por arquétipo, eixos J/K/L). O texto
+> abaixo é o sistema anterior.
 
 - Personagem carrega no máximo **1 item equipado**; média de 2 itens por
   minigame (2 slots quando o minigame pede, ou itens que combinam 2 funções).
@@ -273,6 +288,7 @@ Capa+Explosão.
 - `docs/ninjas.md` — design, controles, arquitetura e testes do minigame Ninjas.
 - `docs/hexpunch.md` / `docs/arte_hexpunch.md` — design, rede, testes e gramática de arte do Hexpunch.
 - `docs/wuxing_hexpunch.md` / `docs/arte_wuxing_hexpunch.md` — o modo co-op 五行 (elementos, ondas, decisões).
-- `docs/composicao.md` — decisões do modo composto (personagens, itens, dano estilo Smash + FRAIL, sessão).
+- `docs/nucleo_universal.md` — **design vigente**: núcleo, classes de efeito, mapas, 8 arquétipos, 24 itens, 8 modos e plano N1–N7.
+- `docs/composicao.md` — decisões do modo composto; **parcialmente superado** pelo Núcleo (o §6, Sessão, continua valendo).
 - `docs/hellball.md`, `docs/last_standing.md`, `docs/relatorio_roadmap_minigames.md`,
   `docs/feature_system_summary.md` — modos e roadmap (consulte conforme a tarefa).
