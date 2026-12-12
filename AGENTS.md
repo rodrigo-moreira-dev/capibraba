@@ -80,6 +80,8 @@ docs/            # Documentos de design
 | `scripts/hex/hex_manager.gd` · `hex_player.gd` · `hex_level.gd` | Rede/host, peão + bots, desenho da arena |
 | `scenes/levels/hex_arena.tscn` | Arena do Hexpunch |
 | `scripts/hex/hex_wuxing.gd` · `hex_wave.gd` | **五行 Wǔxíng Hexpunch** (co-op, modo `wuxing` do HexSim): tabelas 生/克, elementos, ondas |
+| `scripts/core/core_player.gd` · `core_manager.gd` · `core_rules.gd` | **Núcleo Universal**: controlador comum, host (`resolve_hit` único), números. Ver `docs/nucleo_universal.md` §12 |
+| `scripts/core/core_level.gd` · `core_art.gd` · `core_item.gd` | Arenas (horizontal/vertical), arte dos 8 arquétipos, base dos 24 itens |
 
 ## 5. Convenções
 

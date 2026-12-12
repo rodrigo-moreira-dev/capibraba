@@ -16,6 +16,11 @@ var match_time_limit: float = 0.0
 ## Número de rounds para vencer (0 = sem rounds, eliminação única)
 var rounds_to_win: int = 0
 
+## Núcleo Universal: vitórias para levar a partida (2 = melhor-de-3) e o tempo
+## de rodada em que a morte súbita começa (meditação desliga, perigo cresce).
+var core_rounds_to_win: int = 2
+var core_sudden_death_time: float = 30.0
+
 ## Sudden Death - plataforma encolhe após X segundos (0 = desativado)
 var sudden_death_time: float = 0.0
 

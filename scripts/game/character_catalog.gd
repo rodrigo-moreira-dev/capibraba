@@ -76,6 +76,11 @@ static func item_name(id: String) -> String:
 	return ITEMS.get(id, {}).get("name", id)
 
 
+## Itens padrão de um arquétipo (vazio se o arquétipo não estiver no catálogo).
+static func default_items_for(character: String) -> Array:
+	return CHARACTERS.get(character, {}).get("items", []).duplicate()
+
+
 static func default_items(character: String) -> Array:
 	return CHARACTERS.get(character, CHARACTERS["ninja"]).items.duplicate()
 
