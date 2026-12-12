@@ -279,6 +279,18 @@ esta tabela. A fase C0 (Sessão) continua como base.
 | `scripts/core/core_level.gd` | Mapas em texto, tipo horizontal/vertical, portais e faixa de perigo |
 | `scripts/core/core_art.gd` | Arte procedural dos 8 arquétipos (8x8, contorno automático) |
 | `scenes/core/core_player.tscn`, `scenes/levels/core_arena_*.tscn` | Jogador e arenas (Pontes de Pedra = horizontal, Poço dos Portais = vertical) |
+| `scripts/core/core_projectile.gd` | Projétil genérico (fase N3): todos os peers simulam; o host decide acerto, cravar, recolher, refletir e fim |
+| `scripts/core/items/*.gd` | Um script por item, registrado em `CoreManager.ITEM_SCRIPTS`; só arquétipos com os 3 itens prontos aparecem no lobby e nos bots |
+| `scripts/game/character_catalog.gd` | Os 8 arquétipos e os 24 itens (nome, eixo, botão, descrição); `sanitize` do Default e do Custom (Livre e Eixo) |
+
+**Itens (fase N3):** o item é um nó filho do jogador e existe em todos os peers.
+O cliente lê o botão do seu eixo e pede ao host (`request`); o host valida a
+recarga (`host_ready`/`host_use`), aplica tudo por `resolve_hit` e transmite
+efeitos (`fx` → `on_fx`). Janela de defesa: `open_window` no host;
+`host_window_hit` decide se anula. Projéteis: `shoot` no host;
+`host_projectile_hit` muda o que o toque faz (o Selo troca de lugar);
+`host_collect` recolhe (shuriken). Genéricos do gerente: `teleport`, `mark`
+(Olho/Eco), `free_spot`, `reflect_projectile`, `projectiles_near`.
 
 **Autoridade:** movimento no cliente (dono do nó), combate no host. O cliente
 só pede (`to_host`); o host resolve e transmite. O relógio do host é o tempo de
@@ -288,7 +300,10 @@ física (`CoreManager.now`), não o relógio de parede.
 
 ```bash
 GODOT="C:/Program Files (x86)/Steam/steamapps/common/Godot Engine/godot.windows.opt.tools.64.exe"
-"$GODOT" --headless --path . --script res://tools/test/core_mechanics.gd     # 42 checagens do núcleo
+"$GODOT" --headless --path . --script res://tools/test/core_mechanics.gd     # 42 checagens do núcleo (sem itens)
+"$GODOT" --headless --path . --script res://tools/test/core_items.gd         # itens por arquétipo
 "$GODOT" --headless --path . --script res://tools/test/core_net.gd -- host &
-"$GODOT" --headless --path . --script res://tools/test/core_net.gd -- client  # host + cliente ENet
+"$GODOT" --headless --path . --script res://tools/test/core_net.gd -- client  # host + cliente ENet (inclui shuriken e Selo)
+# Sessão de ponta a ponta na arena do Núcleo (3 processos; ver o cabeçalho do teste):
+"$GODOT" --headless --path . --script res://tools/test/session_net.gd -- host nucleo   # e "a nucleo", "b nucleo"
 ```

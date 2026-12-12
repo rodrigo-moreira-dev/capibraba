@@ -33,6 +33,12 @@ func _initialize() -> void:
 	lvl = current_scene
 	for p in mgr.players():
 		p.bot_frozen = true
+		# Este teste cobre só o núcleo: tira os itens do arquétipo
+		for it in p.items:
+			it.queue_free()
+		p.items.clear()
+		p._reset_stats()
+		p.stamina = int(p.stats.stamina_max)
 		if p.player_index == 1: p1 = p
 		if p.player_index == 2: p2 = p
 		if p.player_index == 3: p3 = p

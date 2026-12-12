@@ -18,7 +18,7 @@ const ARENA_SCENES := {
 }
 
 const MODE_NAMES := {
-	"session": "Sessão · Hellball + Ninjas",
+	"session": "Núcleo · Default",
 	"hexpunch": "六 · Hexpunch",
 	"wuxing_hexpunch": "五行 · Wǔxíng Hexpunch",
 	"last_standing": "Last Capivara Standing",

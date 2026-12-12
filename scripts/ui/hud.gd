@@ -5,7 +5,7 @@ const HanziGlyph := preload("res://scripts/arena/hanzi_glyph.gd")
 const Elements := preload("res://scripts/moba/elements.gd")
 
 const MODE_NAMES := {
-	"session": "Sessão · Hellball + Ninjas",
+	"session": "Núcleo · Default",
 	"hexpunch": "六 · Hexpunch",
 	"wuxing_hexpunch": "五行 · Wǔxíng Hexpunch",
 	"last_standing": "Last Capivara Standing",

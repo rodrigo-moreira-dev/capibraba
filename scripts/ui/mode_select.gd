@@ -1,6 +1,22 @@
 extends Control
 
+## Menu do Núcleo Universal (docs/nucleo_universal.md §9). O Default é o beta;
+## os outros 7 modos entram nas fases N6/N7.
 const MODES := [
+	{id = "session",   name = "Núcleo · Default", desc = "8 arquétipos, melhor-de-3.\n1 golpe quebra o escudo.", color = Color(0.55, 0.40, 0.85), available = true},
+	{id = "custom",    name = "Custom",          desc = "Monte o seu com 3\ndos 24 itens.",           color = Color(0.40, 0.55, 0.85), available = false},
+	{id = "race",      name = "Corrida",         desc = "Cronometrado até a\nlinha de chegada.",       color = Color(0.25, 0.70, 0.30), available = false},
+	{id = "soccer",    name = "Futebol",         desc = "Leve a bola ao gol\nadversário.",             color = Color(0.20, 0.60, 0.45), available = false},
+	{id = "survival",  name = "Sobrevivência",   desc = "Último de pé numa\narena que encolhe.",       color = Color(0.80, 0.25, 0.15), available = false},
+	{id = "collect",   name = "Coleta",          desc = "Segure os cristais\npor mais tempo.",         color = Color(0.60, 0.25, 0.75), available = false},
+	{id = "king",      name = "Rei da Colina",   desc = "Domine a zona central\ne acumule pontos.",    color = Color(0.15, 0.55, 0.80), available = false},
+	{id = "chaos",     name = "Caos Total",      desc = "Free-for-all com\npower-ups no mapa.",       color = Color(0.90, 0.55, 0.05), available = false},
+]
+
+## Jogos avulsos: saíram do menu (N-10), continuam no repositório e servem de
+## fonte de conteúdo. `SHOW_LEGACY = true` os mostra de novo (desenvolvimento).
+const SHOW_LEGACY := false
+const LEGACY_MODES := [
 	{id = "session",        name = "Sessão
 Hellball + Ninjas",   desc = "Vários mapas seguidos na
 mesma sala. Placar acumulado.", color = Color(0.55, 0.40, 0.85), available = true},
@@ -36,6 +52,9 @@ func _ready() -> void:
 	_style_back(back_btn)
 	for m: Dictionary in MODES:
 		modes_grid.add_child(_make_card(m))
+	if SHOW_LEGACY:
+		for m: Dictionary in LEGACY_MODES:
+			modes_grid.add_child(_make_card(m))
 
 
 func _make_card(mode: Dictionary) -> Control:

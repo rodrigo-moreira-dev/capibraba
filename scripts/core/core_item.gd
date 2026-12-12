@@ -19,15 +19,21 @@ class_name CoreItem
 ##     host_landed(victim, hit, res) passiva que reage a golpe CAUSADO
 ##     host_tick(delta)              objetos persistentes, zonas, etc.
 ##     host_round_start()            recarrega cargas por rodada
+##     host_projectile_hit(p, v, hit) projétil deste item tocou o jogador `v`
+##     host_projectile_end(p, why)   projétil deste item saiu do jogo
+##     host_collect(p) -> bool       o dono deste item recolhe o projétil `p`
 ##
 ##   TODOS OS PEERS:
 ##     on_fx(fx, args)               efeito visual/sonoro vindo do host
+##     on_projectile(p, what)        projétil deste item nasceu/acabou ("spawn", "hit"...)
 ##     overhead() -> Array           pips sobre a cabeça: [[n, max, cor], ...]
+##     draw_overlay(ci)              desenho extra sobre o jogador (aviso, carga)
 ##
 ## Regras de ouro: 2 mecânicas por item, custo e aviso em toda habilidade; o item
 ## de Defesa abre UMA janela de 0,25–0,35 s que gasta a carga mesmo errando.
 
 const RULES := preload("res://scripts/core/core_rules.gd")
+const ART := preload("res://scripts/core/core_art.gd")
 
 ## Metadados (sobrescritos por cada item)
 var id := ""
@@ -64,6 +70,36 @@ func fx(fx_name: String, args: Array = []) -> void:
 func now() -> float:
 	var m := mgr()
 	return m.now() if m else 0.0
+
+
+func pid() -> int:
+	return player.player_index
+
+
+func is_owner() -> bool:
+	return player != null and player.is_multiplayer_authority()
+
+
+## Host: dispara um projétil deste item.
+func shoot(pos: Vector2, vel: Vector2, opts: Dictionary) -> int:
+	var m := mgr()
+	return m.spawn_projectile(pid(), id, pos, vel, opts) if m else -1
+
+
+## Host: abre a janela de defesa deste item (a carga já foi gasta).
+func open_window(duration: float) -> void:
+	var m := mgr()
+	if m:
+		m.open_window(pid(), id, duration)
+
+
+## Host: recarga do host com folga de rede (o cliente também conta a sua).
+func host_ready(slack := 0.1) -> bool:
+	return host_cd <= now() + slack
+
+
+func host_use(cd: float) -> void:
+	host_cd = now() + cd
 
 
 # ── Ganchos (padrões vazios) ──────────────────────────────────────────────────
@@ -113,6 +149,26 @@ func host_tick(_delta: float) -> void:
 
 
 func host_round_start() -> void:
+	host_cd = 0.0
+
+
+func host_projectile_hit(_p: Node, victim: int, hit: Dictionary) -> String:
+	return mgr().resolve_hit(victim, hit)
+
+
+func host_projectile_end(_p: Node, _why: String) -> void:
+	pass
+
+
+func host_collect(_p: Node) -> bool:
+	return false
+
+
+func on_projectile(_p: Node, _what: String) -> void:
+	pass
+
+
+func draw_overlay(_ci: CanvasItem) -> void:
 	pass
 
 

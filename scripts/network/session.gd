@@ -32,7 +32,7 @@ const POINTS_KILL := 1
 const READY_TIMEOUT := 8.0
 
 const SELECTIONS := {"playlist": "Playlist", "vote": "Votação", "random": "Aleatório"}
-const LOADOUT_MODES := {"character": "Personagem (itens fixos)", "loadout": "Loadout (até 3 itens)"}
+const LOADOUT_MODES := {"character": "Default (arquétipo, itens fixos)", "loadout": "Custom Livre (prévia: até 3 itens)"}
 
 # ── Estado replicado (host → todos) ─────────────────────────────────────────
 var active := false
@@ -84,7 +84,7 @@ func begin() -> void:
 	host_lost_notice = false
 	selection = "playlist"
 	loadout_mode = "character"
-	playlist = MapRegistry.ids()
+	playlist = MapRegistry.default_playlist()
 	playlist_pos = 0
 	scores = {}
 	votes = {}
@@ -376,7 +376,7 @@ func _resanitize_profiles() -> void:
 
 
 func _pick_next() -> String:
-	var pool: Array = playlist if not playlist.is_empty() else MapRegistry.ids()
+	var pool: Array = playlist if not playlist.is_empty() else MapRegistry.default_playlist()
 	match selection:
 		"vote":
 			var tally := {}

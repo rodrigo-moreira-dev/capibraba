@@ -6,8 +6,7 @@ extends Control
 ## perfil e votam (no modo Votação). Tudo é reconstruído a cada mudança de
 ## estado da Session ou da lista de jogadores.
 
-const NINJA_ART := preload("res://scripts/ninja/ninja_art.gd")
-const CAPY_ART := preload("res://scripts/player/pico8_capybara.gd")
+const CORE_ART := preload("res://scripts/core/core_art.gd")
 
 const C_BG := Color(0.08, 0.06, 0.07)
 const C_PANEL := Color(0.14, 0.12, 0.15)
@@ -119,7 +118,7 @@ func _rebuild() -> void:
 	if not is_inside_tree():
 		return
 	var host := Session.is_host()
-	_header.text = "Sessão · Hellball + Ninjas   ·   mapas jogados: %d   ·   %s" % [
+	_header.text = "Núcleo Universal   ·   mapas jogados: %d   ·   %s" % [
 		Session.maps_played, "você é o host" if host else "aguardando o host"]
 	_rebuild_scores()
 	_rebuild_profile()
@@ -166,13 +165,16 @@ func _rebuild_profile() -> void:
 	var me: Dictionary = NetworkManager.players.get(multiplayer.get_unique_id(), NetworkManager.my_data)
 	var my_char := str(me.get("character", "ninja"))
 	var my_items: Array = me.get("loadout", [])
+	var playable: Array = CoreManager.playable_archetypes()
 
-	# Personagens (visual + loadout padrão)
-	var chars := HBoxContainer.new()
-	chars.add_theme_constant_override("separation", 10)
+	# Os 8 arquétipos (4 por linha). Os que ainda não têm os 3 itens ficam travados.
+	var chars := GridContainer.new()
+	chars.columns = 4
+	chars.add_theme_constant_override("h_separation", 8)
+	chars.add_theme_constant_override("v_separation", 8)
 	_profile_box.add_child(chars)
-	for cid: String in CharacterCatalog.CHARACTERS:
-		chars.add_child(_character_button(cid, cid == my_char))
+	for cid: String in CharacterCatalog.ORDER:
+		chars.add_child(_character_button(cid, cid == my_char, playable.has(cid)))
 
 	var mode_lbl := Label.new()
 	mode_lbl.text = "Modo: " + Session.LOADOUT_MODES.get(Session.loadout_mode, "?")
@@ -181,12 +183,12 @@ func _rebuild_profile() -> void:
 
 	if Session.loadout_mode == "loadout":
 		var hint := Label.new()
-		hint.text = "Escolha até %d itens (slot vazio = bônus passivo):" % CharacterCatalog.MAX_ITEMS
+		hint.text = "Escolha até %d itens (o mesmo item não se repete):" % CharacterCatalog.MAX_ITEMS
 		hint.add_theme_font_size_override("font_size", 13)
 		_profile_box.add_child(hint)
-		# Duas colunas: Ninjas | Hellball (a descrição fica no tooltip)
+		# Um arquétipo por linha: Ataque | Utilidade | Defesa (descrição no tooltip)
 		var grid := GridContainer.new()
-		grid.columns = 2
+		grid.columns = 3
 		_profile_box.add_child(grid)
 		for item_id: String in CharacterCatalog.ITEM_ORDER:
 			var cb := CheckBox.new()
@@ -194,33 +196,40 @@ func _rebuild_profile() -> void:
 			cb.text = it.name
 			cb.tooltip_text = it.desc
 			cb.button_pressed = my_items.has(item_id)
-			cb.disabled = not cb.button_pressed and my_items.size() >= CharacterCatalog.MAX_ITEMS
+			var ready: bool = CoreManager.ITEM_SCRIPTS.has(item_id)
+			cb.disabled = not ready or (not cb.button_pressed and my_items.size() >= CharacterCatalog.MAX_ITEMS)
+			cb.add_theme_font_size_override("font_size", 12)
 			cb.toggled.connect(func(on: bool) -> void: _toggle_item(item_id, on, my_char, my_items))
 			grid.add_child(cb)
-		var chosen: Array = my_items.map(func(i): return CharacterCatalog.ITEMS.get(str(i), {}).get("desc", ""))
-		if not chosen.is_empty():
-			_profile_box.add_child(_small(" · ".join(chosen)))
 	else:
-		for item_id in my_items:
-			var it: Dictionary = CharacterCatalog.ITEMS.get(str(item_id), {})
-			var lbl := Label.new()
-			lbl.text = "• " + str(it.get("name", item_id))
-			lbl.add_theme_font_size_override("font_size", 14)
-			_profile_box.add_child(lbl)
-			_profile_box.add_child(_small(str(it.get("desc", ""))))
+		_profile_box.add_child(_small("%s · verbo: %s" % [
+			CharacterCatalog.character_role(my_char),
+			CharacterCatalog.CHARACTERS.get(my_char, {}).get("verb", "")]))
+	for item_id in my_items:
+		var it: Dictionary = CharacterCatalog.ITEMS.get(str(item_id), {})
+		var lbl := Label.new()
+		lbl.text = "• [%s] %s — %s" % [it.get("button", "?"), it.get("name", item_id),
+			CharacterCatalog.AXIS_NAMES.get(str(it.get("axis", "")), "")]
+		lbl.add_theme_font_size_override("font_size", 14)
+		_profile_box.add_child(lbl)
+		_profile_box.add_child(_small(str(it.get("desc", ""))))
 
-	_profile_box.add_child(_small("Fase C0: o perfil já é validado e guardado pelo host; os itens ganham efeito no personagem unificado (fase C1)."))
+	_profile_box.add_child(_small("Sempre: U punch (segure) · I guard · Shift dash · parado no chão medita. Controle: R2 punch · RB guard · L2 dash."))
 
 
-func _character_button(cid: String, selected: bool) -> Control:
+func _character_button(cid: String, selected: bool, ready: bool) -> Control:
 	var btn := Button.new()
-	btn.custom_minimum_size = Vector2(120, 96)
-	btn.text = CharacterCatalog.character_name(cid)
-	btn.icon = NINJA_ART.texture("idle", Color(0.72, 0.56, 0.28)) if cid == "ninja" else CAPY_ART.make_texture()
+	btn.custom_minimum_size = Vector2(104, 84)
+	btn.text = CharacterCatalog.character_name(cid) + ("" if ready else "\n(em breve)")
+	btn.tooltip_text = "%s — %s" % [CharacterCatalog.character_role(cid),
+		", ".join(CharacterCatalog.default_items_for(cid).map(func(i): return CharacterCatalog.item_name(str(i))))]
+	btn.icon = CORE_ART.icon(cid, Color(0.72, 0.56, 0.28))
 	btn.expand_icon = true
 	btn.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	btn.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
 	btn.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	btn.add_theme_font_size_override("font_size", 13)
+	btn.disabled = not ready
 	_style_button(btn, Color(0.30, 0.26, 0.36) if selected else Color(0.20, 0.18, 0.22), selected)
 	btn.pressed.connect(func() -> void:
 		Session.set_profile(cid, CharacterCatalog.default_items(cid)
@@ -269,7 +278,8 @@ func _rebuild_next(host: bool) -> void:
 	maps_lbl.text = "Mapas na rotação:" if host else "Mapas:"
 	maps_lbl.add_theme_color_override("font_color", C_DIM)
 	_next_box.add_child(maps_lbl)
-	for map_id in MapRegistry.ids():
+	# Só os mapas do Núcleo (os avulsos saíram do menu, N-10)
+	for map_id in MapRegistry.default_playlist():
 		var row := HBoxContainer.new()
 		var cb := CheckBox.new()
 		cb.text = MapRegistry.display_name(map_id)

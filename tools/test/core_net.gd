@@ -10,7 +10,9 @@ extends SceneTree
 ## próprio jogador; o Punch carregado do CLIENTE é resolvido no HOST (stun no
 ## jogador do host); a quebra de escudo decidida no host chega ao cliente; a
 ## meditação do cliente (estado sincronizado) regenera o escudo no host e o
-## escudo volta no cliente.
+## escudo volta no cliente. Itens (N3): o host (Ninja) lança uma shuriken que
+## quebra o escudo do cliente (projétil visto nos dois lados); o cliente
+## (Demônio) lança o Selo e troca de lugar com o host.
 
 var role := ""
 var t := 0.0
@@ -18,6 +20,7 @@ var phase := 0
 var fails := 0
 var x0 := 0.0
 var cid := 0
+var stage := 0
 
 
 func _initialize() -> void:
@@ -25,7 +28,7 @@ func _initialize() -> void:
 	await process_frame
 	var nm = root.get_node("NetworkManager")
 	root.get_node("MatchSettings").core_sudden_death_time = 999.0
-	nm.my_data = {"name": role.to_upper(), "color_index": 0 if role == "host" else 4, "character": "tanque" if role == "host" else "rushdown"}
+	nm.my_data = {"name": role.to_upper(), "color_index": 0 if role == "host" else 4, "character": "ninja" if role == "host" else "demonio"}
 	if role == "host":
 		nm.host()
 	else:
@@ -159,13 +162,90 @@ func _process(delta: float) -> bool:
 				elif t > 10.0:
 					_check(false, "host regenerou o escudo do cliente pela meditação")
 					_finish()
+		7:
+			_items_phase()
 		6:
 			if t > 1.5:
 				quit(0 if fails == 0 else 1)
 	return false
 
 
-func _finish() -> void:
+## Itens em rede: shuriken do host → cliente; Selo do cliente → troca com o host.
+func _items_phase() -> void:
+	var me = _node(root.multiplayer.get_unique_id())
+	if role == "client":
+		match stage:
+			0:
+				if t > 0.5:
+					me.global_position = Vector2(184, 147.5)
+					me.velocity = Vector2.ZERO
+					me.facing = -1.0
+					stage = 1
+			1:
+				if current_scene.get_node("Effects").get_children().any(func(c): return String(c.name).begins_with("Proj_")):
+					_check(true, "cliente vê o projétil do host (shuriken)")
+					stage = 2
+				elif t > 9.0:
+					_check(false, "cliente vê o projétil do host (shuriken)")
+					stage = 2
+			2:
+				if not me.has_shield:
+					_check(true, "shuriken do host quebrou o escudo do cliente")
+					stage = 3
+					t = 0.0
+				elif t > 9.0:
+					_check(false, "shuriken do host quebrou o escudo do cliente")
+					stage = 3
+					t = 0.0
+			3:
+				if t > 1.0:
+					me.test_input = {"utility": true, "utility_held": true, "x": -1.0}
+					stage = 4
+			4:
+				# Solta só depois que o item leu o botão (a física pode não ter rodado)
+				if me.get_item("selo").cooldown > 0.0:
+					me.test_input = {}
+					stage = 5
+					t = 0.0
+			5:
+				if me.global_position.x < 150.0:
+					_check(true, "Selo do cliente trocou de lugar com o host (%.0f)" % me.global_position.x)
+					_finish(true)
+				elif t > 4.0:
+					_check(false, "Selo do cliente trocou de lugar com o host (x=%.0f)" % me.global_position.x)
+					_finish(true)
+	else:
+		var other = _node(cid)
+		match stage:
+			0:
+				me.global_position = Vector2(134, 147.5)
+				me.velocity = Vector2.ZERO
+				me.facing = 1.0
+				if other and other.global_position.distance_to(Vector2(184, 147.5)) < 3.0 and t > 1.0:
+					me.test_input = {"utility": true, "utility_held": true, "x": 1.0}
+					stage = 1
+				elif t > 9.0:
+					_check(false, "cliente se posicionou para a shuriken")
+					_finish(true)
+			1:
+				if me.get_item("armas_ninja")._cd_shu > 0.0:
+					me.test_input = {}
+					stage = 2
+					t = 0.0
+			2:
+				if me.global_position.x > 170.0 and other and other.global_position.x < 150.0:
+					_check(true, "host: Selo do cliente trocou os dois de lugar")
+					_finish(true)
+				elif t > 12.0:
+					_check(false, "host: Selo do cliente trocou os dois de lugar (host x=%.0f)" % me.global_position.x)
+					_finish(true)
+
+
+func _finish(done := false) -> void:
+	if not done:
+		phase = 7
+		t = 0.0
+		return
 	print("[%s] RESULTADO: %s" % [role, "OK (0 falhas)" if fails == 0 else "FALHOU (%d)" % fails])
 	phase = 6
 	t = 0.0

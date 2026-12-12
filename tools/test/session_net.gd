@@ -7,7 +7,8 @@ extends SceneTree
 ##   godot --headless --path . --script res://tools/test/session_net.gd -- a
 ##   godot --headless --path . --script res://tools/test/session_net.gd -- b   (≈7 s depois)
 ## Acrescente "hellball" depois do papel (nos 3 processos) para usar o mapa do
-## Hellball em vez do Ninjas (a partida termina pela lava em vez da kunai).
+## Hellball em vez do Ninjas (a partida termina pela lava em vez da kunai), ou
+## "nucleo" para usar a arena do Núcleo Universal (Pontes de Pedra).
 ##
 ## Roteiro: A entra → host abre a sessão → A escolhe Demônio (host valida) →
 ## mapa carrega com barreira de cena → B entra no meio e vira ESPECTADOR (vê os
@@ -22,13 +23,15 @@ var a_id := 0
 var b_id := 0
 var fails := 0
 var hellball := false
+var nucleo := false
 var arena := "NinjaArena"
 
 func _initialize() -> void:
 	var args := OS.get_cmdline_user_args()
 	role = args[0] if args.size() > 0 else "host"
 	hellball = args.has("hellball")
-	arena = "Pico8Arena" if hellball else "NinjaArena"
+	nucleo = args.has("nucleo")
+	arena = "Pico8Arena" if hellball else ("CoreArena" if nucleo else "NinjaArena")
 	await process_frame
 	var nm = root.get_node("NetworkManager")
 	nm.my_data["name"] = role.to_upper()
@@ -67,11 +70,11 @@ func _host(nm, ses) -> void:
 				ses.begin(); phase = 1; t = 0.0
 		1:
 			if _scene() == "SessionLobby" and t > 1.0:
-				ses.set_config("playlist", "character", ["hellball_passarela" if hellball else "ninjas_templo"]); phase = 2; t = 0.0
+				ses.set_config("playlist", "character", ["hellball_passarela" if hellball else ("core_pontes" if nucleo else "ninjas_templo")]); phase = 2; t = 0.0
 		2:
 			if nm.players.get(a_id, {}).get("character", "") == "demonio":
 				_check("host validou o perfil do A (loadout = itens do Demônio)",
-					nm.players[a_id].loadout == ["bola_de_fogo", "selo", "escudo_refletor"])
+					nm.players[a_id].loadout == ["bola_de_fogo", "selo", "espelho"])
 				ses.start_next_map(); phase = 3; t = 0.0
 		3:
 			if _scene() == arena and current_scene.get_node("Players").get_child_count() >= 4:
@@ -86,7 +89,13 @@ func _host(nm, ses) -> void:
 				phase = 5; t = 0.0
 		5:
 			if t > 2.0:
-				if hellball:
+				if nucleo:
+					var mgr = current_scene.get_node("CoreManager")
+					mgr._target_wins = 1
+					for p in current_scene.get_node("Players").get_children():
+						if p.player_index != a_id:
+							mgr._kill(p.player_index, a_id, Vector2.RIGHT)
+				elif hellball:
 					var mgr = current_scene.get_node("Pico8Manager")
 					for p in current_scene.get_node("Players").get_children():
 						if p.player_index != a_id:
