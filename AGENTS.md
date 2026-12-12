@@ -5,13 +5,13 @@
 
 ## 1. Visão geral
 
-Jogo multiplayer de arena em 3D (capybara battle royale). **Godot 4.7,
+Jogo multiplayer de arena em 3D (capybara battle royale). **Godot 4.8,
 GDScript, ENet, Jolt Physics.** Servidor é autoritativo para todo estado de
 jogo. Comentários e textos de UI em **português do Brasil**.
 
 ## 2. Comandos e execução
 
-- **Rodar**: abrir no editor Godot 4.7 e apertar Play (cena principal:
+- **Rodar**: abrir no editor Godot 4.8 e apertar Play (cena principal:
   `scenes/ui/main_menu.tscn`).
 - **Exportar**: usar o sistema de exportação nativo do Godot.
 

@@ -3,7 +3,7 @@
 > **Minigame:** `cinco_elementos` · **Formato primário:** **1v1** · **Secundários:**
 > 2v2 e Todos contra Todos · **Perspectiva:** 2D topdown, pixel-art ·
 > **Arquétipo:** MOBA de lanes com invocação de golems elementais e magia por
-> orbes (2 a 2) · **Plataforma:** Godot 4.7, GDScript, ENet.
+> orbes (2 a 2) · **Plataforma:** Godot 4.8, GDScript, ENet.
 >
 > Este documento é a **bíblia de design** da camada elemental. Ele define
 > números, ciclos, imunidades, receitas de magia e regras de rede. Onde houver
