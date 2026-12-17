@@ -7,7 +7,7 @@ description: Use when working with Godot Engine, GDScript, .tscn scene files, .t
 
 ## Project: Capibraba
 
-A 3D multiplayer arena party game (capybara battle royale on lava platforms) built with Godot 4.7 + GDScript + ENet + Jolt Physics.
+A 3D multiplayer arena party game (capybara battle royale on lava platforms) built with Godot 4.8 + GDScript + ENet + Jolt Physics.
 
 ## Key architecture
 

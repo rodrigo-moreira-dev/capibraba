@@ -1,6 +1,6 @@
 # Netcode — Plano de Testes (Capibraba)
 
-> **Objetivo:** validar o netcode do Capibraba (Godot 4.7, ENet) contra latência,
+> **Objetivo:** validar o netcode do Capibraba (Godot 4.8, ENet) contra latência,
 > jitter e perda de pacote, garantindo que o estado crítico (vidas, mortes,
 > knockback, troca de posição) permaneça **justo e consistente** entre peers.
 > Meta de resposta de ação: **< 100 ms** de input → feedback.
